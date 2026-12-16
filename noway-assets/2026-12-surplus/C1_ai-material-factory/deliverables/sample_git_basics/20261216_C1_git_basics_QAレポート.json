@@ -1,0 +1,222 @@
+{
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-16T12:56:52",
+  "input": {
+    "manuscript": "samples/git_basics.md"
+  },
+  "outputs": {
+    "pptx": "deliverables/sample_git_basics/20261216_C1_git_basics.pptx",
+    "docx": "deliverables/sample_git_basics/20261216_C1_git_basics_受講者テキスト.docx",
+    "pptx_pdf": "deliverables/sample_git_basics/render/20261216_C1_git_basics.pdf",
+    "pptx_contact_sheet": "deliverables/sample_git_basics/render/20261216_C1_git_basics_一覧.png",
+    "docx_pdf": "deliverables/sample_git_basics/render/20261216_C1_git_basics_受講者テキスト.pdf",
+    "docx_contact_sheet": "deliverables/sample_git_basics/render/20261216_C1_git_basics_受講者テキスト_一覧.png",
+    "report_md": "deliverables/sample_git_basics/20261216_C1_git_basics_QAレポート.md",
+    "report_json": "deliverables/sample_git_basics/20261216_C1_git_basics_QAレポート.json"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "python_pptx": "1.0.2",
+    "python_docx": "1.2.0",
+    "lxml": "6.1.3.0",
+    "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+    "pymupdf": "2.2",
+    "Meiryo UI の描画時代替": "IPAPGothic,IPA Pゴシック,䥐䅐䝯瑨楣",
+    "Cascadia Code の描画時代替": "DejaVu Sans Mono"
+  },
+  "not_inspected": [
+    "PowerPoint / Word 本体での描画(LibreOffice の描画のみで確認)",
+    "Meiryo UI・Cascadia Code での実際の字幅・改行(代替フォントで描画)",
+    "教育内容の正確性・到達目標との対応・演習の難易度(人によるレビューが必要)",
+    "マスターの txStyles・lstStyle 経由で継承される文字属性(直接指定とテーマ書体のみ検査)",
+    "SmartArt の内部構造(描画キャッシュの図形のみ検査)、埋め込み画像の中身",
+    "色のみで区別していないか、コントラストなどの視覚的な可読性(コンタクトシートで目視)"
+  ],
+  "compatibility_note": "描画検査は LibreOffice による PDF 化のみで行った。PowerPoint・Word 本体での表示・互換性は未保証。Meiryo UI / Cascadia Code が無い環境では代替フォント(config/fonts.conf)で描画しており、実機では字幅・改行位置・行の高さが変わる可能性がある。",
+  "manuscript": {
+    "issues": [],
+    "chapters": 2,
+    "slides": 8
+  },
+  "build": {
+    "issues": [],
+    "slide_map": [
+      {
+        "slide": 1,
+        "kind": "cover",
+        "title": "Git入門 変更履歴を管理する",
+        "line": 1
+      },
+      {
+        "slide": 2,
+        "kind": "agenda",
+        "title": "本日の内容",
+        "line": 1
+      },
+      {
+        "slide": 3,
+        "kind": "chapter",
+        "title": "Gitの全体像",
+        "line": 9
+      },
+      {
+        "slide": 4,
+        "kind": "content",
+        "title": "なぜバージョン管理が必要か",
+        "line": 11
+      },
+      {
+        "slide": 5,
+        "kind": "content",
+        "title": "Gitの3つの領域",
+        "line": 20
+      },
+      {
+        "slide": 6,
+        "kind": "content",
+        "title": "主要コマンドと役割",
+        "line": 31
+      },
+      {
+        "slide": 7,
+        "kind": "content",
+        "title": "最初のコミットまでの手順",
+        "line": 44
+      },
+      {
+        "slide": 8,
+        "kind": "chapter",
+        "title": "共有と協働",
+        "line": 64
+      },
+      {
+        "slide": 9,
+        "kind": "content",
+        "title": "リモートリポジトリとの同期",
+        "line": 66
+      },
+      {
+        "slide": 10,
+        "kind": "content",
+        "title": "ブランチで作業を分ける",
+        "line": 75
+      },
+      {
+        "slide": 11,
+        "kind": "content",
+        "title": "協働の流れを層で捉える",
+        "line": 82
+      },
+      {
+        "slide": 12,
+        "kind": "content",
+        "title": "演習: ブランチを作って統合する",
+        "line": 91
+      }
+    ]
+  },
+  "pptx_structure": {
+    "before": {
+      "stats": {
+        "slides": 12,
+        "layouts": 11,
+        "used_layouts": 1,
+        "masters": 1
+      },
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "by_rule": {},
+      "findings": []
+    },
+    "fixes": [],
+    "after": {
+      "stats": {
+        "slides": 12,
+        "layouts": 11,
+        "used_layouts": 1,
+        "masters": 1
+      },
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "by_rule": {},
+      "findings": []
+    },
+    "fixed_count": 0
+  },
+  "docx_structure": {
+    "stats": {
+      "paragraphs": 113,
+      "headings1": 2,
+      "code_paragraphs": 6,
+      "exercises": 6,
+      "runs": 118,
+      "empty_paragraphs": 0
+    },
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    },
+    "findings": []
+  },
+  "pptx_render": {
+    "pdf": "deliverables/sample_git_basics/render/20261216_C1_git_basics.pdf",
+    "pages": 12,
+    "pngs": [
+      "deliverables/sample_git_basics/render/png_pptx/pptx_001.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_002.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_003.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_004.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_005.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_006.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_007.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_008.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_009.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_010.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_011.png",
+      "deliverables/sample_git_basics/render/png_pptx/pptx_012.png"
+    ],
+    "contact_sheet": "deliverables/sample_git_basics/render/20261216_C1_git_basics_一覧.png",
+    "findings": []
+  },
+  "docx_render": {
+    "pdf": "deliverables/sample_git_basics/render/20261216_C1_git_basics_受講者テキスト.pdf",
+    "pages": 5,
+    "pngs": [
+      "deliverables/sample_git_basics/render/png_docx/docx_001.png",
+      "deliverables/sample_git_basics/render/png_docx/docx_002.png",
+      "deliverables/sample_git_basics/render/png_docx/docx_003.png",
+      "deliverables/sample_git_basics/render/png_docx/docx_004.png",
+      "deliverables/sample_git_basics/render/png_docx/docx_005.png"
+    ],
+    "contact_sheet": "deliverables/sample_git_basics/render/20261216_C1_git_basics_受講者テキスト_一覧.png",
+    "findings": [],
+    "chapter_pages": {
+      "第1章  Gitの全体像": 2,
+      "第2章  共有と協働": 4
+    }
+  },
+  "summary": {
+    "pptx_slides_structure_inspected": 12,
+    "docx_paragraphs_structure_inspected": 113,
+    "pptx_pages_inspected": 12,
+    "docx_pages_inspected": 5,
+    "found": 0,
+    "found_breakdown": {
+      "manuscript": 0,
+      "build": 0,
+      "pptx_structure": 0,
+      "render": 0,
+      "docx_structure": 0
+    },
+    "fixed": 0,
+    "remaining": 0,
+    "status": "機械検査は合格(目視・内容レビューは別途必要)"
+  }
+}

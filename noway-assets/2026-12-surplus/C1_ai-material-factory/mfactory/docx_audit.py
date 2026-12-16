@@ -114,7 +114,7 @@ class DocxAudit:
             sname = self.st.get(sid, {}).get("name", sid)
             text = "".join(t.text or "" for t in p.iter(w("t")))
             where = f"段落{i + 1}「{text[:20]}」"
-            if not text.strip() and p.find(".//w:drawing", NS) is None and p.getparent().tag != w("tc") \
+            if not text.strip() and sname != "コード" and p.find(".//w:drawing", NS) is None and p.getparent().tag != w("tc") \
                     and p.find(".//w:fldChar", NS) is None and p.find("w:pPr/w:sectPr", NS) is None:
                 stats["empty_paragraphs"] += 1
                 prev_empty += 1

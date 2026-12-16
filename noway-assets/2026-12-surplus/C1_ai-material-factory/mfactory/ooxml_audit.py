@@ -50,7 +50,7 @@ def q(tag: str) -> str:
 
 
 ROUND_PRST = {"roundRect", "round1Rect", "round2SameRect", "round2DiagRect", "snipRoundRect",
-              "wedgeRoundRectCallout", "flowChartAlternateProcess"}
+              "wedgeRoundRectCallout", "flowChartAlternateProcess", "flowChartTerminator"}
 DECOR_PRST = {"wedgeRectCallout", "wedgeEllipseCallout", "cloudCallout", "cloud", "ribbon", "ribbon2",
               "ellipseRibbon", "ellipseRibbon2", "wave", "doubleWave", "star4", "star5", "star6", "star7",
               "star8", "star10", "star12", "star16", "star24", "star32", "heart", "sun", "moon",
@@ -260,6 +260,35 @@ def make_solid(color_el):
     return sf
 
 
+def round_text_inset(prst, pg, w, h):
+    """角丸図形の文字領域が rect より内側に入る量(EMU、近似)。rect へ置換したとき内側余白に加算して文字領域を保つ。"""
+    ss = min(w, h)
+    if prst == "flowChartTerminator":
+        return int(w * 1018 / 21600), int(h * 3163 / 21600)
+    if prst == "flowChartAlternateProcess":
+        r = ss / 6
+    else:
+        vals = {}
+        av = pg.find("a:avLst", NS) if pg is not None else None
+        if av is not None:
+            for gd in av.findall("a:gd", NS):
+                f = gd.get("fmla", "")
+                if f.startswith("val "):
+                    try:
+                        vals[gd.get("name")] = int(f[4:])
+                    except ValueError:
+                        pass
+        key = "adj3" if prst == "wedgeRoundRectCallout" else ("adj" if prst == "roundRect" else "adj1")
+        a = vals.get(key, 16667)
+        if prst == "round2SameRect":
+            a = max(a, vals.get("adj2", 0))
+        if prst == "snipRoundRect":
+            a = max(a, vals.get("adj2", 16667))
+        r = ss * a / 100000
+    d = int(r * 0.29289)
+    return d, d
+
+
 SPPR_ORDER = ["xfrm", "custGeom", "prstGeom", "noFill", "solidFill", "gradFill", "blipFill", "pattFill",
               "grpFill", "ln", "effectLst", "effectDag", "scene3d", "sp3d", "extLst"]
 
@@ -424,6 +453,25 @@ class Auditor:
                 return ps, f"継承: {src} の {shape_name(ph)}"
         return None, None
 
+    def resolve_geom(self, part, el):
+        """(prstGeom要素またはNone, 由来, 継承元図形)。プレースホルダーは継承元まで辿る。"""
+        spPr = sp_pr(el)
+        if spPr is not None:
+            for tag in ("a:prstGeom", "a:custGeom"):
+                g = spPr.find(tag, NS)
+                if g is not None:
+                    return g, "local", None
+        for src, ph in self.find_inherited_ph(part, placeholder_key(el)):
+            ps = sp_pr(ph)
+            if ps is None:
+                continue
+            for tag in ("a:prstGeom", "a:custGeom"):
+                g = ps.find(tag, NS)
+                if g is not None:
+                    self.used_layout_ph.add((src, shape_name(ph)))
+                    return g, f"継承: {src} の {shape_name(ph)}", ph
+        return None, None, None
+
     def resolve_3d(self, part, el, theme):
         res = []
         spPr = sp_pr(el)
@@ -436,6 +484,7 @@ class Auditor:
             if idx:
                 ent = self.theme_entry(theme, "effectStyleLst", idx - 1)
                 if ent is not None and ent.find(f"a:{tag}", NS) is not None:
+                    self.used_theme_refs.add((theme, "effectStyleLst", idx - 1))
                     res.append((ent.find(f"a:{tag}", NS), f"テーマ effectStyleLst[{idx - 1}] (effectRef idx={idx})"))
         body = el.find("p:txBody/a:bodyPr", NS)
         if body is not None:
@@ -450,20 +499,21 @@ class Auditor:
         name = ctx + shape_name(el)
         sev = "error" if effective else "info"
         spPr = sp_pr(el)
-        # ジオメトリ
-        if spPr is not None:
-            pg = spPr.find("a:prstGeom", NS)
-            if pg is not None:
-                prst = pg.get("prst")
-                if prst in ROUND_PRST:
-                    self.add(rule="GEOM-ROUND", severity=sev, part=part, slide=slide_no, shape=name,
-                             detail=f"prstGeom prst={prst}", effective=effective, fixable=effective)
-                elif prst in DECOR_PRST:
-                    self.add(rule="GEOM-DECOR", severity="warning" if effective else "info", part=part, slide=slide_no,
-                             shape=name, detail=f"prstGeom prst={prst}(意味上必要か確認)", effective=effective)
-            if spPr.find("a:custGeom", NS) is not None:
-                self.add(rule="GEOM-CUSTOM", severity="warning" if effective else "info", part=part, slide=slide_no,
-                         shape=name, detail="custGeom(フリーフォーム)。曲線・角丸の有無を目視確認", effective=effective)
+        # ジオメトリ(プレースホルダーは継承元のジオメトリまで辿る)
+        g, gsrc, _ = self.resolve_geom(part, el) if effective else (
+            (spPr.find("a:prstGeom", NS) if spPr is not None else None), "local", None)
+        if g is not None and etree.QName(g).localname == "prstGeom":
+            prst = g.get("prst")
+            if prst in ROUND_PRST:
+                self.add(rule="GEOM-ROUND", severity=sev, part=part, slide=slide_no, shape=name,
+                         detail=f"prstGeom prst={prst}", effective=effective, fixable=effective, source=gsrc)
+            elif prst in DECOR_PRST:
+                self.add(rule="GEOM-DECOR", severity="warning" if effective else "info", part=part, slide=slide_no,
+                         shape=name, detail=f"prstGeom prst={prst}(意味上必要か確認)", effective=effective, source=gsrc)
+        elif g is not None:
+            self.add(rule="GEOM-CUSTOM", severity="warning" if effective else "info", part=part, slide=slide_no,
+                     shape=name, detail="custGeom(フリーフォーム)。曲線・角丸の有無を目視確認", effective=effective,
+                     source=gsrc)
         # 塗り
         lt = etree.QName(el).localname
         if lt != "graphicFrame":
@@ -619,49 +669,62 @@ class Auditor:
                 return part, bg, th
         return None, None, th
 
-    def check_background(self, slide, no):
+    def bg_problems(self, slide, record=True):
+        """実効の背景の問題を [(rule, severity, detail, src, fixable)] で返す。検査と修正で共用する。"""
         part, bg, th = self.effective_bg(slide)
+        out = []
         if bg is None:
-            return
+            return part, out
         src = "local" if part == slide else f"継承: {part}"
         bgPr = bg.find("p:bgPr", NS)
         fill = None
+        ref_color = None
         if bgPr is not None:
             fill = local_fill(bgPr)
             e = bgPr.find("a:effectLst", NS)
             if e is not None and any(e.find(f"a:{t}", NS) is not None for t in EFFECT_TAGS):
-                self.add(rule="EFFECT", severity="error", part=part, slide=no, shape="背景", detail="背景の効果",
-                         source=src, fixable=True)
+                out.append(("EFFECT", "error", "背景の効果", src, True))
         bgRef = bg.find("p:bgRef", NS)
         if bgRef is not None:
             idx = int(bgRef.get("idx", "0"))
+            ref_color = bgRef[0] if len(bgRef) else None
             if idx >= 1001:
                 fill = self.theme_entry(th, "bgFillStyleLst", idx - 1001)
-                self.used_theme_refs.add((th, "bgFillStyleLst", idx - 1001))
+                if record:
+                    self.used_theme_refs.add((th, "bgFillStyleLst", idx - 1001))
                 src += f" -> テーマ bgFillStyleLst[{idx - 1001}]"
             elif idx > 0:
                 fill = self.theme_entry(th, "fillStyleLst", idx - 1)
-                self.used_theme_refs.add((th, "fillStyleLst", idx - 1))
+                if record:
+                    self.used_theme_refs.add((th, "fillStyleLst", idx - 1))
                 src += f" -> テーマ fillStyleLst[{idx - 1}]"
         if fill is None:
-            return
+            return part, out
         kind = etree.QName(fill).localname
         if kind == "gradFill":
-            self.add(rule="FILL-GRAD", severity="error", part=part, slide=no, shape="背景",
-                     detail="背景がグラデーション", source=src, fixable=True)
+            out.append(("FILL-GRAD", "error", "背景がグラデーション", src, True))
         elif kind in ("blipFill", "pattFill"):
-            self.add(rule="BG", severity="warning", part=part, slide=no, shape="背景",
-                     detail=f"背景が{kind}(画像/模様)", source=src, fixable=True)
-        elif kind == "solidFill":
-            c = fill.find("a:srgbClr", NS)
-            sc = fill.find("a:schemeClr", NS)
-            val = c.get("val").upper() if c is not None else None
-            if val is not None and val != "FFFFFF":
-                self.add(rule="BG", severity="warning", part=part, slide=no, shape="背景",
-                         detail=f"背景色 #{val}", source=src, fixable=True)
-            elif sc is not None and sc.get("val") not in ("bg1", "lt1", "phClr"):
-                self.add(rule="BG", severity="warning", part=part, slide=no, shape="背景",
-                         detail=f"背景がテーマ色 {sc.get('val')}(白か確認)", source=src)
+            out.append(("BG", "warning", f"背景が{kind}(画像/模様)", src, True))
+        elif kind == "solidFill" and len(fill):
+            col = fill[0]
+            # テーマ側の phClr は bgRef に書かれた色で置き換えて判定する
+            if etree.QName(col).localname == "schemeClr" and col.get("val") == "phClr" and ref_color is not None:
+                col = ref_color
+            ln = etree.QName(col).localname
+            if ln == "srgbClr" and col.get("val", "").upper() != "FFFFFF":
+                out.append(("BG", "warning", f"背景色 #{col.get('val').upper()}", src, True))
+            elif ln == "srgbClr" and len(col):
+                out.append(("BG", "warning", "背景色に明度・透明度の変換がある(白か確認)", src, True))
+            elif ln == "schemeClr" and col.get("val") not in ("bg1", "lt1", "phClr"):
+                out.append(("BG", "warning", f"背景がテーマ色 {col.get('val')}(白か確認)", src, True))
+            elif ln in ("prstClr", "sysClr") and (col.get("val") or "").lower() not in ("white", "window"):
+                out.append(("BG", "warning", f"背景色 {ln}={col.get('val')}", src, True))
+        return part, out
+
+    def check_background(self, slide, no):
+        part, probs = self.bg_problems(slide)
+        for rule, sev, detail, src, fixable in probs:
+            self.add(rule=rule, severity=sev, part=part, slide=no, shape="背景", detail=detail, source=src, fixable=fixable)
 
     # -- 全体
     def run(self):
@@ -695,7 +758,7 @@ class Auditor:
             has_num = False
             for el, chain in iter_shapes(tree):
                 self.check_shape(s, no, el, chain, th)
-                if etree.QName(el).localname in ("sp", "graphicFrame") and not (chain and False):
+                if etree.QName(el).localname in ("sp", "graphicFrame", "pic", "cxnSp"):
                     b = abs_box(el, chain)
                     txt = shape_text(el).strip()
                     if el.find(".//a:fld[@type='slidenum']", NS) is not None:
@@ -814,13 +877,15 @@ class Fixer:
             parts = [s]
             root = self.p.xml(s)
             if root.get("showMasterSp", "1") != "0":
-                parts += [x for x in (lay, mas) if x]
+                parts.append(lay)
+                if mas and self.p.xml(lay).get("showMasterSp", "1") != "0":
+                    parts.append(mas)
             for part in parts:
                 tree = self.p.xml(part).find("p:cSld/p:spTree", NS)
                 for el, chain in iter_shapes(tree):
                     if part != s and placeholder_key(el) is not None:
                         continue
-                    key = (part, id(el))
+                    key = (part, el.getroottree().getpath(el))   # id() は lxml で再利用されるため不可
                     if key in done:
                         continue
                     done.add(key)
@@ -837,15 +902,31 @@ class Fixer:
         spPr = sp_pr(el)
         changed = []
         if spPr is not None:
-            pg = spPr.find("a:prstGeom", NS)
-            if pg is not None and pg.get("prst") in ROUND_PRST:
-                old = pg.get("prst")
-                pg.set("prst", "rect")
-                av = pg.find("a:avLst", NS)
-                if av is not None:
-                    for ch in list(av):
-                        av.remove(ch)
-                note = f"{old}→rect(位置・寸法・文字・余白は保持)"
+            g, gsrc, ph = auditor.resolve_geom(part, el)
+            if g is not None and etree.QName(g).localname == "prstGeom" and g.get("prst") in ROUND_PRST:
+                old = g.get("prst")
+                box = xfrm_box(el) or (xfrm_box(ph) if ph is not None else None)
+                dx, dy = round_text_inset(old, g, box[2], box[3]) if box else (0, 0)
+                if gsrc == "local":
+                    pg = g
+                    pg.set("prst", "rect")
+                    av = pg.find("a:avLst", NS)
+                    if av is not None:
+                        for ch in list(av):
+                            av.remove(ch)
+                else:
+                    pg = etree.Element(q("a:prstGeom")); pg.set("prst", "rect")
+                    etree.SubElement(pg, q("a:avLst"))
+                    insert_ordered(spPr, pg)
+                note = f"{old}→rect(位置・寸法・文字は保持"
+                body = el.find("p:txBody/a:bodyPr", NS)
+                if body is not None and (dx or dy):
+                    for attr, dflt, d in (("lIns", 91440, dx), ("rIns", 91440, dx), ("tIns", 45720, dy), ("bIns", 45720, dy)):
+                        body.set(attr, str(int(body.get(attr, dflt)) + d))
+                    note += f"。角丸で狭まっていた文字領域を保つため内側余白に左右+{dx / 12700:.1f}pt・上下+{dy / 12700:.1f}ptを加算(近似)"
+                note += ")"
+                if gsrc != "local":
+                    note += f"。継承元({gsrc})は変更せず、スライド側で直角を明示"
                 if "Callout" in old:
                     note += "。吹き出しの指示先は失われるため要確認"
                 changed.append(note)
@@ -921,6 +1002,14 @@ class Fixer:
                 if x is not None:
                     spPr.remove(x)
                     changed.append(f"{tag} を削除")
+            idx, ref = auditor.style_ref(el, "effectRef")
+            if idx:
+                ent = auditor.theme_entry(th, "effectStyleLst", idx - 1)
+                if ent is not None and (ent.find("a:scene3d", NS) is not None or ent.find("a:sp3d", NS) is not None):
+                    ref.set("idx", "0")
+                    if spPr.find("a:effectLst", NS) is None and spPr.find("a:effectDag", NS) is None:
+                        insert_ordered(spPr, etree.Element(q("a:effectLst")))
+                    changed.append(f"継承3D(effectRef idx={idx})→idx=0 で解除")
         body = el.find("p:txBody/a:bodyPr", NS)
         if body is not None:
             for tag in ("scene3d", "sp3d"):
@@ -964,30 +1053,8 @@ class Fixer:
             self.log.append(dict(part=part, shape=name, changes=changed))
 
     def fix_background(self, slide, auditor):
-        part, bg, th = auditor.effective_bg(slide)
-        if bg is None:
-            return
-        need = False
-        bgPr = bg.find("p:bgPr", NS)
-        if bgPr is not None:
-            f = local_fill(bgPr)
-            if f is not None and etree.QName(f).localname in ("gradFill", "blipFill", "pattFill"):
-                need = True
-            if f is not None and etree.QName(f).localname == "solidFill":
-                c = f.find("a:srgbClr", NS)
-                if c is not None and c.get("val").upper() != "FFFFFF":
-                    need = True
-            e = bgPr.find("a:effectLst", NS)
-            if e is not None and len(e):
-                need = True
-        bgRef = bg.find("p:bgRef", NS)
-        if bgRef is not None:
-            idx = int(bgRef.get("idx", "0"))
-            ent = auditor.theme_entry(th, "bgFillStyleLst" if idx >= 1001 else "fillStyleLst",
-                                      idx - 1001 if idx >= 1001 else idx - 1) if idx else None
-            if ent is not None and etree.QName(ent).localname != "solidFill":
-                need = True
-        if not need:
+        part, probs = auditor.bg_problems(slide, record=False)
+        if not any(p[4] for p in probs):
             return
         # 背景は当該スライドだけ白の単色で上書きする(レイアウト・マスターは変更しない)
         cSld = self.p.xml(slide).find("p:cSld", NS)

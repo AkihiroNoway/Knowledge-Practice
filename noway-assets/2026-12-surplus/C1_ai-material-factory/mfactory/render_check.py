@@ -95,22 +95,46 @@ def contact_sheet(pngs, out, cols=3, thumb_w=520, flagged=None, title=""):
 
 # ------------------------------------------------------------------ PPTX
 def slide_text_boxes(pptx):
-    """スライドごとの文字を持つ図形の絶対座標(EMU)。"""
+    """表示されるスライドごとの、文字を持つ図形の絶対座標(EMU)。
+    非表示スライド(show="0")は PDF に出力されないので除外し、レイアウト・マスター上で描画される図形も含める。
+    戻り値: [(スライド番号, [box...]), ...]"""
     pkg = OA.Package(pptx)
     a = OA.Auditor(pkg)
     a.structure()
     res = []
-    for s in a.slides:
-        tree = pkg.xml(s).find("p:cSld/p:spTree", OA.NS)
-        boxes = []
+
+    def collect(part, boxes, layout_level=False):
+        tree = pkg.xml(part).find("p:cSld/p:spTree", OA.NS)
         for el, chain in OA.iter_shapes(tree):
             if OA.etree.QName(el).localname not in ("sp", "graphicFrame"):
                 continue
+            if layout_level and OA.placeholder_key(el) is not None:
+                continue   # レイアウト・マスターのプレースホルダーは描画されない
             txt = OA.shape_text(el).strip()
             b = OA.abs_box(el, chain)
-            if txt and b:
-                boxes.append(dict(name=OA.shape_name(el), box=b, text=txt[:30]))
-        res.append(boxes)
+            if b is None and OA.placeholder_key(el) is not None:
+                # 位置を持たないプレースホルダーはレイアウト/マスターの位置を継承する
+                for _, ph in a.find_inherited_ph(part, OA.placeholder_key(el)):
+                    b = OA.xfrm_box(ph)
+                    if b:
+                        break
+            is_frame = OA.etree.QName(el).localname == "graphicFrame"   # グラフ・SmartArt は文字が別パーツにある
+            if (txt or is_frame) and b:
+                boxes.append(dict(name=OA.shape_name(el), box=b, text=txt[:30], full=txt))
+
+    for no, s in enumerate(a.slides, 1):
+        root = pkg.xml(s)
+        if root.get("show", "1") in ("0", "false"):
+            continue
+        boxes = []
+        collect(s, boxes)
+        lay, mas, _ = a.chain[s]
+        if root.get("showMasterSp", "1") != "0":
+            if lay:
+                collect(lay, boxes, True)
+            if mas and pkg.xml(lay).get("showMasterSp", "1") != "0":
+                collect(mas, boxes, True)
+        res.append((no, boxes))
     return res, (a.slide_w, a.slide_h)
 
 
@@ -126,14 +150,15 @@ def check_pptx_render(pptx, pdf, tol=3.0):
     findings = []
     with pymupdf.open(pdf) as doc:
         if doc.page_count != len(boxes_per_slide):
-            findings.append(dict(page=None, kind="頁数不一致", detail=f"PDF {doc.page_count}頁 / スライド {len(boxes_per_slide)}枚"))
+            findings.append(dict(page=None, kind="頁数不一致", detail=f"PDF {doc.page_count}頁 / 表示スライド {len(boxes_per_slide)}枚"))
         for pno, page in enumerate(doc, 1):
             if pno > len(boxes_per_slide):
                 break
             pw, ph = page.rect.width, page.rect.height
             scale = pw / (sw / EMU_PER_PT)
             boxes = []
-            for b in boxes_per_slide[pno - 1]:
+            slide_no, slide_boxes = boxes_per_slide[pno - 1]
+            for b in slide_boxes:
                 x, y, w, h = [v / EMU_PER_PT * scale for v in b["box"]]
                 boxes.append(dict(b, r=(x, y, x + w, y + h)))
             words = [w for w in page.get_text("words") if w[4].strip()]
@@ -141,7 +166,10 @@ def check_pptx_render(pptx, pdf, tol=3.0):
             for w in words:
                 cx, cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
                 cands = [b for b in boxes if b["r"][0] - tol <= cx <= b["r"][2] + tol and b["r"][1] - tol <= cy <= b["r"][3] + tol]
-                cands.sort(key=lambda b: (b["r"][2] - b["r"][0]) * (b["r"][3] - b["r"][1]))
+                # 文字列が一致する図形を優先し、次に小さい図形を優先(重なった枠の帰属を誤らないため)
+                wt = w[4].strip()
+                cands.sort(key=lambda b: (0 if wt and wt in b["full"].replace(" ", "") + b["full"] else 1,
+                                          (b["r"][2] - b["r"][0]) * (b["r"][3] - b["r"][1])))
                 own = cands[0] if cands else None
                 owner.append(own)
                 if w[0] < -0.5 or w[1] < -0.5 or w[2] > pw + 0.5 or w[3] > ph + 0.5:
@@ -166,6 +194,9 @@ def check_pptx_render(pptx, pdf, tol=3.0):
                     if inter / small > 0.15:
                         findings.append(dict(page=pno, kind="重なり",
                                              detail=f"「{words[i][4][:15]}」と「{words[j][4][:15]}」が重なる"))
+            for f in findings:
+                if f.get("page") == pno:
+                    f["slide"] = slide_no
     return findings
 
 

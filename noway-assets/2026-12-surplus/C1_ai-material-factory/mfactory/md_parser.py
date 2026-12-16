@@ -80,8 +80,14 @@ def parse_diagram(kind: str, body: List[str], line_no: int, issues: List[Issue])
     return None
 
 
-def parse_blocks(lines: List[str], start_line: int, issues: List[Issue]) -> list:
-    """スライド本文やexercise内部のブロック列を解析する(::: notes等は呼び出し側で除去済み)。"""
+def parse_blocks(lines: List[str], start_line: int, issues: List[Issue], line_nos: List[int] = None) -> list:
+    """スライド本文やexercise内部のブロック列を解析する(::: notes等は呼び出し側で除去済み)。
+    line_nos: 各行の元の行番号(区画を除いた後でも正しい行番号で指摘するため)。"""
+    def L(k):
+        if line_nos:
+            return line_nos[k] if k < len(line_nos) else line_nos[-1]
+        return start_line + k
+
     blocks = []
     i = 0
     para: List[str] = []
@@ -93,7 +99,7 @@ def parse_blocks(lines: List[str], start_line: int, issues: List[Issue]) -> list
 
     while i < len(lines):
         raw = lines[i]
-        ln = start_line + i
+        ln = L(i)
         s = raw.strip()
         if not s:
             flush_para(); i += 1; continue
@@ -167,7 +173,7 @@ def parse_blocks(lines: List[str], start_line: int, issues: List[Issue]) -> list
                 indent = len(m2.group(1).replace("\t", "  "))
                 lvl = 0 if indent < 2 else 1
                 if indent >= 4:
-                    issues.append(Issue("warning", start_line + i, "箇条書きは2階層までです。第3階層以降は第2階層として扱います"))
+                    issues.append(Issue("warning", L(i), "箇条書きは2階層までです。第3階層以降は第2階層として扱います"))
                 items.append((lvl, m2.group(3).strip()))
                 i += 1
             blocks.append(Bullets(items, ordered))
@@ -217,7 +223,7 @@ def _extract_fenced_divs(lines: List[str], start: int, slide: Slide, issues: Lis
 
 
 def parse(text: str) -> Deck:
-    lines = text.replace("\r\n", "\n").split("\n")
+    lines = text.lstrip("\ufeff").replace("\r\n", "\n").split("\n")
     issues: List[Issue] = []
     meta = {}
     i = 0
@@ -260,7 +266,7 @@ def parse(text: str) -> Deck:
             else:
                 body_lines.append((ln, t))
         start = body_lines[0][0] if body_lines else buf_start
-        blocks = parse_blocks([t for _, t in body_lines], start, issues)
+        blocks = parse_blocks([t for _, t in body_lines], start, issues, [n for n, _ in body_lines])
         # exercise/answer は本文の後ろに順序を保って追加
         for _, b in extracted:
             blocks.append(b)
@@ -278,6 +284,14 @@ def parse(text: str) -> Deck:
         line = lines[idx]
         no = idx + 1
         in_fence = sum(1 for b in buf if b.strip().startswith("```")) % 2 == 1
+        in_div = False   # ::: 区画の中では見出し・区切りを解釈しない
+        for b in buf:
+            st = b.strip()
+            if st.startswith(":::") and st != ":::":
+                in_div = True
+            elif st == ":::":
+                in_div = False
+        in_fence = in_fence or in_div
         if not in_fence and re.match(r"^#\s+\S", line):
             close_slide(); cur_slide = None
             cur_ch = Chapter(line[1:].strip(), no)
@@ -312,5 +326,5 @@ def parse(text: str) -> Deck:
 
 
 def parse_file(path) -> Deck:
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:   # BOM付きにも対応
         return parse(f.read())

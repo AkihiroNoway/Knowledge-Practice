@@ -1,0 +1,872 @@
+{
+  "structure": {
+    "before": {
+      "stats": {
+        "slides": 5,
+        "layouts": 11,
+        "used_layouts": 3,
+        "masters": 1
+      },
+      "counts": {
+        "error": 24,
+        "warning": 4,
+        "info": 7
+      },
+      "by_rule": {
+        "FONT": 4,
+        "GEOM-ROUND": 7,
+        "EFFECT": 7,
+        "FILL-GRAD": 8,
+        "3D": 2
+      },
+      "findings": [
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ majorFont/latin",
+          "detail": "テーマ書体 'Calibri'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F001"
+        },
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ majorFont/ea",
+          "detail": "テーマ書体 '(未指定)'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F002"
+        },
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ minorFont/latin",
+          "detail": "テーマ書体 'Calibri'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F003"
+        },
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ minorFont/ea",
+          "detail": "テーマ書体 '(未指定)'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F004"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "角丸+影(id=2)",
+          "detail": "prstGeom prst=roundRect",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F005"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "角丸+影(id=2)",
+          "detail": "効果: outerShdw",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F006"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "テーマ継承(塗りidx3・効果idx2)(id=3)",
+          "detail": "図形の塗りがグラデーション",
+          "effective": true,
+          "source": "テーマ fillStyleLst[2] (fillRef idx=3)",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F007"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "テーマ継承(塗りidx3・効果idx2)(id=3)",
+          "detail": "効果: outerShdw",
+          "effective": true,
+          "source": "テーマ effectStyleLst[1] (effectRef idx=2)",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F008"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "直接グラデーション(id=4)",
+          "detail": "図形の塗りがグラデーション",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F009"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "直接グラデーション(id=4)",
+          "detail": "線の塗りがグラデーション",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F010"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "文字効果(id=5)",
+          "detail": "文字の塗りがグラデーション",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F011"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "文字効果(id=5)",
+          "detail": "文字の効果: glow",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F012"
+        },
+        {
+          "rule": "3D",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "3D(id=6)",
+          "detail": "3D: scene3d",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F013"
+        },
+        {
+          "rule": "3D",
+          "severity": "error",
+          "part": "ppt/slides/slide1.xml",
+          "slide": 1,
+          "shape": "3D(id=6)",
+          "detail": "3D: sp3d, bevelT",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F014"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "グループ内round2SameRect(id=3)",
+          "detail": "prstGeom prst=round2SameRect",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F015"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "グループ内round2SameRect(id=3)",
+          "detail": "効果: glow",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F016"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "グループ内snipRoundRect(id=4)",
+          "detail": "prstGeom prst=snipRoundRect",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F017"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "round1Rect(id=5)",
+          "detail": "prstGeom prst=round1Rect",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F018"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "round2DiagRect(id=6)",
+          "detail": "prstGeom prst=round2DiagRect",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F019"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "wedgeRoundRectCallout(id=7)",
+          "detail": "prstGeom prst=wedgeRoundRectCallout",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F020"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "flowChartAlternateProcess(id=8)",
+          "detail": "prstGeom prst=flowChartAlternateProcess",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F021"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "表(id=9)",
+          "detail": "表のセルがグラデーション",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F022"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slides/slide2.xml",
+          "slide": 2,
+          "shape": "背景",
+          "detail": "背景がグラデーション",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F023"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/slides/slide3.xml",
+          "slide": 3,
+          "shape": "Title 1(id=2)",
+          "detail": "効果: outerShdw",
+          "effective": true,
+          "source": "継承: ppt/slideLayouts/slideLayout6.xml の Title 1(id=2)",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F024"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/slideLayouts/slideLayout6.xml",
+          "slide": 3,
+          "shape": "[slideLayout6.xml上で描画] レイアウト帯(ソフトエッジ)(id=105)",
+          "detail": "効果: softEdge",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F025"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/charts/chart1.xml",
+          "slide": 4,
+          "shape": "グラフ(id=2)",
+          "detail": "グラフ要素 ser のグラデーション",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F026"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "error",
+          "part": "ppt/charts/chart1.xml",
+          "slide": 4,
+          "shape": "グラフ(id=2)",
+          "detail": "グラフ要素 ser の効果",
+          "effective": true,
+          "source": "local",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F027"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "error",
+          "part": "ppt/slideLayouts/slideLayout2.xml",
+          "slide": 5,
+          "shape": "背景",
+          "detail": "背景がグラデーション",
+          "effective": true,
+          "source": "継承: ppt/slideLayouts/slideLayout2.xml",
+          "fixable": true,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F028"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "info",
+          "part": "ppt/slideLayouts/slideLayout8.xml",
+          "slide": null,
+          "shape": "[未使用レイアウト] 未使用レイアウトの角丸(id=107)",
+          "detail": "prstGeom prst=roundRect",
+          "effective": false,
+          "source": "未使用レイアウト",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F029"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/slideLayouts/slideLayout8.xml",
+          "slide": null,
+          "shape": "[未使用レイアウト] 未使用レイアウトの角丸(id=107)",
+          "detail": "効果: outerShdw",
+          "effective": false,
+          "source": "未使用レイアウト",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F030"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "fillStyleLst[1]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F031"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "bgFillStyleLst[1]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F032"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "bgFillStyleLst[2]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F033"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "effectStyleLst[0]",
+          "detail": "テーマ定義: outerShdw(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F034"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "effectStyleLst[2]",
+          "detail": "テーマ定義: outerShdw, scene3d, sp3d(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F035"
+        }
+      ]
+    },
+    "fixes": [
+      {
+        "part": "ppt/slides/slide1.xml",
+        "shape": "角丸+影(id=2)",
+        "changes": [
+          "roundRect→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+4.9pt・上下+4.9ptを加算(近似))",
+          "効果を解除: outerShdw"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide1.xml",
+        "shape": "テーマ継承(塗りidx3・効果idx2)(id=3)",
+        "changes": [
+          "継承グラデーション(fillRef idx=3)→参照色で単色を明示",
+          "継承効果(effectRef idx=2)→idx=0 と空の effectLst で解除"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide1.xml",
+        "shape": "直接グラデーション(id=4)",
+        "changes": [
+          "塗りのグラデーション→最初の色で単色化",
+          "線のグラデーション→単色化"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide1.xml",
+        "shape": "文字効果(id=5)",
+        "changes": [
+          "文字のグラデーション→単色化",
+          "文字の効果を解除: glow"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide1.xml",
+        "shape": "3D(id=6)",
+        "changes": [
+          "scene3d を削除",
+          "sp3d を削除"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "グループ内round2SameRect(id=3)",
+        "changes": [
+          "round2SameRect→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+3.5pt・上下+3.5ptを加算(近似))",
+          "効果を解除: glow"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "グループ内snipRoundRect(id=4)",
+        "changes": [
+          "snipRoundRect→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+3.5pt・上下+3.5ptを加算(近似))"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "round1Rect(id=5)",
+        "changes": [
+          "round1Rect→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+3.5pt・上下+3.5ptを加算(近似))"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "round2DiagRect(id=6)",
+        "changes": [
+          "round2DiagRect→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+3.5pt・上下+3.5ptを加算(近似))"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "wedgeRoundRectCallout(id=7)",
+        "changes": [
+          "wedgeRoundRectCallout→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+3.5pt・上下+3.5ptを加算(近似))。吹き出しの指示先は失われるため要確認"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "flowChartAlternateProcess(id=8)",
+        "changes": [
+          "flowChartAlternateProcess→rect(位置・寸法・文字は保持。角丸で狭まっていた文字領域を保つため内側余白に左右+3.5pt・上下+3.5ptを加算(近似))"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "表(id=9)",
+        "changes": [
+          "表セルのグラデーション→単色化"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide2.xml",
+        "shape": "背景",
+        "changes": [
+          "背景(local)→白の単色をスライドに明示"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide3.xml",
+        "shape": "Title 1(id=2)",
+        "changes": [
+          "継承効果(ppt/slideLayouts/slideLayout6.xml)→空の effectLst で上書き"
+        ]
+      },
+      {
+        "part": "ppt/slideLayouts/slideLayout6.xml",
+        "shape": "レイアウト帯(ソフトエッジ)(id=105)",
+        "changes": [
+          "効果を解除: softEdge"
+        ]
+      },
+      {
+        "part": "ppt/slides/slide5.xml",
+        "shape": "背景",
+        "changes": [
+          "背景(継承: ppt/slideLayouts/slideLayout2.xml)→白の単色をスライドに明示"
+        ]
+      },
+      {
+        "part": "ppt/charts/chart1.xml",
+        "shape": "グラフ",
+        "changes": [
+          "グラフ要素のグラデーション→単色化",
+          "グラフ要素の効果を解除"
+        ]
+      }
+    ],
+    "after": {
+      "stats": {
+        "slides": 5,
+        "layouts": 11,
+        "used_layouts": 3,
+        "masters": 1
+      },
+      "counts": {
+        "error": 0,
+        "warning": 4,
+        "info": 10
+      },
+      "by_rule": {
+        "FONT": 4
+      },
+      "findings": [
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ majorFont/latin",
+          "detail": "テーマ書体 'Calibri'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F001"
+        },
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ majorFont/ea",
+          "detail": "テーマ書体 '(未指定)'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F002"
+        },
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ minorFont/latin",
+          "detail": "テーマ書体 'Calibri'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F003"
+        },
+        {
+          "rule": "FONT",
+          "severity": "warning",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "テーマ minorFont/ea",
+          "detail": "テーマ書体 '(未指定)'(書体を明示していない文字に効く)",
+          "effective": true,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F004"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/slideLayouts/slideLayout6.xml",
+          "slide": null,
+          "shape": "[使用中レイアウトの未継承プレースホルダー] Title 1(id=2)",
+          "detail": "効果: outerShdw",
+          "effective": false,
+          "source": "使用中レイアウトの未継承プレースホルダー",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F005"
+        },
+        {
+          "rule": "GEOM-ROUND",
+          "severity": "info",
+          "part": "ppt/slideLayouts/slideLayout8.xml",
+          "slide": null,
+          "shape": "[未使用レイアウト] 未使用レイアウトの角丸(id=107)",
+          "detail": "prstGeom prst=roundRect",
+          "effective": false,
+          "source": "未使用レイアウト",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F006"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/slideLayouts/slideLayout8.xml",
+          "slide": null,
+          "shape": "[未使用レイアウト] 未使用レイアウトの角丸(id=107)",
+          "detail": "効果: outerShdw",
+          "effective": false,
+          "source": "未使用レイアウト",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F007"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "fillStyleLst[1]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F008"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "fillStyleLst[2]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F009"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "bgFillStyleLst[1]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F010"
+        },
+        {
+          "rule": "FILL-GRAD",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "bgFillStyleLst[2]",
+          "detail": "テーマ定義: gradFill(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F011"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "effectStyleLst[0]",
+          "detail": "テーマ定義: outerShdw(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F012"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "effectStyleLst[1]",
+          "detail": "テーマ定義: outerShdw(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F013"
+        },
+        {
+          "rule": "EFFECT",
+          "severity": "info",
+          "part": "ppt/theme/theme1.xml",
+          "slide": null,
+          "shape": "effectStyleLst[2]",
+          "detail": "テーマ定義: outerShdw, scene3d, sp3d(どの描画要素からも参照されていない)",
+          "effective": false,
+          "source": "theme",
+          "fixable": false,
+          "fixed": false,
+          "fix_note": "",
+          "id": "F014"
+        }
+      ]
+    },
+    "fixed_count": 24
+  },
+  "render": {
+    "pdf": "deliverables/violation_demo/render/20261216_C1_違反サンプル_修正後.pdf",
+    "pages": 5,
+    "pngs": [
+      "deliverables/violation_demo/render/png_pptx/pptx_001.png",
+      "deliverables/violation_demo/render/png_pptx/pptx_002.png",
+      "deliverables/violation_demo/render/png_pptx/pptx_003.png",
+      "deliverables/violation_demo/render/png_pptx/pptx_004.png",
+      "deliverables/violation_demo/render/png_pptx/pptx_005.png"
+    ],
+    "contact_sheet": "deliverables/violation_demo/render/20261216_C1_違反サンプル_修正後_一覧.png",
+    "findings": []
+  }
+}

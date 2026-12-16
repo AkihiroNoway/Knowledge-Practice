@@ -41,12 +41,12 @@ def text_em(s: str) -> float:
     return w
 
 
-def count_lines(text: str, pt: float, width_emu: int) -> int:
+def count_lines(text: str, pt: float, width_emu: int, loss: float = 1.06) -> int:
     width_pt = width_emu / S.EMU_PER_PT
     per_line = max(width_pt / pt, 1.0)
     total = 0
     for para in text.split("\n"):
-        em = text_em(para) * 1.06   # 改行位置のロス
+        em = text_em(para) * loss   # 改行位置のロス(1語だけの短い文字列では1.0でよい)
         total += max(1, math.ceil(em / per_line))
     return total
 
@@ -390,8 +390,15 @@ class PptxBuilder:
         if isinstance(b, Paragraph):
             return lines_height(count_lines(b.text, sz["body"], w), sz["body"]) + int(0.08 * S.EMU_PER_IN)
         if isinstance(b, Exercise):
-            text = "".join(self._plain(bb) for bb in b.blocks)
-            return lines_height(count_lines(b.title + "  " + text, sz["body"], w - int(0.3 * S.EMU_PER_IN)), sz["body"]) + int(0.3 * S.EMU_PER_IN)
+            # 描画と同じ段落列で見積もる
+            paras = self._exercise_paras(b, sz["body"], sz["code"])
+            inner = w - int(0.3 * S.EMU_PER_IN)
+            total = 0
+            for p in paras:
+                txt = "".join(r["text"] for r in p.get("runs", [])) or p.get("text", "")
+                ind = int(p["size"] * 1.1 * S.EMU_PER_PT) if p.get("bullet") else 0
+                total += lines_height(count_lines(txt, p["size"], inner - ind), p["size"]) + int(p.get("space_before", 0) * S.EMU_PER_PT)
+            return total + int(0.2 * S.EMU_PER_IN)
         if isinstance(b, Answer):
             return 0
         if isinstance(b, Code):
@@ -404,6 +411,29 @@ class PptxBuilder:
                 return len(b.rows) * int(1.45 * S.EMU_PER_IN) + (len(b.rows) - 1) * int(0.2 * S.EMU_PER_IN)
             return len(b.rows) * int(0.62 * S.EMU_PER_IN) + (len(b.rows) - 1) * S.GAP
         return 0
+
+    @staticmethod
+    def _exercise_paras(b, size, code_size):
+        """練習問題を段落列にする。1段落目に問番号、箇条書き・コードはそれぞれの書式で別段落にする。"""
+        paras = []
+        title_run = dict(text=b.title + "  ", bold=True, color=S.NAVY)
+        first = True
+        for bb in b.blocks or [Paragraph("")]:
+            if isinstance(bb, Paragraph):
+                runs = ([title_run] if first else []) + [dict(text=bb.text, color=S.BODY)]
+                paras.append(dict(runs=runs, size=size, space_before=0 if first else 4))
+                first = False
+            elif isinstance(bb, Bullets):
+                if first:
+                    paras.append(dict(runs=[title_run], size=size)); first = False
+                for lvl, t in bb.items:
+                    paras.append(dict(text=t, size=size, color=S.BODY, bullet=True, level=lvl, ordered=bb.ordered, space_before=2))
+            elif isinstance(bb, Code):
+                if first:
+                    paras.append(dict(runs=[title_run], size=size)); first = False
+                for line in bb.text.split("\n"):
+                    paras.append(dict(text=line or " ", size=code_size, color=S.BLACK, font=S.FONT_CODE))
+        return paras
 
     @staticmethod
     def _plain(b):
@@ -502,20 +532,32 @@ class PptxBuilder:
         label_h = int(0.4 * S.EMU_PER_IN)
         for ri, row in enumerate(d.rows):
             n = len(row)
-            arrow_w = int(1.35 * S.EMU_PER_IN) if any(lab for _, lab in row) else int(0.6 * S.EMU_PER_IN)
+            labs = [lab for _, lab in row if lab]
+            # ラベル幅(コード書体は約0.6em)+左右の余白
+            arrow_w = max(int(1.35 * S.EMU_PER_IN), max((int(len(l) * 0.6 * S.SIZE_DIAGRAM_LABEL * S.EMU_PER_PT) + int(0.3 * S.EMU_PER_IN)) for l in labs)) if labs else int(0.6 * S.EMU_PER_IN)
             node_w = int((w - arrow_w * (n - 1)) / n)
             node_w = min(node_w, int(3.2 * S.EMU_PER_IN))
             total = node_w * n + arrow_w * (n - 1)
             x0 = x + (w - total) // 2 if False else x   # 左揃え(規約: 左揃え基本)
             ny = y + ri * (row_h + int(0.2 * S.EMU_PER_IN)) + int(0.25 * S.EMU_PER_IN)
             shapes = []
+            inner = node_w - int(0.16 * S.EMU_PER_IN)
+
+            def fit(name):
+                # 語の途中で折り返さないよう、まず14pt(図の下限)まで縮めて1行に収める。無理なら元のサイズで2行まで許す
+                fs = size
+                while count_lines(name, fs, inner, 1.0) > 1 and fs > S.SIZE_DIAGRAM_LABEL:
+                    fs -= 2
+                if count_lines(name, fs, inner, 1.0) > 1:
+                    fs = size
+                while count_lines(name, fs, inner) > 2 and fs > S.SIZE_DIAGRAM_LABEL:
+                    fs -= 2
+                return fs
+            fs = min(fit(name) for name, _ in row)   # 同じ行のノードは同じ文字サイズにそろえる
             for i, (name, lab) in enumerate(row):
                 nx = x0 + i * (node_w + arrow_w)
                 shp = add_rect(s, nx, ny, node_w, node_h, fill=S.SUBBG, line=S.NAVY, line_pt=1.0, name=f"図ノード{ri+1}-{i+1}")
-                fs = size
-                while count_lines(name, fs, node_w - int(0.16 * S.EMU_PER_IN)) > 2 and fs > S.SIZE_DIAGRAM_LABEL:
-                    fs -= 2
-                if count_lines(name, fs, node_w - int(0.16 * S.EMU_PER_IN)) > 2:
+                if count_lines(name, fs, inner) > 2:
                     self.issues.append(Issue("warning", 0, f"図のノード「{name}」が長く、収まらない可能性があります"))
                 rect_text(shp, [dict(text=name, size=fs, color=S.BLACK)])
                 shapes.append(shp)
@@ -575,9 +617,7 @@ class PptxBuilder:
             elif isinstance(b, Paragraph):
                 add_text(s, x, y, w, h, [dict(text=b.text, size=chosen["body"], color=S.BODY)], name="本文")
             elif isinstance(b, Exercise):
-                text = "\n".join(self._plain(bb) for bb in b.blocks)
-                add_text(s, x, y, w, h, [dict(runs=[dict(text=b.title + "  ", bold=True, color=S.NAVY),
-                                                    dict(text=text, color=S.BODY)], size=chosen["body"])],
+                add_text(s, x, y, w, h, self._exercise_paras(b, chosen["body"], chosen["code"]),
                          insets=(0.15, 0.08, 0.15, 0.08), name="練習問題")
                 add_line(s, x, y, x, y + h, S.NAVY, 2.0, name="練習問題の縦線")
             elif isinstance(b, Code):

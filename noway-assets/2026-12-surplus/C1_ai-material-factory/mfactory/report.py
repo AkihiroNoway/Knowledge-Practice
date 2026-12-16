@@ -39,6 +39,8 @@ def summarize(r: dict) -> dict:
     else:
         status = "機械検査は合格(目視・内容レビューは別途必要)"
     return dict(
+        pptx_slides_structure_inspected=ps.get("before", {}).get("stats", {}).get("slides", 0),
+        docx_paragraphs_structure_inspected=ds.get("stats", {}).get("paragraphs", 0),
         pptx_pages_inspected=pr.get("pages", 0), docx_pages_inspected=dr.get("pages", 0),
         found=found + render_n + docx_n + man_n + build_n,
         found_breakdown=dict(manuscript=man_n, build=build_n, pptx_structure=found, render=render_n, docx_structure=docx_n),
@@ -58,14 +60,19 @@ def to_markdown(r: dict) -> str:
     L.append("")
     L.append("| 項目 | 値 |")
     L.append("|---|---:|")
-    L.append(f"| PPTX 検査頁数 | {s['pptx_pages_inspected']} |")
-    L.append(f"| DOCX 検査頁数 | {s['docx_pages_inspected']} |")
+    L.append(f"| PPTX 構造検査スライド数 | {s['pptx_slides_structure_inspected']} |")
+    L.append(f"| PPTX 描画検査頁数 | {s['pptx_pages_inspected']} |")
+    L.append(f"| DOCX 構造検査段落数 | {s['docx_paragraphs_structure_inspected']} |")
+    L.append(f"| DOCX 描画検査頁数 | {s['docx_pages_inspected']} |")
     L.append(f"| 発見数(警告以上) | {s['found']} |")
     for k, label in (("manuscript", "原稿"), ("build", "生成時の見積り"), ("pptx_structure", "PPTX構造(修正前)"),
                      ("render", "描画検査"), ("docx_structure", "DOCX構造")):
         L.append(f"| 内訳: {label} | {s['found_breakdown'][k]} |")
     L.append(f"| 自動修正数 | {s['fixed']} |")
     L.append(f"| 残存(警告以上) | {s['remaining']} |")
+    L.append("")
+    L.append("件数の定義: 発見数は警告以上の検出件数(参考 info は含まない)。自動修正数は修正操作の件数で、1つの検出に複数の操作が対応することがある。"
+             "残存は修正後の構造検査・描画検査・DOCX検査・原稿と生成時の指摘の合計。終了コードは構造エラーが残ったときだけ1になり、描画検査の検出は判定欄の「要確認」で示す。")
     L.append("")
     L.append("## 2. 成果物")
     L.append("")

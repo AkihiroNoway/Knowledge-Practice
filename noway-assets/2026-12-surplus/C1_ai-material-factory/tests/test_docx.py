@@ -53,3 +53,13 @@ def test_instructor_notes_only_when_requested(sample_deck, tmp_path):
     txt = lambda p: "".join(x.text for x in Document(p).paragraphs)
     assert "講師メモ" not in txt(tmp_path / "s.docx")
     assert "講師メモ" in txt(tmp_path / "t.docx")
+
+
+def test_blank_lines_in_code_are_not_spacing(tmp_path):
+    """コード中の空行は「空行での位置調整」と誤警告しない(レビュー指摘の回帰)。"""
+    from mfactory.docx_builder import build_docx
+    from mfactory.md_parser import parse
+    d = parse("---\ntitle: t\n---\n# 章\n## s\n```python\na = 1\n\n\nb = 2\n```\n")
+    build_docx(d, tmp_path / "c.docx")
+    res = audit_docx(tmp_path / "c.docx")
+    assert not [f for f in res["findings"] if f["rule"] == "EMPTY-PARA"]
