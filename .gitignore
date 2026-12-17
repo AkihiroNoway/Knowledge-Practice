@@ -1,0 +1,13 @@
+# 実データ・バックアップ(個人情報を含むため Git 管理しない)
+data/
+*.db
+*.db-wal
+*.db-shm
+# 秘密情報
+.env
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+# テストの一時出力
+tests/e2e/screenshots/
