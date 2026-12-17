@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Learning Studio</title>
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body class="density-compact">
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">AP Learning Studio</span>
+    <span class="brand-sub">応用情報技術者試験 学習管理</span>
+  </div>
+  <form id="global-search-form" class="global-search" role="search">
+    <label for="global-search" class="sr-only">概念・問題・参考書を検索</label>
+    <input id="global-search" type="search" placeholder="検索 ( / )" autocomplete="off">
+  </form>
+  <div class="topbar-actions">
+    <button id="density-toggle" class="btn btn-quiet" type="button" title="簡潔表示と詳細表示を切替 (t)">表示: 簡潔</button>
+    <button id="sample-toggle" class="btn btn-quiet" type="button" title="サンプルデータの表示を切替">サンプル: 含む</button>
+    <button id="theme-toggle" class="btn btn-quiet" type="button" title="ライト/ダーク切替">配色</button>
+    <button id="help-button" class="btn btn-quiet" type="button" title="キーボード操作 (?)">?</button>
+  </div>
+</header>
+<div class="layout">
+  <nav id="nav" class="sidenav" aria-label="メインメニュー"></nav>
+  <main id="main" class="main" tabindex="-1">
+    <p class="loading">読み込み中…</p>
+  </main>
+</div>
+<footer class="footer"><span id="app-version"></span><span>データはこのPC内にのみ保存されます</span></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

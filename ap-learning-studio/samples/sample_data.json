@@ -1,0 +1,2033 @@
+{
+ "_note": "AP Learning Studio サンプルデータ。すべて架空のデータです(実在の書籍・過去問ではありません)。日付は読込日を基準とした相対日数(days_ago)。",
+ "concepts": [
+  {
+   "key": "bin",
+   "syllabus_id": "C1-1",
+   "name": "2進数と基数変換",
+   "summary": "n進数の各桁は基数のべき乗の重みを持つ。10進↔2進↔16進の変換を行う。",
+   "keywords": "基数,重み,16進数",
+   "detail": "【仕組み】n進数の各桁は右から n^0, n^1, n^2 … の重みを持ち、値は「桁の数字×重み」の総和になる。\n【例】1011(2) = 8+0+2+1 = 11(10)。\n【つまずき】小数部の変換は 2 を掛けて整数部を取り出す。0.1(10) は2進数で有限桁にならない。",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "各桁に基数のべき乗の重みが付く数の表し方。2進数4桁が16進数1桁に対応する。"
+    }
+   ]
+  },
+  {
+   "key": "comp",
+   "syllabus_id": "C1-1",
+   "name": "2の補数",
+   "summary": "負数を表す方式。ビット反転して1を加える。加算回路で減算を実現できる。",
+   "keywords": "補数,符号ビット,オーバフロー",
+   "detail": "",
+   "prereqs": [
+    "bin"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "負の数を、ビット反転して1を足した形で表す方法。引き算を足し算の回路で計算できる。"
+    }
+   ]
+  },
+  {
+   "key": "float",
+   "syllabus_id": "C1-1",
+   "name": "浮動小数点数",
+   "summary": "符号・指数・仮数で実数を表す。表現範囲は広いが誤差(丸め・情報落ち・桁落ち)が生じる。",
+   "keywords": "IEEE754,仮数,指数,桁落ち",
+   "detail": "",
+   "prereqs": [
+    "bin"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "logic",
+   "syllabus_id": "C1-1",
+   "name": "論理演算",
+   "summary": "AND・OR・NOT・XOR とド・モルガンの法則。真理値表で確認する。",
+   "keywords": "真理値表,ド・モルガン,XOR",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "真偽の組合せを計算する演算。NOT(A AND B) = NOT A OR NOT B などの法則で式を変形できる。"
+    }
+   ]
+  },
+  {
+   "key": "set",
+   "syllabus_id": "C1-1",
+   "name": "集合とベン図",
+   "summary": "和集合・積集合・差集合・補集合。関係データベースの演算の基礎。",
+   "keywords": "和集合,積集合,補集合",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "要素の集まりを和・積・差で組み合わせる考え方。SQLのUNIONやJOINの理解の土台になる。"
+    }
+   ]
+  },
+  {
+   "key": "prob",
+   "syllabus_id": "C1-2",
+   "name": "確率と期待値",
+   "summary": "事象の確率、独立事象の積、期待値=値×確率の総和。",
+   "keywords": "確率,期待値,独立",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "queue",
+   "syllabus_id": "C1-2",
+   "name": "待ち行列(M/M/1)",
+   "summary": "利用率ρ=λ/μ、平均待ち時間=ρ/(1-ρ)×平均サービス時間。",
+   "keywords": "利用率,到着率,サービス率",
+   "detail": "",
+   "prereqs": [
+    "prob"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "array",
+   "syllabus_id": "C2-1",
+   "name": "配列とリスト",
+   "summary": "配列は添字で直接参照、リストはポインタで要素を連結し挿入削除が容易。",
+   "keywords": "配列,連結リスト,ポインタ",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "配列は番号で直接読めるが途中への挿入が重い。リストは次の要素への参照でつなぐので挿入削除が軽い。"
+    }
+   ]
+  },
+  {
+   "key": "stack",
+   "syllabus_id": "C2-1",
+   "name": "スタックとキュー",
+   "summary": "スタックは後入れ先出し(LIFO)、キューは先入れ先出し(FIFO)。",
+   "keywords": "LIFO,FIFO,push,pop",
+   "detail": "",
+   "prereqs": [
+    "array"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "スタックは最後に入れたものから取り出す。キューは最初に入れたものから取り出す。"
+    }
+   ]
+  },
+  {
+   "key": "tree",
+   "syllabus_id": "C2-1",
+   "name": "木構造と2分探索木",
+   "summary": "2分探索木は左<節<右。中間順走査で昇順になる。",
+   "keywords": "2分木,走査,ヒープ",
+   "detail": "",
+   "prereqs": [
+    "array"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "order",
+   "syllabus_id": "C2-2",
+   "name": "計算量(オーダ記法)",
+   "summary": "入力サイズnに対する処理量の増え方。O(1),O(log n),O(n),O(n log n),O(n^2)。",
+   "keywords": "オーダ,計算量",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "search",
+   "syllabus_id": "C2-2",
+   "name": "探索(線形・2分)",
+   "summary": "2分探索は整列済みデータで比較回数 O(log n)。",
+   "keywords": "2分探索,線形探索",
+   "detail": "",
+   "prereqs": [
+    "order",
+    "array"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "2分探索は整列済みのデータの中央と比べて範囲を半分ずつ絞る。n件で約log2 n回の比較で済む。"
+    }
+   ]
+  },
+  {
+   "key": "sort",
+   "syllabus_id": "C2-2",
+   "name": "整列アルゴリズム",
+   "summary": "バブル・選択・挿入は O(n^2)、クイック・マージ・ヒープは O(n log n)。",
+   "keywords": "クイックソート,マージソート",
+   "detail": "",
+   "prereqs": [
+    "order",
+    "array"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "recursion",
+   "syllabus_id": "C2-2",
+   "name": "再帰",
+   "summary": "関数が自分自身を呼び出す。終了条件と呼出しスタックの理解が必要。",
+   "keywords": "再帰,終了条件",
+   "detail": "",
+   "prereqs": [
+    "stack"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "cpu",
+   "syllabus_id": "C3-1",
+   "name": "CPUの命令実行サイクル",
+   "summary": "命令フェッチ→解読→オペランド読出し→実行→結果格納。",
+   "keywords": "フェッチ,デコード,レジスタ",
+   "detail": "",
+   "prereqs": [
+    "bin"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "pipeline",
+   "syllabus_id": "C3-1",
+   "name": "パイプライン",
+   "summary": "命令の各段階を重ねて並列実行し、スループットを上げる。ハザードで乱れる。",
+   "keywords": "ハザード,分岐予測",
+   "detail": "",
+   "prereqs": [
+    "cpu"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "cache",
+   "syllabus_id": "C3-2",
+   "name": "キャッシュメモリと実効アクセス時間",
+   "summary": "実効アクセス時間=ヒット率×キャッシュ時間+(1-ヒット率)×主記憶時間。",
+   "keywords": "ヒット率,局所性",
+   "detail": "",
+   "prereqs": [
+    "cpu"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "mtbf",
+   "syllabus_id": "C4-2",
+   "name": "MTBFとMTTR",
+   "summary": "MTBF=平均故障間隔、MTTR=平均修理時間。稼働率=MTBF/(MTBF+MTTR)。",
+   "keywords": "MTBF,MTTR",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "MTBFは故障せず動く平均時間、MTTRは直すのにかかる平均時間。両方から稼働率を出せる。"
+    }
+   ]
+  },
+  {
+   "key": "avail",
+   "syllabus_id": "C4-2",
+   "name": "稼働率(直列・並列)",
+   "summary": "直列は積、並列は 1-(1-A)(1-B)。",
+   "keywords": "直列,並列,冗長化",
+   "detail": "",
+   "prereqs": [
+    "mtbf",
+    "prob"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "直列は全部動く必要があるので稼働率の積。並列はどちらか動けばよいので、1から両方止まる確率を引く。"
+    }
+   ]
+  },
+  {
+   "key": "process",
+   "syllabus_id": "C5-1",
+   "name": "プロセスとスレッド",
+   "summary": "プロセスは資源割当ての単位、スレッドはCPU割当ての単位でメモリを共有する。",
+   "keywords": "タスク,ディスパッチ",
+   "detail": "",
+   "prereqs": [
+    "cpu"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "vm",
+   "syllabus_id": "C5-1",
+   "name": "仮想記憶とページング",
+   "summary": "論理アドレスをページ表で物理アドレスに変換。ページフォールト、置換方式(LRU等)。",
+   "keywords": "ページフォールト,LRU,スラッシング",
+   "detail": "",
+   "prereqs": [
+    "cache",
+    "process"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "rdb",
+   "syllabus_id": "C9-1",
+   "name": "関係モデル",
+   "summary": "データを表(関係)で表し、行=タプル、列=属性。主キー・外部キーで関連付ける。",
+   "keywords": "主キー,外部キー,タプル",
+   "detail": "",
+   "prereqs": [
+    "set"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "データを表の形で持ち、主キーで行を一意に識別し、外部キーで表同士をつなぐモデル。"
+    }
+   ]
+  },
+  {
+   "key": "fd",
+   "syllabus_id": "C9-2",
+   "name": "関数従属",
+   "summary": "属性Xの値が決まるとYの値が一意に決まるとき X→Y。",
+   "keywords": "関数従属,候補キー",
+   "detail": "",
+   "prereqs": [
+    "rdb"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "norm",
+   "syllabus_id": "C9-2",
+   "name": "正規化",
+   "summary": "第1〜第3正規形。部分関数従属・推移的関数従属を排除し更新時異状を防ぐ。",
+   "keywords": "第3正規形,更新時異状",
+   "detail": "",
+   "prereqs": [
+    "fd"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "er",
+   "syllabus_id": "C9-2",
+   "name": "E-R図",
+   "summary": "実体と関連を図示する。多重度(1対多など)を表現する。",
+   "keywords": "エンティティ,リレーションシップ,多重度",
+   "detail": "",
+   "prereqs": [
+    "rdb"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "sql",
+   "syllabus_id": "C9-3",
+   "name": "SQL(SELECT・結合)",
+   "summary": "SELECT・WHERE・GROUP BY・HAVING・JOIN。副問合せ。",
+   "keywords": "JOIN,GROUP BY,副問合せ",
+   "detail": "",
+   "prereqs": [
+    "rdb",
+    "set"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "acid",
+   "syllabus_id": "C9-4",
+   "name": "トランザクションとACID特性",
+   "summary": "原子性・一貫性・独立性・耐久性。",
+   "keywords": "原子性,一貫性,独立性,耐久性",
+   "detail": "",
+   "prereqs": [
+    "rdb"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "lock",
+   "syllabus_id": "C9-4",
+   "name": "排他制御とデッドロック",
+   "summary": "共有ロック・専有ロック、2相ロック。デッドロックは互いの資源待ちで発生。",
+   "keywords": "2相ロック,デッドロック",
+   "detail": "",
+   "prereqs": [
+    "acid",
+    "process"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "recovery",
+   "syllabus_id": "C9-4",
+   "name": "障害回復",
+   "summary": "ログを使ったロールバック・ロールフォワード、チェックポイント。",
+   "keywords": "ロールフォワード,チェックポイント",
+   "detail": "",
+   "prereqs": [
+    "acid"
+   ],
+   "history": []
+  },
+  {
+   "key": "osi",
+   "syllabus_id": "C10-1",
+   "name": "OSI参照モデルとTCP/IP階層",
+   "summary": "7階層と各層の役割、TCP/IP 4階層との対応。",
+   "keywords": "OSI,階層,カプセル化",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "通信の機能を7つの層に分け、各層が下の層の機能を使って上の層に機能を提供するモデル。"
+    }
+   ]
+  },
+  {
+   "key": "ip",
+   "syllabus_id": "C10-3",
+   "name": "IPアドレスとサブネット",
+   "summary": "ネットワーク部とホスト部、サブネットマスク、CIDR。",
+   "keywords": "サブネットマスク,CIDR",
+   "detail": "",
+   "prereqs": [
+    "bin",
+    "osi"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "tcp",
+   "syllabus_id": "C10-3",
+   "name": "TCPとUDP",
+   "summary": "TCPはコネクション型で信頼性確保、UDPはコネクションレスで軽量。",
+   "keywords": "3ウェイハンドシェイク,ポート番号",
+   "detail": "",
+   "prereqs": [
+    "osi"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "dns",
+   "syllabus_id": "C10-3",
+   "name": "DNS",
+   "summary": "ドメイン名とIPアドレスの対応を階層的に解決する。",
+   "keywords": "名前解決,リゾルバ",
+   "detail": "",
+   "prereqs": [
+    "osi",
+    "ip"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "http",
+   "syllabus_id": "C10-3",
+   "name": "HTTP",
+   "summary": "Webのアプリケーション層プロトコル。メソッド、ステータスコード、Cookie。",
+   "keywords": "GET,POST,Cookie",
+   "detail": "",
+   "prereqs": [
+    "tcp"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "cia",
+   "syllabus_id": "C11-1",
+   "name": "情報セキュリティの3要素",
+   "summary": "機密性・完全性・可用性。",
+   "keywords": "機密性,完全性,可用性",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    },
+    {
+     "level": 3,
+     "days_ago": 12,
+     "note": "何も見ずに説明できた",
+     "my_explanation": "許可された人だけが使える(機密性)、改ざんされていない(完全性)、必要なときに使える(可用性)の3つ。"
+    }
+   ]
+  },
+  {
+   "key": "symm",
+   "syllabus_id": "C11-1",
+   "name": "共通鍵暗号",
+   "summary": "暗号化と復号に同じ鍵を使う。高速だが鍵配送が課題。AES。",
+   "keywords": "AES,鍵配送",
+   "detail": "",
+   "prereqs": [
+    "cia"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "pubkey",
+   "syllabus_id": "C11-1",
+   "name": "公開鍵暗号",
+   "summary": "公開鍵で暗号化し秘密鍵で復号。鍵配送問題を解決。RSA。",
+   "keywords": "RSA,秘密鍵",
+   "detail": "",
+   "prereqs": [
+    "symm"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "hash",
+   "syllabus_id": "C11-1",
+   "name": "ハッシュ関数",
+   "summary": "任意長データから固定長の値を生成。一方向性・衝突困難性。",
+   "keywords": "SHA-256,改ざん検知",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "sig",
+   "syllabus_id": "C11-1",
+   "name": "デジタル署名",
+   "summary": "送信者が秘密鍵でハッシュ値に署名し、受信者が公開鍵で検証。改ざん検知と本人確認。",
+   "keywords": "署名,否認防止",
+   "detail": "",
+   "prereqs": [
+    "pubkey",
+    "hash"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "pki",
+   "syllabus_id": "C11-5",
+   "name": "PKIとデジタル証明書",
+   "summary": "認証局(CA)が公開鍵の持ち主を証明する仕組み。",
+   "keywords": "認証局,証明書,失効",
+   "detail": "",
+   "prereqs": [
+    "sig"
+   ],
+   "history": []
+  },
+  {
+   "key": "tls",
+   "syllabus_id": "C11-5",
+   "name": "TLS",
+   "summary": "通信の暗号化・改ざん検知・サーバ認証。ハイブリッド暗号方式。",
+   "keywords": "HTTPS,ハンドシェイク",
+   "detail": "",
+   "prereqs": [
+    "pki",
+    "tcp",
+    "symm"
+   ],
+   "history": []
+  },
+  {
+   "key": "sqli",
+   "syllabus_id": "C11-4",
+   "name": "SQLインジェクション",
+   "summary": "入力値がSQL文として解釈される脆弱性。プレースホルダで対策。",
+   "keywords": "プレースホルダ,エスケープ",
+   "detail": "",
+   "prereqs": [
+    "sql"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "wbs",
+   "syllabus_id": "C14-4",
+   "name": "WBS",
+   "summary": "成果物を階層的に分解し、作業範囲を明確にする。",
+   "keywords": "ワークパッケージ,スコープ",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "cpm",
+   "syllabus_id": "C14-6",
+   "name": "クリティカルパス",
+   "summary": "所要日数が最長の経路。遅れると全体が遅れる。",
+   "keywords": "アローダイアグラム,余裕日数",
+   "detail": "",
+   "prereqs": [
+    "wbs"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  },
+  {
+   "key": "evm",
+   "syllabus_id": "C14-7",
+   "name": "EVM",
+   "summary": "PV・EV・ACで進捗とコストを評価。SV=EV-PV、CV=EV-AC。",
+   "keywords": "PV,EV,AC,SPI,CPI",
+   "detail": "",
+   "prereqs": [
+    "wbs"
+   ],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    }
+   ]
+  },
+  {
+   "key": "incident",
+   "syllabus_id": "C15-4",
+   "name": "インシデント管理と問題管理",
+   "summary": "インシデント管理はサービス復旧優先、問題管理は根本原因の除去。",
+   "keywords": "インシデント,問題,既知の誤り",
+   "detail": "",
+   "prereqs": [],
+   "history": []
+  },
+  {
+   "key": "audit",
+   "syllabus_id": "C16-1",
+   "name": "システム監査の目的と流れ",
+   "summary": "独立した監査人が情報システムを点検・評価し助言する。計画→実施→報告→フォローアップ。",
+   "keywords": "監査証拠,監査調書",
+   "detail": "",
+   "prereqs": [],
+   "history": []
+  },
+  {
+   "key": "breakeven",
+   "syllabus_id": "C22-3",
+   "name": "損益分岐点",
+   "summary": "売上高=固定費÷(1-変動費率)。",
+   "keywords": "固定費,変動費率",
+   "detail": "",
+   "prereqs": [],
+   "history": [
+    {
+     "level": 1,
+     "days_ago": 35,
+     "note": "参考書で初見"
+    },
+    {
+     "level": 2,
+     "days_ago": 25,
+     "note": "解説を読んで理解"
+    }
+   ]
+  }
+ ],
+ "books": [
+  {
+   "title": "【サンプル】応用情報技術者 合格教本(架空)",
+   "author": "サンプル著者",
+   "publisher": "サンプル出版",
+   "edition": "2026年度版",
+   "total_pages": 640,
+   "note": "サンプルデータ(架空の書籍)",
+   "sections": [
+    {
+     "title": "第1章 基礎理論",
+     "page_start": 1,
+     "page_end": 60,
+     "syllabus_id": "C1",
+     "status": "read",
+     "concepts": [
+      "bin",
+      "comp",
+      "float",
+      "logic",
+      "set",
+      "prob",
+      "queue"
+     ]
+    },
+    {
+     "title": "第2章 アルゴリズムとプログラミング",
+     "page_start": 61,
+     "page_end": 110,
+     "syllabus_id": "C2",
+     "status": "read",
+     "concepts": [
+      "array",
+      "stack",
+      "tree",
+      "order",
+      "search",
+      "sort",
+      "recursion"
+     ]
+    },
+    {
+     "title": "第3章 コンピュータ構成要素",
+     "page_start": 111,
+     "page_end": 170,
+     "syllabus_id": "C3",
+     "status": "read",
+     "concepts": [
+      "cpu",
+      "pipeline",
+      "cache"
+     ]
+    },
+    {
+     "title": "第4章 システム構成要素",
+     "page_start": 171,
+     "page_end": 200,
+     "syllabus_id": "C4",
+     "status": "read",
+     "concepts": [
+      "mtbf",
+      "avail"
+     ]
+    },
+    {
+     "title": "第5章 ソフトウェア",
+     "page_start": 201,
+     "page_end": 240,
+     "syllabus_id": "C5",
+     "status": "reading",
+     "concepts": [
+      "process",
+      "vm"
+     ]
+    },
+    {
+     "title": "第6章 データベース",
+     "page_start": 241,
+     "page_end": 320,
+     "syllabus_id": "C9",
+     "status": "reread",
+     "concepts": [
+      "rdb",
+      "fd",
+      "norm",
+      "er",
+      "sql",
+      "acid",
+      "lock",
+      "recovery"
+     ]
+    },
+    {
+     "title": "第7章 ネットワーク",
+     "page_start": 321,
+     "page_end": 400,
+     "syllabus_id": "C10",
+     "status": "reading",
+     "concepts": [
+      "osi",
+      "ip",
+      "tcp",
+      "dns",
+      "http"
+     ]
+    },
+    {
+     "title": "第8章 セキュリティ",
+     "page_start": 401,
+     "page_end": 480,
+     "syllabus_id": "C11",
+     "status": "unread",
+     "concepts": [
+      "cia",
+      "symm",
+      "pubkey",
+      "hash",
+      "sig",
+      "pki",
+      "tls",
+      "sqli"
+     ]
+    },
+    {
+     "title": "第9章 プロジェクトマネジメント",
+     "page_start": 481,
+     "page_end": 530,
+     "syllabus_id": "C14",
+     "status": "unread",
+     "concepts": [
+      "wbs",
+      "cpm",
+      "evm"
+     ]
+    },
+    {
+     "title": "第10章 サービスマネジメント・システム監査",
+     "page_start": 531,
+     "page_end": 570,
+     "syllabus_id": "F-M",
+     "status": "unread",
+     "concepts": [
+      "incident",
+      "audit"
+     ]
+    },
+    {
+     "title": "第11章 ストラテジ",
+     "page_start": 571,
+     "page_end": 640,
+     "syllabus_id": "F-S",
+     "status": "unread",
+     "concepts": [
+      "breakeven"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "【サンプル】科目B 記述対策問題集(架空)",
+   "author": "サンプル著者",
+   "publisher": "サンプル出版",
+   "edition": "2026年度版",
+   "total_pages": 300,
+   "note": "サンプルデータ(架空の書籍)",
+   "sections": [
+    {
+     "title": "第1部 情報セキュリティ",
+     "page_start": 1,
+     "page_end": 60,
+     "syllabus_id": "C11",
+     "status": "unread",
+     "concepts": [
+      "sig",
+      "pki",
+      "tls",
+      "sqli"
+     ]
+    },
+    {
+     "title": "第2部 プログラミング",
+     "page_start": 61,
+     "page_end": 120,
+     "syllabus_id": "C2",
+     "status": "reading",
+     "concepts": [
+      "recursion",
+      "sort",
+      "search"
+     ]
+    },
+    {
+     "title": "第3部 ネットワーク",
+     "page_start": 121,
+     "page_end": 180,
+     "syllabus_id": "C10",
+     "status": "unread",
+     "concepts": [
+      "ip",
+      "dns",
+      "http"
+     ]
+    },
+    {
+     "title": "第4部 データベース",
+     "page_start": 181,
+     "page_end": 240,
+     "syllabus_id": "C9",
+     "status": "unread",
+     "concepts": [
+      "norm",
+      "sql",
+      "lock"
+     ]
+    },
+    {
+     "title": "第5部 プロジェクトマネジメント",
+     "page_start": 241,
+     "page_end": 300,
+     "syllabus_id": "C14",
+     "status": "unread",
+     "concepts": [
+      "evm",
+      "cpm"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "exam_part": "A",
+   "source": "サンプルA-01",
+   "title": "2の補数で表した8ビット負数の10進値",
+   "syllabus_id": "C1-1",
+   "concepts": [
+    "comp",
+    "bin"
+   ],
+   "attempts": [
+    {
+     "days_ago": 30,
+     "result": "incorrect",
+     "stage_after": 2,
+     "error_cause": "knowledge_gap",
+     "minutes": 3
+    },
+    {
+     "days_ago": 20,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 2
+    },
+    {
+     "days_ago": 8,
+     "result": "correct",
+     "stage_after": 4,
+     "minutes": 1
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "explanation": "ビット反転して1を足すと絶対値が得られる。先頭ビットが1なので負数と判断する。"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-02",
+   "title": "浮動小数点数の桁落ちが起こる演算",
+   "syllabus_id": "C1-1",
+   "concepts": [
+    "float"
+   ],
+   "attempts": [
+    {
+     "days_ago": 28,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "misconception",
+     "minutes": 4
+    },
+    {
+     "days_ago": 15,
+     "result": "partial",
+     "stage_after": 2,
+     "error_cause": "misconception",
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-03",
+   "title": "ド・モルガンの法則による論理式の簡略化",
+   "syllabus_id": "C1-1",
+   "concepts": [
+    "logic"
+   ],
+   "attempts": [
+    {
+     "days_ago": 26,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 2
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-04",
+   "title": "M/M/1待ち行列の平均待ち時間",
+   "syllabus_id": "C1-2",
+   "concepts": [
+    "queue",
+    "prob"
+   ],
+   "attempts": [
+    {
+     "days_ago": 25,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "prereq_gap",
+     "minutes": 6
+    },
+    {
+     "days_ago": 10,
+     "result": "incorrect",
+     "stage_after": 2,
+     "error_cause": "calculation",
+     "minutes": 5
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-05",
+   "title": "2分探索の最大比較回数",
+   "syllabus_id": "C2-2",
+   "concepts": [
+    "search",
+    "order"
+   ],
+   "attempts": [
+    {
+     "days_ago": 22,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 2
+    },
+    {
+     "days_ago": 9,
+     "result": "correct",
+     "stage_after": 4,
+     "minutes": 1
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "explanation": "1回の比較で範囲が半分になるので、n件では log2 n を切り上げた回数+1回以内で見つかる。"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-06",
+   "title": "クイックソートの平均計算量",
+   "syllabus_id": "C2-2",
+   "concepts": [
+    "sort",
+    "order"
+   ],
+   "attempts": [
+    {
+     "days_ago": 21,
+     "result": "partial",
+     "stage_after": 2,
+     "error_cause": "option_check",
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-07",
+   "title": "スタックを用いた逆ポーランド記法の評価",
+   "syllabus_id": "C2-1",
+   "concepts": [
+    "stack"
+   ],
+   "attempts": [
+    {
+     "days_ago": 19,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-08",
+   "title": "キャッシュの実効アクセス時間",
+   "syllabus_id": "C3-2",
+   "concepts": [
+    "cache"
+   ],
+   "attempts": [
+    {
+     "days_ago": 18,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "calculation",
+     "minutes": 4
+    },
+    {
+     "days_ago": 6,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-09",
+   "title": "パイプラインハザードの種類",
+   "syllabus_id": "C3-1",
+   "concepts": [
+    "pipeline"
+   ],
+   "attempts": [
+    {
+     "days_ago": 17,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "knowledge_gap",
+     "minutes": 2
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-10",
+   "title": "並列システムの稼働率",
+   "syllabus_id": "C4-2",
+   "concepts": [
+    "avail",
+    "mtbf"
+   ],
+   "attempts": [
+    {
+     "days_ago": 16,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 3
+    },
+    {
+     "days_ago": 4,
+     "result": "correct",
+     "stage_after": 4,
+     "minutes": 2
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "explanation": "並列はどちらかが動けばよいので 1-(1-0.9)(1-0.9)=0.99。直列と混同しないよう図を描く。"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-11",
+   "title": "ページ置換アルゴリズム LRU",
+   "syllabus_id": "C5-1",
+   "concepts": [
+    "vm"
+   ],
+   "attempts": [
+    {
+     "days_ago": 14,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "prereq_gap",
+     "minutes": 4
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-12",
+   "title": "第3正規形への分解",
+   "syllabus_id": "C9-2",
+   "concepts": [
+    "norm",
+    "fd"
+   ],
+   "attempts": [
+    {
+     "days_ago": 13,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "prereq_gap",
+     "minutes": 5
+    },
+    {
+     "days_ago": 3,
+     "result": "partial",
+     "stage_after": 2,
+     "error_cause": "misconception",
+     "minutes": 4
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-13",
+   "title": "GROUP BY と HAVING の使い分け",
+   "syllabus_id": "C9-3",
+   "concepts": [
+    "sql"
+   ],
+   "attempts": [
+    {
+     "days_ago": 12,
+     "result": "partial",
+     "stage_after": 2,
+     "error_cause": "misreading",
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-14",
+   "title": "デッドロックの発生条件",
+   "syllabus_id": "C9-4",
+   "concepts": [
+    "lock"
+   ],
+   "attempts": [
+    {
+     "days_ago": 11,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "knowledge_gap",
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-15",
+   "title": "サブネットマスクとホスト数",
+   "syllabus_id": "C10-3",
+   "concepts": [
+    "ip",
+    "bin"
+   ],
+   "attempts": [
+    {
+     "days_ago": 10,
+     "result": "incorrect",
+     "stage_after": 2,
+     "error_cause": "calculation",
+     "minutes": 4
+    },
+    {
+     "days_ago": 2,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-16",
+   "title": "デジタル署名で検証できること",
+   "syllabus_id": "C11-1",
+   "concepts": [
+    "sig",
+    "hash",
+    "pubkey"
+   ],
+   "attempts": [
+    {
+     "days_ago": 9,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "misconception",
+     "minutes": 2
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-17",
+   "title": "EVMのCPIとSPI",
+   "syllabus_id": "C14-7",
+   "concepts": [
+    "evm"
+   ],
+   "attempts": [
+    {
+     "days_ago": 7,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "knowledge_gap",
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-18",
+   "title": "損益分岐点売上高の計算",
+   "syllabus_id": "C22-3",
+   "concepts": [
+    "breakeven"
+   ],
+   "attempts": [
+    {
+     "days_ago": 5,
+     "result": "correct",
+     "stage_after": 3,
+     "minutes": 3
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-19",
+   "title": "TLSで用いる暗号方式の組合せ",
+   "syllabus_id": "C11-5",
+   "concepts": [
+    "tls",
+    "pki",
+    "symm"
+   ],
+   "attempts": [],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "A",
+   "source": "サンプルA-20",
+   "title": "インシデント管理と問題管理の違い",
+   "syllabus_id": "C15-4",
+   "concepts": [
+    "incident"
+   ],
+   "attempts": [],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)"
+  },
+  {
+   "exam_part": "B",
+   "source": "サンプルB-01",
+   "title": "Webアプリケーションの脆弱性対策(記述)",
+   "syllabus_id": "C11-4",
+   "concepts": [
+    "sqli",
+    "sql"
+   ],
+   "attempts": [
+    {
+     "days_ago": 15,
+     "result": "partial",
+     "stage_after": 2,
+     "error_cause": "expression",
+     "minutes": 30,
+     "score": 55
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "b_field": "B-SEC"
+  },
+  {
+   "exam_part": "B",
+   "source": "サンプルB-02",
+   "title": "再帰を用いた探索アルゴリズムのトレース",
+   "syllabus_id": "C2-2",
+   "concepts": [
+    "recursion",
+    "search"
+   ],
+   "attempts": [
+    {
+     "days_ago": 12,
+     "result": "partial",
+     "stage_after": 2,
+     "error_cause": "time_shortage",
+     "minutes": 35,
+     "score": 60
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "b_field": "B-PRG"
+  },
+  {
+   "exam_part": "B",
+   "source": "サンプルB-03",
+   "title": "社内ネットワークのアドレス設計",
+   "syllabus_id": "C10-3",
+   "concepts": [
+    "ip",
+    "dns"
+   ],
+   "attempts": [
+    {
+     "days_ago": 8,
+     "result": "incorrect",
+     "stage_after": 1,
+     "error_cause": "prereq_gap",
+     "minutes": 30,
+     "score": 35
+    }
+   ],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "b_field": "B-NW"
+  },
+  {
+   "exam_part": "B",
+   "source": "サンプルB-04",
+   "title": "受注管理データベースの設計とSQL",
+   "syllabus_id": "C9-2",
+   "concepts": [
+    "er",
+    "norm",
+    "sql"
+   ],
+   "attempts": [],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "b_field": "B-DB"
+  },
+  {
+   "exam_part": "B",
+   "source": "サンプルB-05",
+   "title": "進捗遅延プロジェクトの対策(EVM)",
+   "syllabus_id": "C14-7",
+   "concepts": [
+    "evm",
+    "cpm"
+   ],
+   "attempts": [],
+   "memo": "サンプル問題(架空。実在の過去問ではありません)",
+   "b_field": "B-PM"
+  }
+ ],
+ "sessions": [
+  {
+   "days_ago": 38,
+   "minutes": 60,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C1"
+  },
+  {
+   "days_ago": 37,
+   "minutes": 45,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C1"
+  },
+  {
+   "days_ago": 35,
+   "minutes": 30,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C1"
+  },
+  {
+   "days_ago": 33,
+   "minutes": 60,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C2"
+  },
+  {
+   "days_ago": 31,
+   "minutes": 40,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C2"
+  },
+  {
+   "days_ago": 29,
+   "minutes": 50,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C3"
+  },
+  {
+   "days_ago": 27,
+   "minutes": 20,
+   "exam_part": "A",
+   "activity": "review",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C1"
+  },
+  {
+   "days_ago": 26,
+   "minutes": 40,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C4"
+  },
+  {
+   "days_ago": 24,
+   "minutes": 30,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C4"
+  },
+  {
+   "days_ago": 22,
+   "minutes": 50,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C5"
+  },
+  {
+   "days_ago": 20,
+   "minutes": 60,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C9"
+  },
+  {
+   "days_ago": 19,
+   "minutes": 15,
+   "exam_part": "A",
+   "activity": "review",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C2"
+  },
+  {
+   "days_ago": 17,
+   "minutes": 40,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C9"
+  },
+  {
+   "days_ago": 15,
+   "minutes": 45,
+   "exam_part": "B",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 1,
+   "syllabus_id": "C11"
+  },
+  {
+   "days_ago": 14,
+   "minutes": 60,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C10"
+  },
+  {
+   "days_ago": 12,
+   "minutes": 50,
+   "exam_part": "B",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 1,
+   "syllabus_id": "C2"
+  },
+  {
+   "days_ago": 11,
+   "minutes": 30,
+   "exam_part": "A",
+   "activity": "output",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C9"
+  },
+  {
+   "days_ago": 9,
+   "minutes": 40,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C10"
+  },
+  {
+   "days_ago": 8,
+   "minutes": 45,
+   "exam_part": "B",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 1,
+   "syllabus_id": "C10"
+  },
+  {
+   "days_ago": 6,
+   "minutes": 20,
+   "exam_part": "A",
+   "activity": "review",
+   "note": "サンプル学習記録",
+   "book_index": 0
+  },
+  {
+   "days_ago": 5,
+   "minutes": 40,
+   "exam_part": "A",
+   "activity": "input",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C14"
+  },
+  {
+   "days_ago": 4,
+   "minutes": 25,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C4"
+  },
+  {
+   "days_ago": 3,
+   "minutes": 30,
+   "exam_part": "A",
+   "activity": "output",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C9"
+  },
+  {
+   "days_ago": 2,
+   "minutes": 30,
+   "exam_part": "A",
+   "activity": "practice",
+   "note": "サンプル学習記録",
+   "book_index": 0,
+   "syllabus_id": "C10"
+  },
+  {
+   "days_ago": 1,
+   "minutes": 15,
+   "exam_part": "A",
+   "activity": "review",
+   "note": "サンプル学習記録",
+   "book_index": 0
+  }
+ ]
+}
