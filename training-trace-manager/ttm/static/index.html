@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研修要求トレーサビリティ管理</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar">
+  <div class="brand">研修要求トレーサビリティ管理</div>
+  <label class="proj">
+    <span class="sr">研修プロジェクト</span>
+    <select id="projectSelect" aria-label="研修プロジェクト"></select>
+  </label>
+  <span id="sampleBadge" class="badge-sample" hidden>サンプルデータ</span>
+  <div class="spacer"></div>
+  <label class="actor">利用者名
+    <input id="actorInput" type="text" maxlength="100" placeholder="未設定" autocomplete="off">
+  </label>
+  <button id="themeBtn" class="btn ghost" type="button" title="表示テーマを切り替え">テーマ</button>
+  <button id="helpBtn" class="btn ghost" type="button" title="キーボード操作 (?)">?</button>
+</header>
+<div class="layout">
+  <nav class="sidenav" aria-label="メインメニュー">
+    <a href="#/dashboard" data-view="dashboard"><span>ダッシュボード</span><kbd>g d</kbd></a>
+    <a href="#/items" data-view="items"><span>項目管理</span><kbd>g i</kbd></a>
+    <a href="#/matrix" data-view="matrix"><span>対応表</span><kbd>g m</kbd></a>
+    <a href="#/issues" data-view="issues"><span>検出結果</span><kbd>g c</kbd></a>
+    <a href="#/impact" data-view="impact"><span>変更影響分析</span><kbd>g e</kbd></a>
+    <a href="#/approval" data-view="approval"><span>承認・未対応</span><kbd>g a</kbd></a>
+    <a href="#/history" data-view="history"><span>履歴・差分</span><kbd>g h</kbd></a>
+    <a href="#/data" data-view="data"><span>出力・バックアップ</span><kbd>g x</kbd></a>
+    <a href="#/settings" data-view="settings"><span>プロジェクト設定</span><kbd>g s</kbd></a>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+  <aside id="drawer" class="drawer" hidden aria-label="項目詳細"></aside>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="/app.js"></script>
+</body>
+</html>

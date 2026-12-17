@@ -1,0 +1,933 @@
+{
+ "format": "ttm-sample",
+ "note": "サンプルデータ(架空)。実在の顧客・研修とは関係ありません。",
+ "project": {
+  "code": "PMO",
+  "name": "【サンプル】PMO基礎研修",
+  "customer": "サンプル情報システム株式会社(架空)",
+  "description": "PMO配属1年未満の社員を対象に、進捗・課題・リスク・EVMによる定量管理と会議体運営の基礎を2日間で習得させる。",
+  "total_minutes": 720,
+  "days": 2
+ },
+ "items": [
+  {
+   "key": "CR-001",
+   "type": "CR",
+   "title": "PMO要員がプロジェクト状況を定量的に把握・報告できること",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "source": "研修提案依頼書",
+    "stakeholder": "PMO室長"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CR-002",
+   "type": "CR",
+   "title": "社内標準のプロジェクト管理プロセスを理解させること",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "source": "研修提案依頼書",
+    "stakeholder": "品質管理部"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CR-003",
+   "type": "CR",
+   "title": "受講後すぐに現場の会議体運営を支援できること",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "source": "キックオフ議事録",
+    "stakeholder": "PMO室長"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-001",
+   "type": "TR",
+   "title": "PMOの役割と社内標準プロセスを説明できるようにする",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "rationale": "CR-002"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-002",
+   "type": "TR",
+   "title": "進捗・課題・リスクを管理表で管理し報告できるようにする",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "rationale": "CR-001"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-003",
+   "type": "TR",
+   "title": "EVMの基本指標を算出・解釈できるようにする",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "rationale": "CR-001の定量化"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-004",
+   "type": "TR",
+   "title": "定例会議の準備・議事録・アクション管理を実践できるようにする",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "rationale": "CR-003"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CON-001",
+   "type": "CON",
+   "title": "研修期間は2日間(計720分)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "category": "時間",
+    "value": "720分"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CON-002",
+   "type": "CON",
+   "title": "使用ツールはExcelのみ(専用PMツールは使用不可)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "category": "環境",
+    "value": "Microsoft Excel"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CON-003",
+   "type": "CON",
+   "title": "演習で実在プロジェクトの情報を使わない",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "category": "規程",
+    "value": "架空ケースのみ使用"
+   },
+   "tags": ""
+  },
+  {
+   "key": "LP-001",
+   "type": "LP",
+   "title": "PMO配属1年未満の社員",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "role": "PMO担当",
+    "headcount": 20,
+    "prerequisite": "Excel基本操作、開発プロジェクト参加経験1年程度"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-001",
+   "type": "OBJ",
+   "title": "PMOの役割・機能を3つ以上説明できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "理解",
+    "criteria": "確認テストで正答率80%以上"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-002",
+   "type": "OBJ",
+   "title": "社内標準プロセスのフェーズと主要成果物を説明できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "理解"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-003",
+   "type": "OBJ",
+   "title": "WBSとガントチャートから進捗率を算出できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-004",
+   "type": "OBJ",
+   "title": "課題・リスク管理表を作成し、優先度を判断できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-005",
+   "type": "OBJ",
+   "title": "PV・EV・ACからSPI・CPIを算出し、状況を解釈できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "level": "分析"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-006",
+   "type": "OBJ",
+   "title": "定例会議の議事録とアクションリストを作成できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CUR-001",
+   "type": "CUR",
+   "title": "PMOの役割と社内標準プロセス",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 1,
+    "order": 1,
+    "method": "講義"
+   },
+   "tags": "",
+   "minutes": 120
+  },
+  {
+   "key": "CUR-002",
+   "type": "CUR",
+   "title": "スケジュール・進捗管理",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 1,
+    "order": 2,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 150
+  },
+  {
+   "key": "CUR-003",
+   "type": "CUR",
+   "title": "課題・リスク管理",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 1,
+    "order": 3,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 120
+  },
+  {
+   "key": "CUR-004",
+   "type": "CUR",
+   "title": "EVMによる定量管理",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 2,
+    "order": 1,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 180
+  },
+  {
+   "key": "CUR-005",
+   "type": "CUR",
+   "title": "会議体運営と報告",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 2,
+    "order": 2,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 120
+  },
+  {
+   "key": "CUR-006",
+   "type": "CUR",
+   "title": "総合ケース演習・振り返り",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 2,
+    "order": 3,
+    "method": "グループワーク"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "MAT-001",
+   "type": "MAT",
+   "title": "PMO概論(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/pmo01.pptx",
+    "pages": 24
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-002",
+   "type": "MAT",
+   "title": "社内標準プロセス解説テキスト",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "テキスト",
+    "ref": "text/pmo_process.docx",
+    "pages": 20
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-003",
+   "type": "MAT",
+   "title": "進捗管理(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/pmo02.pptx",
+    "pages": 26
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-004",
+   "type": "MAT",
+   "title": "課題・リスク管理表テンプレート",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "その他",
+    "ref": "templates/risk_register.xlsx"
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-005",
+   "type": "MAT",
+   "title": "EVM解説(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/pmo04_evm.pptx",
+    "pages": 30
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-006",
+   "type": "MAT",
+   "title": "議事録・アクションリストテンプレート",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "その他",
+    "ref": "templates/minutes.xlsx"
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-007",
+   "type": "MAT",
+   "title": "総合ケース演習資料(架空プロジェクト)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "テキスト",
+    "ref": "text/pmo_case.docx",
+    "pages": 12
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-008",
+   "type": "MAT",
+   "title": "プロジェクト管理用語集(参考資料)",
+   "description": "",
+   "status": "レビュー待ち",
+   "progress": "対応中",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "テキスト",
+    "ref": "text/glossary.pdf",
+    "pages": 8
+   },
+   "tags": ""
+  },
+  {
+   "key": "EX-001",
+   "type": "EX",
+   "title": "進捗率算出演習",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "進捗集計シート"
+   },
+   "tags": "",
+   "minutes": 40
+  },
+  {
+   "key": "EX-002",
+   "type": "EX",
+   "title": "リスク洗い出しグループワーク",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "グループ",
+    "deliverable": "リスク管理表"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "EX-003",
+   "type": "EX",
+   "title": "EVM計算演習",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "EVM計算シート"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "EX-004",
+   "type": "EX",
+   "title": "模擬定例会議ロールプレイ",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "グループ",
+    "deliverable": "議事録・アクションリスト"
+   },
+   "tags": "",
+   "minutes": 90
+  },
+  {
+   "key": "EX-005",
+   "type": "EX",
+   "title": "総合ケース演習",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "グループ",
+    "deliverable": "状況報告書(1枚)"
+   },
+   "tags": "",
+   "minutes": 70
+  },
+  {
+   "key": "EV-001",
+   "type": "EV",
+   "title": "確認テスト(PMO・社内標準)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "テスト",
+    "criteria": "80点以上",
+    "weight": 30
+   },
+   "tags": ""
+  },
+  {
+   "key": "EV-002",
+   "type": "EV",
+   "title": "進捗・EVM計算問題",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "テスト",
+    "criteria": "SPI・CPIの算出と解釈が正しい",
+    "weight": 30
+   },
+   "tags": ""
+  },
+  {
+   "key": "EV-003",
+   "type": "EV",
+   "title": "リスク管理表の提出物評価",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "レポート",
+    "criteria": "影響度・発生確率・対応策が記載されている",
+    "weight": 20
+   },
+   "tags": ""
+  },
+  {
+   "key": "EV-004",
+   "type": "EV",
+   "title": "ケース演習発表の観察評価",
+   "description": "",
+   "status": "レビュー待ち",
+   "progress": "対応中",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "観察",
+    "criteria": "ルーブリックで3段階評価",
+    "weight": 20
+   },
+   "tags": ""
+  },
+  {
+   "key": "FB-001",
+   "type": "FB",
+   "title": "顧客研修担当: EVMが難しいので事例を増やしてほしい",
+   "description": "前回実施後の振り返り会議で指摘。",
+   "status": "承認済",
+   "progress": "対応中",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "received_on": "2026-09-30",
+    "provider": "顧客研修担当",
+    "channel": "会議"
+   },
+   "tags": ""
+  },
+  {
+   "key": "FB-002",
+   "type": "FB",
+   "title": "前回受講者: 会議ロールプレイが実務に役立った",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "低",
+   "owner": "",
+   "attrs": {
+    "received_on": "2026-09-25",
+    "provider": "前回受講者",
+    "channel": "アンケート"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CHG-001",
+   "type": "CHG",
+   "title": "EVM単元に事例演習を追加し、総合ケース演習を短縮する",
+   "description": "EVM単元の時間内で事例を追加し、全体時間を720分に収める。",
+   "status": "承認済",
+   "progress": "対応中",
+   "priority": "高",
+   "owner": "講師",
+   "attrs": {
+    "requested_by": "顧客研修担当",
+    "requested_on": "2026-10-05",
+    "due": "2027-01-31",
+    "reason": "FB-001への対応"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CHG-002",
+   "type": "CHG",
+   "title": "リモート会議の運営ポイントを追加する",
+   "description": "",
+   "status": "下書き",
+   "progress": "未着手",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "requested_by": "PMO室長",
+    "requested_on": "2026-12-03",
+    "reason": "オンライン定例会議が増加しているため"
+   },
+   "tags": ""
+  }
+ ],
+ "links": [
+  [
+   "CR-002",
+   "TR-001"
+  ],
+  [
+   "CR-001",
+   "TR-002"
+  ],
+  [
+   "CR-001",
+   "TR-003"
+  ],
+  [
+   "CR-003",
+   "TR-004"
+  ],
+  [
+   "CON-001",
+   "TR-001",
+   "制約"
+  ],
+  [
+   "CON-002",
+   "MAT-004"
+  ],
+  [
+   "CON-002",
+   "MAT-006"
+  ],
+  [
+   "CON-003",
+   "MAT-007"
+  ],
+  [
+   "LP-001",
+   "TR-001"
+  ],
+  [
+   "LP-001",
+   "TR-002"
+  ],
+  [
+   "TR-001",
+   "OBJ-001"
+  ],
+  [
+   "TR-001",
+   "OBJ-002"
+  ],
+  [
+   "TR-002",
+   "OBJ-003"
+  ],
+  [
+   "TR-002",
+   "OBJ-004"
+  ],
+  [
+   "TR-003",
+   "OBJ-005"
+  ],
+  [
+   "TR-004",
+   "OBJ-006"
+  ],
+  [
+   "OBJ-001",
+   "CUR-001"
+  ],
+  [
+   "OBJ-002",
+   "CUR-001"
+  ],
+  [
+   "OBJ-003",
+   "CUR-002"
+  ],
+  [
+   "OBJ-004",
+   "CUR-003"
+  ],
+  [
+   "OBJ-005",
+   "CUR-004"
+  ],
+  [
+   "OBJ-006",
+   "CUR-005"
+  ],
+  [
+   "OBJ-004",
+   "CUR-006"
+  ],
+  [
+   "OBJ-005",
+   "CUR-006"
+  ],
+  [
+   "CUR-001",
+   "MAT-001"
+  ],
+  [
+   "CUR-001",
+   "MAT-002"
+  ],
+  [
+   "OBJ-002",
+   "MAT-002"
+  ],
+  [
+   "CUR-002",
+   "MAT-003"
+  ],
+  [
+   "CUR-003",
+   "MAT-004"
+  ],
+  [
+   "CUR-004",
+   "MAT-005"
+  ],
+  [
+   "CUR-005",
+   "MAT-006"
+  ],
+  [
+   "CUR-006",
+   "MAT-007"
+  ],
+  [
+   "CUR-002",
+   "EX-001"
+  ],
+  [
+   "CUR-003",
+   "EX-002"
+  ],
+  [
+   "CUR-004",
+   "EX-003"
+  ],
+  [
+   "CUR-005",
+   "EX-004"
+  ],
+  [
+   "CUR-006",
+   "EX-005"
+  ],
+  [
+   "MAT-003",
+   "EX-001"
+  ],
+  [
+   "MAT-004",
+   "EX-002"
+  ],
+  [
+   "MAT-005",
+   "EX-003"
+  ],
+  [
+   "MAT-006",
+   "EX-004"
+  ],
+  [
+   "MAT-007",
+   "EX-005"
+  ],
+  [
+   "OBJ-003",
+   "EX-001"
+  ],
+  [
+   "OBJ-001",
+   "EV-001"
+  ],
+  [
+   "OBJ-002",
+   "EV-001"
+  ],
+  [
+   "OBJ-003",
+   "EV-002"
+  ],
+  [
+   "OBJ-005",
+   "EV-002"
+  ],
+  [
+   "EX-003",
+   "EV-002"
+  ],
+  [
+   "EX-002",
+   "EV-003"
+  ],
+  [
+   "OBJ-004",
+   "EV-003"
+  ],
+  [
+   "EX-005",
+   "EV-004"
+  ],
+  [
+   "FB-001",
+   "CHG-001"
+  ],
+  [
+   "CHG-001",
+   "CUR-004"
+  ],
+  [
+   "CHG-001",
+   "CUR-006"
+  ],
+  [
+   "CHG-001",
+   "EX-003"
+  ],
+  [
+   "CHG-001",
+   "MAT-005"
+  ],
+  [
+   "CHG-002",
+   "CUR-005"
+  ],
+  [
+   "CHG-002",
+   "MAT-006"
+  ]
+ ]
+}

@@ -1,0 +1,1061 @@
+{
+ "format": "ttm-sample",
+ "note": "サンプルデータ(架空)。実在の顧客・研修とは関係ありません。",
+ "project": {
+  "code": "PY",
+  "name": "【サンプル】新入社員向けPython基礎研修",
+  "customer": "サンプル商事株式会社(架空)",
+  "description": "プログラミング未経験者を含む新入社員40名を対象に、業務データ処理の自動化に必要なPython基礎を3日間で習得させる。",
+  "total_minutes": 1080,
+  "days": 3
+ },
+ "items": [
+  {
+   "key": "CR-001",
+   "type": "CR",
+   "title": "新入社員が業務データ処理を自動化できるようになること",
+   "description": "人事部からの研修依頼書(第1版)に基づく最上位要求。",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "営業担当",
+   "attrs": {
+    "source": "研修依頼書 v1",
+    "stakeholder": "人事部 研修課"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CR-002",
+   "type": "CR",
+   "title": "研修後に自習を継続できる基礎力をつけること",
+   "description": "配属後のOJTで自走できること。",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "source": "ヒアリング議事録",
+    "stakeholder": "人事部 研修課"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CR-003",
+   "type": "CR",
+   "title": "受講者の習得度を客観的に把握したい",
+   "description": "配属先決定の参考とするため、評価結果を報告してほしい。",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "source": "研修依頼書 v1",
+    "stakeholder": "人事部長"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-001",
+   "type": "TR",
+   "title": "Pythonの基本文法(変数・型・制御構文・関数)を習得させる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "rationale": "CR-001の前提となる基礎技能"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-002",
+   "type": "TR",
+   "title": "ファイル・CSVデータを扱う処理を作成できるようにする",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "rationale": "業務データの多くがCSVで提供されるため"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-003",
+   "type": "TR",
+   "title": "エラーメッセージを読み、自力でデバッグできるようにする",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "rationale": "自走力(CR-002)の中核"
+   },
+   "tags": ""
+  },
+  {
+   "key": "TR-004",
+   "type": "TR",
+   "title": "理解度テストと実技評価で習得度を測定・報告する",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "rationale": "CR-003への対応"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CON-001",
+   "type": "CON",
+   "title": "研修期間は3日間(1日6時間、計1080分)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "category": "時間",
+    "value": "1080分"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CON-002",
+   "type": "CON",
+   "title": "受講者PCはWindows・管理者権限なし。Python 3.12とVS Codeは事前導入済み",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "category": "環境",
+    "value": "Windows 11 / Python 3.12 / VS Code"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CON-003",
+   "type": "CON",
+   "title": "社外クラウドサービスへの業務データ送信は禁止",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "category": "規程",
+    "value": "情報セキュリティ規程 第12条"
+   },
+   "tags": ""
+  },
+  {
+   "key": "LP-001",
+   "type": "LP",
+   "title": "新入社員(プログラミング未経験)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "role": "総合職(文系出身含む)",
+    "headcount": 30,
+    "prerequisite": "PC基本操作、Excel基本操作"
+   },
+   "tags": ""
+  },
+  {
+   "key": "LP-002",
+   "type": "LP",
+   "title": "新入社員(情報系出身・基礎経験あり)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "role": "総合職",
+    "headcount": 10,
+    "prerequisite": "何らかの言語で簡単なプログラムを書いた経験"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-001",
+   "type": "OBJ",
+   "title": "変数・データ型・演算子を用いた簡単なプログラムを書ける",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用",
+    "criteria": "四則演算と文字列操作を含む10行程度のプログラムを独力で作成できる"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-002",
+   "type": "OBJ",
+   "title": "if文・for文・while文で条件分岐と繰返しを実装できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用",
+    "criteria": "FizzBuzz相当の課題を15分以内に作成できる"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-003",
+   "type": "OBJ",
+   "title": "関数を定義し、処理を部品化できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用",
+    "criteria": "引数・戻り値のある関数を設計できる"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-004",
+   "type": "OBJ",
+   "title": "リスト・辞書を使ってデータを集計できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用",
+    "criteria": "カテゴリ別合計を辞書で集計できる"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-005",
+   "type": "OBJ",
+   "title": "CSVファイルを読み込み、集計結果をファイルに出力できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "level": "応用",
+    "criteria": "売上CSVから月別集計CSVを出力できる"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-006",
+   "type": "OBJ",
+   "title": "例外メッセージを読み、原因を特定して修正できる",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "分析",
+    "criteria": "典型的な例外5種の原因を説明し修正できる"
+   },
+   "tags": ""
+  },
+  {
+   "key": "OBJ-007",
+   "type": "OBJ",
+   "title": "公式ドキュメントを参照して未知の機能を調べられる",
+   "description": "",
+   "status": "下書き",
+   "progress": "対応中",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "level": "応用",
+    "criteria": "標準ライブラリの関数を自力で調べて使える"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CUR-001",
+   "type": "CUR",
+   "title": "オリエンテーション・開発環境の確認",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 1,
+    "order": 1,
+    "method": "講義"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "CUR-002",
+   "type": "CUR",
+   "title": "変数・データ型・演算子",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 1,
+    "order": 2,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 150
+  },
+  {
+   "key": "CUR-003",
+   "type": "CUR",
+   "title": "条件分岐と繰返し",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 1,
+    "order": 3,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 150
+  },
+  {
+   "key": "CUR-004",
+   "type": "CUR",
+   "title": "関数とモジュール",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 2,
+    "order": 1,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 180
+  },
+  {
+   "key": "CUR-005",
+   "type": "CUR",
+   "title": "リストと辞書によるデータ処理",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 2,
+    "order": 2,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 180
+  },
+  {
+   "key": "CUR-006",
+   "type": "CUR",
+   "title": "ファイル入出力とCSV処理",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 3,
+    "order": 1,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 180
+  },
+  {
+   "key": "CUR-007",
+   "type": "CUR",
+   "title": "デバッグと例外処理",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 3,
+    "order": 2,
+    "method": "講義+演習"
+   },
+   "tags": "",
+   "minutes": 90
+  },
+  {
+   "key": "CUR-008",
+   "type": "CUR",
+   "title": "総合演習・理解度テスト・振り返り",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "day": 3,
+    "order": 3,
+    "method": "演習"
+   },
+   "tags": "",
+   "minutes": 90
+  },
+  {
+   "key": "MAT-001",
+   "type": "MAT",
+   "title": "第1章 Python入門(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/py01_intro.pptx",
+    "pages": 32
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-002",
+   "type": "MAT",
+   "title": "第2章 制御構文(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/py02_control.pptx",
+    "pages": 28
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-003",
+   "type": "MAT",
+   "title": "第3章 関数とモジュール(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/py03_function.pptx",
+    "pages": 30
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-004",
+   "type": "MAT",
+   "title": "第4章 リストと辞書(スライド)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "スライド",
+    "ref": "slides/py04_collection.pptx",
+    "pages": 34
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-005",
+   "type": "MAT",
+   "title": "第5章 ファイル処理ハンズオン手順書",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "ハンズオン手順書",
+    "ref": "text/py05_file_handson.docx",
+    "pages": 18
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-006",
+   "type": "MAT",
+   "title": "VS Code操作早見表",
+   "description": "",
+   "status": "下書き",
+   "progress": "対応中",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "テキスト",
+    "ref": "text/vscode_cheatsheet.pdf",
+    "pages": 2
+   },
+   "tags": ""
+  },
+  {
+   "key": "MAT-007",
+   "type": "MAT",
+   "title": "総合演習 課題説明書",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "format": "テキスト",
+    "ref": "text/py_final_assignment.docx",
+    "pages": 6
+   },
+   "tags": ""
+  },
+  {
+   "key": "EX-001",
+   "type": "EX",
+   "title": "計算プログラム作成演習",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "calc.py"
+   },
+   "tags": "",
+   "minutes": 30
+  },
+  {
+   "key": "EX-002",
+   "type": "EX",
+   "title": "FizzBuzzと成績判定プログラム",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "fizzbuzz.py, grade.py"
+   },
+   "tags": "",
+   "minutes": 45
+  },
+  {
+   "key": "EX-003",
+   "type": "EX",
+   "title": "関数化リファクタリング演習",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "ペア",
+    "deliverable": "refactor.py"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "EX-004",
+   "type": "EX",
+   "title": "売上データ集計(リスト・辞書)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "sales_summary.py"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "EX-005",
+   "type": "EX",
+   "title": "CSV売上レポート作成",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "report.py, monthly.csv"
+   },
+   "tags": "",
+   "minutes": 90
+  },
+  {
+   "key": "EX-006",
+   "type": "EX",
+   "title": "バグ修正演習",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "修正済みコードと原因メモ"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "EX-007",
+   "type": "EX",
+   "title": "エラーメッセージ読解ワーク",
+   "description": "",
+   "status": "レビュー待ち",
+   "progress": "対応中",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "ペア",
+    "deliverable": "読解ワークシート"
+   },
+   "tags": "",
+   "minutes": 45
+  },
+  {
+   "key": "EX-008",
+   "type": "EX",
+   "title": "総合演習: 勤怠データ集計ツール",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "mode": "個人",
+    "deliverable": "attendance.py"
+   },
+   "tags": "",
+   "minutes": 60
+  },
+  {
+   "key": "EV-001",
+   "type": "EV",
+   "title": "理解度テスト(選択式20問)",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "テスト",
+    "criteria": "70点以上で合格",
+    "weight": 40
+   },
+   "tags": ""
+  },
+  {
+   "key": "EV-002",
+   "type": "EV",
+   "title": "総合演習の実技評価",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "実技",
+    "criteria": "評価ルーブリック4観点で合計12点以上",
+    "weight": 40
+   },
+   "tags": ""
+  },
+  {
+   "key": "EV-003",
+   "type": "EV",
+   "title": "デバッグ実技チェック",
+   "description": "",
+   "status": "承認済",
+   "progress": "対応済",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "観察",
+    "criteria": "5問中4問を制限時間内に修正",
+    "weight": 20
+   },
+   "tags": ""
+  },
+  {
+   "key": "EV-004",
+   "type": "EV",
+   "title": "受講者アンケート(満足度・自信度)",
+   "description": "",
+   "status": "下書き",
+   "progress": "対応中",
+   "priority": "中",
+   "owner": "",
+   "attrs": {
+    "method": "アンケート",
+    "criteria": "満足度4.0以上(5段階)"
+   },
+   "tags": ""
+  },
+  {
+   "key": "FB-001",
+   "type": "FB",
+   "title": "前回研修アンケート: ファイル処理の演習時間が足りない",
+   "description": "自由記述で同趣旨の意見が12件。",
+   "status": "承認済",
+   "progress": "対応中",
+   "priority": "高",
+   "owner": "",
+   "attrs": {
+    "received_on": "2026-10-20",
+    "provider": "前回受講者",
+    "channel": "アンケート"
+   },
+   "tags": ""
+  },
+  {
+   "key": "FB-002",
+   "type": "FB",
+   "title": "人事部: Gitの基礎も扱ってほしい",
+   "description": "次年度以降の検討事項として受領。",
+   "status": "承認済",
+   "progress": "未着手",
+   "priority": "低",
+   "owner": "",
+   "attrs": {
+    "received_on": "2026-11-05",
+    "provider": "人事部 研修課",
+    "channel": "会議"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CHG-001",
+   "type": "CHG",
+   "title": "ファイル処理の演習時間を30分延長する",
+   "description": "FB-001を受けて、CUR-006とEX-005の時間配分を見直す。",
+   "status": "レビュー待ち",
+   "progress": "未着手",
+   "priority": "高",
+   "owner": "講師",
+   "attrs": {
+    "requested_by": "研修企画担当",
+    "requested_on": "2026-11-10",
+    "due": "2027-01-15",
+    "reason": "前回アンケートで演習時間不足の指摘が多数あったため"
+   },
+   "tags": ""
+  },
+  {
+   "key": "CHG-002",
+   "type": "CHG",
+   "title": "生成AIによるコード解説の活用方法を追加する",
+   "description": "CON-003(社外送信禁止)との整合確認が必要。",
+   "status": "下書き",
+   "progress": "未着手",
+   "priority": "中",
+   "owner": "講師",
+   "attrs": {
+    "requested_by": "人事部 研修課",
+    "requested_on": "2026-12-01",
+    "reason": "配属先での生成AI活用が始まるため"
+   },
+   "tags": ""
+  }
+ ],
+ "links": [
+  [
+   "CR-001",
+   "TR-001"
+  ],
+  [
+   "CR-001",
+   "TR-002"
+  ],
+  [
+   "CR-002",
+   "TR-003"
+  ],
+  [
+   "CR-003",
+   "TR-004"
+  ],
+  [
+   "CON-001",
+   "TR-004",
+   "制約"
+  ],
+  [
+   "CON-002",
+   "CUR-001"
+  ],
+  [
+   "CON-003",
+   "TR-002"
+  ],
+  [
+   "LP-001",
+   "TR-001"
+  ],
+  [
+   "LP-002",
+   "TR-001"
+  ],
+  [
+   "LP-001",
+   "MAT-006"
+  ],
+  [
+   "TR-001",
+   "OBJ-001"
+  ],
+  [
+   "TR-001",
+   "OBJ-002"
+  ],
+  [
+   "TR-001",
+   "OBJ-003"
+  ],
+  [
+   "TR-002",
+   "OBJ-004"
+  ],
+  [
+   "TR-002",
+   "OBJ-005"
+  ],
+  [
+   "TR-003",
+   "OBJ-006"
+  ],
+  [
+   "TR-003",
+   "OBJ-007"
+  ],
+  [
+   "OBJ-001",
+   "CUR-002"
+  ],
+  [
+   "OBJ-002",
+   "CUR-003"
+  ],
+  [
+   "OBJ-003",
+   "CUR-004"
+  ],
+  [
+   "OBJ-004",
+   "CUR-005"
+  ],
+  [
+   "OBJ-005",
+   "CUR-006"
+  ],
+  [
+   "OBJ-006",
+   "CUR-007"
+  ],
+  [
+   "OBJ-007",
+   "CUR-007"
+  ],
+  [
+   "OBJ-005",
+   "CUR-008"
+  ],
+  [
+   "CUR-001",
+   "MAT-001"
+  ],
+  [
+   "CUR-002",
+   "MAT-001"
+  ],
+  [
+   "CUR-003",
+   "MAT-002"
+  ],
+  [
+   "CUR-004",
+   "MAT-003"
+  ],
+  [
+   "CUR-005",
+   "MAT-004"
+  ],
+  [
+   "CUR-006",
+   "MAT-005"
+  ],
+  [
+   "CUR-008",
+   "MAT-007"
+  ],
+  [
+   "CUR-002",
+   "EX-001"
+  ],
+  [
+   "CUR-003",
+   "EX-002"
+  ],
+  [
+   "CUR-004",
+   "EX-003"
+  ],
+  [
+   "CUR-005",
+   "EX-004"
+  ],
+  [
+   "CUR-006",
+   "EX-005"
+  ],
+  [
+   "CUR-007",
+   "EX-006"
+  ],
+  [
+   "CUR-007",
+   "EX-007"
+  ],
+  [
+   "CUR-008",
+   "EX-008"
+  ],
+  [
+   "MAT-001",
+   "EX-001"
+  ],
+  [
+   "MAT-002",
+   "EX-002"
+  ],
+  [
+   "MAT-003",
+   "EX-003"
+  ],
+  [
+   "MAT-004",
+   "EX-004"
+  ],
+  [
+   "MAT-005",
+   "EX-005"
+  ],
+  [
+   "MAT-007",
+   "EX-008"
+  ],
+  [
+   "OBJ-001",
+   "EX-001"
+  ],
+  [
+   "OBJ-006",
+   "EX-006"
+  ],
+  [
+   "OBJ-001",
+   "EV-001"
+  ],
+  [
+   "OBJ-002",
+   "EV-001"
+  ],
+  [
+   "OBJ-003",
+   "EV-001"
+  ],
+  [
+   "OBJ-004",
+   "EV-001"
+  ],
+  [
+   "EX-008",
+   "EV-002"
+  ],
+  [
+   "EX-005",
+   "EV-002"
+  ],
+  [
+   "OBJ-005",
+   "EV-002"
+  ],
+  [
+   "EX-006",
+   "EV-003"
+  ],
+  [
+   "TR-004",
+   "EV-001"
+  ],
+  [
+   "TR-004",
+   "EV-002"
+  ],
+  [
+   "CR-003",
+   "EV-004",
+   "関連"
+  ],
+  [
+   "FB-001",
+   "CHG-001"
+  ],
+  [
+   "CHG-001",
+   "CUR-006"
+  ],
+  [
+   "CHG-001",
+   "EX-005"
+  ],
+  [
+   "CHG-002",
+   "CUR-007"
+  ],
+  [
+   "CHG-002",
+   "OBJ-007"
+  ]
+ ]
+}
