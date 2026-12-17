@@ -88,6 +88,9 @@ def make_handler(app):
                 body = json.dumps(body, ensure_ascii=False).encode("utf-8")
             elif isinstance(body, str):
                 body = body.encode("utf-8")
+            if int(self.headers.get("Content-Length") or 0) > 0 and not getattr(self, "_body_read", False):
+                # 本文を読まずに応答する場合、残った本文が次の要求と誤認されないよう接続を閉じる
+                self.close_connection = True
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
@@ -116,8 +119,8 @@ def make_handler(app):
         def _read_body(self, limit):
             length = int(self.headers.get("Content-Length") or 0)
             if length > limit:
-                self.close_connection = True  # 本文を読まずに応答するため接続を閉じる
                 raise HttpError(413, f"データが大きすぎます(上限 {limit // (1024 * 1024)}MB)")
+            self._body_read = True
             return self.rfile.read(length) if length else b""
 
         def _json_body(self):
@@ -133,6 +136,7 @@ def make_handler(app):
             return data
 
         def _dispatch(self, method):
+            self._body_read = False  # 持続接続では同じインスタンスが複数の要求を処理するため毎回初期化
             try:
                 self._check_host()
                 parsed = urllib.parse.urlparse(self.path)
