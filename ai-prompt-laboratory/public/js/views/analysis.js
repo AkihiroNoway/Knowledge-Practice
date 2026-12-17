@@ -124,7 +124,7 @@ export async function render(main, { query }) {
 
   function reproHtml(data) {
     const r = reproducibility(data);
-    return `<p class="help">同一条件(同じプロンプト版・変数値・提供元・モデル・設定・利用経路)で2回以上実行した記録を自動でまとめ、出力の類似度と評価のばらつきを算出します。類似度 80%以上=高、60%以上=中、それ未満=低(表層的な文字列の近さであり、内容の同等性は出力比較とルーブリックの「再現性」観点で確認してください)。</p>
+    return `<p class="help">同一条件(同じプロンプト版・変数値・提供元・モデル・設定・利用経路)で2回以上実行した記録を自動でまとめ、出力の類似度と評価のばらつきを算出します。類似度 80%以上=高、60%以上=中、それ未満=低(同一条件が41件以上ある場合は先頭40件で算出。表層的な文字列の近さであり、内容の同等性は出力比較とルーブリックの「再現性」観点で確認してください)。</p>
       <div class="kpis"><div class="kpi"><div class="label">検証可能な条件(2回以上)</div><div class="value">${r.testable.length}</div></div><div class="kpi"><div class="label">未検証の条件(1回のみ)</div><div class="value">${r.single.length}</div></div></div>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>プロンプト版</th><th>提供元 / モデル</th><th>設定</th><th class="num">回数</th><th class="num">平均類似度</th><th class="num">最小類似度</th><th>判定</th><th class="num">評価平均</th><th class="num">評価の標準偏差</th><th class="num">文字数の変動係数</th><th class="num">時間の変動係数</th><th></th></tr></thead><tbody>
       ${r.testable.map((x) => `<tr><td>${esc(x.promptLabel)}${Object.keys(x.variables).length ? `<div class="small muted">${esc(Object.entries(x.variables).map(([k, v]) => `${k}=${String(v).slice(0, 20)}`).join(', '))}</div>` : ''}</td>

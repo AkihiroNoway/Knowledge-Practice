@@ -178,7 +178,7 @@ function sanitizeRecord(col, rec, errors, idx) {
     return null;
   }
   try {
-    const value = validate(col, rec);
+    const value = validate(col, rec, { importing: true });
     const out = { id: rec.id, ...value, createdAt: validDate(rec.createdAt), updatedAt: validDate(rec.updatedAt || rec.createdAt) };
     if (col === 'versions') {
       if (!Number.isInteger(rec.versionNo) || rec.versionNo < 1) { errors.push(`versions[${idx}]: versionNo が不正です`); return null; }

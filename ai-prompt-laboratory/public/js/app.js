@@ -41,6 +41,7 @@ export async function route() {
   const token = ++rendering;
   const { path, query } = parseHash();
   const main = $('#main');
+  closeModal(); // 画面遷移時に開いたままのダイアログを閉じる
   updateBanner();
   for (const [re, nav, fn] of routes) {
     const m = path.match(re);

@@ -82,7 +82,7 @@ export async function renderList(main, { query }) {
       <div id="runs-table">${runsTableHtml(runs, listState, { selectable: true })}</div>
       <p class="small muted">評価は 0〜100 に正規化した全観点平均。括弧内は評価件数。コストの * は単価表からの推定値。</p>`;
     const q = main.querySelector('#f-q');
-    q.addEventListener('input', debounce(() => { listState.q = q.value; draw(); const el = main.querySelector('#f-q'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250));
+    q.addEventListener('input', debounce(() => { if (!q.isConnected) return; listState.q = q.value; draw(); const el = main.querySelector('#f-q'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250));
     for (const [id, key] of [['#f-provider', 'provider'], ['#f-exp', 'experiment'], ['#f-task', 'taskType'], ['#f-eval', 'evaluated'], ['#f-src', 'source']]) {
       main.querySelector(id).addEventListener('change', (e) => { listState[key] = e.target.value; draw(); });
     }
@@ -251,13 +251,14 @@ export async function renderNew(main, { query, refresh }) {
   });
   drawVars();
 
-  const updateWarn = () => { main.querySelector('#sens-warn').innerHTML = sensitiveWarning(form.inputText.value, form.systemText.value, form.output.value); };
+  const updateWarn = () => { if (!form.isConnected) return; main.querySelector('#sens-warn').innerHTML = sensitiveWarning(form.inputText.value, form.systemText.value, form.output.value); };
   form.inputText.addEventListener('input', debounce(updateWarn, 400));
   form.output.addEventListener('input', debounce(updateWarn, 400));
   updateWarn();
 
   form.provider.addEventListener('change', () => { main.querySelector('#model-cands').innerHTML = cands(form.provider.value).map((m) => `<option value="${esc(m)}">`).join(''); drawApi(); });
   const updateCost = () => {
+    if (!form.isConnected) return;
     const est = estimateCost(settings().prices, form.provider.value, form.model.value, numOrNull(form.inputTokens.value), numOrNull(form.outputTokens.value));
     main.querySelector('#cost-est').textContent = est !== null ? `単価表による推定: ${fmtMoney(est, settings().currency)}` : '単価表に該当モデルがないか、トークン数が未入力です';
   };
@@ -283,6 +284,7 @@ export async function renderNew(main, { query, refresh }) {
 
   // API実行(任意)
   const drawApi = () => {
+    if (!form.isConnected) return;
     const area = main.querySelector('#api-area');
     const provider = form.provider.value;
     const available = prov[provider] || (prov.mock && form.model.value.startsWith('mock'));

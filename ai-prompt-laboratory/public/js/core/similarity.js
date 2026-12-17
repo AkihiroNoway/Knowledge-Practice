@@ -14,22 +14,35 @@ function bigrams(t) {
   return map;
 }
 
-/** 0〜1。両方空なら 1 */
-export function diceSimilarity(a, b) {
-  const A = bigrams(a), B = bigrams(b);
-  let sizeA = 0, sizeB = 0, inter = 0;
-  for (const v of A.values()) sizeA += v;
-  for (const v of B.values()) sizeB += v;
-  if (sizeA === 0 && sizeB === 0) return 1;
-  if (sizeA === 0 || sizeB === 0) return 0;
-  for (const [g, c] of A) if (B.has(g)) inter += Math.min(c, B.get(g));
-  return (2 * inter) / (sizeA + sizeB);
+function profile(t) {
+  const map = bigrams(t);
+  let size = 0;
+  for (const v of map.values()) size += v;
+  return { map, size };
 }
 
-/** 全ペアの類似度 */
-export function pairwiseSimilarity(texts) {
+function diceOf(A, B) {
+  if (A.size === 0 && B.size === 0) return 1;
+  if (A.size === 0 || B.size === 0) return 0;
+  const [small, large] = A.map.size <= B.map.size ? [A.map, B.map] : [B.map, A.map];
+  let inter = 0;
+  for (const [g, c] of small) { const d = large.get(g); if (d) inter += Math.min(c, d); }
+  return (2 * inter) / (A.size + B.size);
+}
+
+/** 0〜1。両方空なら 1 */
+export function diceSimilarity(a, b) {
+  return diceOf(profile(a), profile(b));
+}
+
+/** 大量の出力でも計算量を抑えるため、比較対象は先頭 maxItems 件までとする */
+export const MAX_PAIRWISE_ITEMS = 40;
+
+/** 全ペアの類似度(各テキストの特徴は1回だけ計算) */
+export function pairwiseSimilarity(texts, maxItems = MAX_PAIRWISE_ITEMS) {
+  const profiles = texts.slice(0, maxItems).map(profile);
   const out = [];
-  for (let i = 0; i < texts.length; i++)
-    for (let j = i + 1; j < texts.length; j++) out.push(diceSimilarity(texts[i], texts[j]));
+  for (let i = 0; i < profiles.length; i++)
+    for (let j = i + 1; j < profiles.length; j++) out.push(diceOf(profiles[i], profiles[j]));
   return out;
 }

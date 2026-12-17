@@ -240,9 +240,10 @@ const SCHEMAS = {
       comment: str(b.comment, 'コメント', errs, { max: LIMITS.shortText * 5 }),
     };
   },
-  blindSessions(b, errs) {
+  blindSessions(b, errs, opts) {
     const runIds = Array.isArray(b.runIds) ? [...new Set(b.runIds.map(String))] : [];
-    if (runIds.length < 2) errs.push('ブラインド評価には2件以上の実行を選択してください');
+    // 対象の実行が削除されたセッションも取り込めるよう、インポート時は件数下限を検査しない
+    if (runIds.length < 2 && !opts.importing) errs.push('ブラインド評価には2件以上の実行を選択してください');
     if (runIds.length > 200) errs.push('ブラインド評価の対象は200件以内にしてください');
     runIds.forEach((r) => shortId(r, '実行ID', errs));
     return {
@@ -260,12 +261,12 @@ const SCHEMAS = {
 
 export const COLLECTIONS = Object.keys(SCHEMAS);
 
-export function validate(collection, body) {
+export function validate(collection, body, opts = {}) {
   const fn = SCHEMAS[collection];
   if (!fn) throw new ValidationError([`不明なデータ種別です: ${collection}`]);
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new ValidationError(['リクエスト本文の形式が不正です']);
   const errs = [];
-  const value = fn(body, errs);
+  const value = fn(body, errs, opts);
   if (errs.length) throw new ValidationError(errs);
   return value;
 }

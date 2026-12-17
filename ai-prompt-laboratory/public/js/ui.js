@@ -35,6 +35,7 @@ export function toast(message, type = 'info', ms = 3500) {
   el.setAttribute('role', type === 'error' ? 'alert' : 'status');
   el.textContent = message;
   area.append(el);
+  while (area.children.length > 3) area.firstElementChild.remove(); // 表示は最新3件まで
   setTimeout(() => el.remove(), type === 'error' ? ms * 2 : ms);
 }
 

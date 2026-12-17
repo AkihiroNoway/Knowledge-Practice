@@ -58,7 +58,7 @@ export async function renderList(main) {
         ],
       })}`;
     const q = main.querySelector('#f-q');
-    q.addEventListener('input', debounce(() => { listState.q = q.value; draw(); main.querySelector('#f-q').focus(); const el = main.querySelector('#f-q'); el.setSelectionRange(el.value.length, el.value.length); }, 250));
+    q.addEventListener('input', debounce(() => { if (!q.isConnected) return; listState.q = q.value; draw(); main.querySelector('#f-q').focus(); const el = main.querySelector('#f-q'); el.setSelectionRange(el.value.length, el.value.length); }, 250));
     main.querySelector('#f-task').addEventListener('change', (e) => { listState.taskType = e.target.value; draw(); });
     main.querySelector('#f-status').addEventListener('change', (e) => { listState.status = e.target.value; draw(); });
     main.querySelector('#f-tag').addEventListener('change', (e) => { listState.tag = e.target.value; draw(); });

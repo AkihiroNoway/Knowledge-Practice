@@ -85,7 +85,7 @@ async function callGemini({ model, system, prompt, settings }, env) {
 /** テスト用の疑似プロバイダー(LAB_ENABLE_MOCK=1 のときのみ) */
 async function callMock({ model, prompt }) {
   await new Promise((r) => setTimeout(r, 30));
-  return { output: `【疑似応答 ${model}】\n${prompt.slice(0, 200)}`, inputTokens: prompt.length, outputTokens: 50, stopReason: 'end_turn' };
+  return { output: `【疑似応答】\n${prompt.slice(0, 200)}`, inputTokens: prompt.length, outputTokens: 50, stopReason: 'end_turn' };
 }
 
 export async function complete(req, env = process.env) {
