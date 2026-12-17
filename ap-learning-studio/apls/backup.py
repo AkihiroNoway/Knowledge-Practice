@@ -153,7 +153,10 @@ def restore_backup(db, backups_dir, name):
     # 復元元の健全性を確認
     src = sqlite3.connect(f"file:{src_path}?mode=ro", uri=True)
     try:
-        ok = src.execute("PRAGMA integrity_check").fetchone()[0]
+        try:
+            ok = src.execute("PRAGMA integrity_check").fetchone()[0]
+        except sqlite3.DatabaseError as e:
+            raise V.ValidationError(f"バックアップファイルを読み込めません(破損または形式違い): {e}")
         if ok != "ok":
             raise V.ValidationError(f"バックアップが破損しています: {ok}")
         tables = {r[0] for r in src.execute("SELECT name FROM sqlite_master WHERE type='table'")}

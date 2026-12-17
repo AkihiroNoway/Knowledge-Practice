@@ -318,3 +318,5 @@ ol.plain, ul.plain { margin: 0; padding-left: 1.4em; }
 }
 .tree-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tree-row > span.name { white-space: normal; }
+.btn, .tag { white-space: nowrap; }
+.grid-2, .grid-3 { margin-bottom: 16px; }

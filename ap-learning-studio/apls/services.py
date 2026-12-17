@@ -557,7 +557,8 @@ def list_questions(db, q=None, exam_part=None, stage=None, syllabus_id=None, b_f
     for r in db.query("SELECT question_id, concept_id FROM question_concepts"):
         concept_links.setdefault(r["question_id"], []).append(r["concept_id"])
     last_cause = {}
-    for r in db.query("SELECT question_id, error_cause FROM attempts WHERE error_cause IS NOT NULL ORDER BY id"):
+    # 直近の演習の誤答原因 (最新が正解なら None)
+    for r in db.query("SELECT question_id, error_cause FROM attempts ORDER BY attempted_on, id"):
         last_cause[r["question_id"]] = r["error_cause"]
     nm = node_map(db)
     for r in rows:
