@@ -43,6 +43,7 @@
     const hashId = decodeURIComponent((location.hash.match(/exp=([\w-]+)/) || [])[1] || '');
     const first = R.get(hashId) ? hashId : (st.lastExperiment && R.get(st.lastExperiment) ? st.lastExperiment : R.list[0].id);
     renderList();
+    if (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches) toggleSidebar(false);
     selectExperiment(first, { keepTab: true });
     updateStorageStatus();
     flushNotices();
@@ -57,7 +58,7 @@
   }
   function flushNotices() {
     if (!store.notices.length) return;
-    const box = $('#warnings');
+    const box = $('#notices');
     for (const n of store.notices.splice(0)) box.append(el('div', { class: 'msg info', text: n }));
   }
 
@@ -130,7 +131,7 @@
   function renderPresets() {
     const sel = $('#preset'); sel.innerHTML = '';
     const g1 = el('optgroup', { label: 'サンプル条件(組込み・変更不可)' });
-    app.exp.presets.forEach((p, i) => g1.append(el('option', { value: 'b:' + i, text: '[サンプル] ' + p.name })));
+    app.exp.presets.forEach((p, i) => g1.append(el('option', { value: 'b:' + i, text: (p.demo ? '[観察用] ' : '[サンプル] ') + p.name })));
     sel.append(g1);
     const mine = store.state.presets.filter((p) => p.expId === app.exp.id);
     if (mine.length) {
@@ -142,7 +143,7 @@
   }
   function selectedPreset() {
     const v = $('#preset').value; if (!v) return null;
-    if (v.startsWith('b:')) { const p = app.exp.presets[+v.slice(2)]; return p && { kind: 'builtin', name: p.name, params: p.params, note: p.note || '' }; }
+    if (v.startsWith('b:')) { const p = app.exp.presets[+v.slice(2)]; return p && { kind: 'builtin', name: p.name, params: p.params, note: (p.demo ? '誤差・不安定・近似の破綻を観察するための条件です(検証が「不合格」になるのが正常)。' : '') + (p.note || '') }; }
     const p = store.state.presets.find((x) => x.id === v.slice(2)); return p && { kind: p.origin, id: p.id, name: p.name, params: p.params, note: (p.origin === 'sample' ? 'サンプルデータから読み込んだ条件です。' : '利用者が保存した条件です(' + new Date(p.createdAt).toLocaleString('ja-JP') + ')。') + (p.note ? ' ' + p.note : '') };
   }
   function updatePresetNote() {
@@ -418,12 +419,13 @@
   // ------------------------------------------------------------ イベント
   function bindEvents() {
     $('#search').addEventListener('input', renderList);
+    $('#search').addEventListener('search', renderList);
     $('#filter-cat').addEventListener('change', renderList);
     $('#sort').addEventListener('change', renderList);
     $('#search').addEventListener('keydown', (ev) => {
       if (ev.key === 'ArrowDown') { const b = document.querySelector('#exp-list button'); if (b) b.focus(); ev.preventDefault(); }
       else if (ev.key === 'Enter') { if (app.listIds[0]) selectExperiment(app.listIds[0]); ev.preventDefault(); }
-      else if (ev.key === 'Escape') { $('#search').blur(); }
+      else if (ev.key === 'Escape') { if ($('#search').value) { $('#search').value = ''; renderList(); } $('#search').blur(); }
     });
     $('#exp-list').addEventListener('keydown', (ev) => {
       const btns = [...document.querySelectorAll('#exp-list button')]; const i = btns.indexOf(document.activeElement);

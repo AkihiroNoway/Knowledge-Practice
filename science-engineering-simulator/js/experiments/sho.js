@@ -19,16 +19,16 @@
     ],
     presets: [
       { name: '標準(RK4, Δt=0.01 s)', params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'rk4', dt: 0.01, tEnd: 20 }, note: '解析解とほぼ一致することを確認する基準条件' },
-      { name: '前進Euler法でのエネルギー増大', params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'euler', dt: 0.02, tEnd: 20 }, note: '振幅が指数的に増え、エネルギーが保存しない' },
-      { name: '半陰的Euler法(長時間)', params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'symplectic', dt: 0.05, tEnd: 200 }, note: '1次精度でもエネルギー誤差が有界に留まる' },
-      { name: '粗い刻み(Δt が周期の1/6)', params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'rk4', dt: 0.33, tEnd: 20 }, note: 'RK4 でも刻みが粗いと振幅・位相誤差が目立つ' },
+      { name: '前進Euler法でのエネルギー増大', demo: true, params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'euler', dt: 0.02, tEnd: 20 }, note: '振幅が指数的に増え、エネルギーが保存しない' },
+      { name: '半陰的Euler法(長時間)', demo: true, params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'symplectic', dt: 0.05, tEnd: 200 }, note: '1次精度でもエネルギー誤差が有界に留まる' },
+      { name: '粗い刻み(Δt が周期の1/6)', demo: true, params: { m: 1, k: 10, x0: 0.1, v0: 0, method: 'rk4', dt: 0.33, tEnd: 20 }, note: 'RK4 でも刻みが粗いと振幅・位相誤差が目立つ' },
     ],
     validate(p) {
       const w = Math.sqrt(p.k / p.m), T = 2 * Math.PI / w; const warnings = [];
       if (p.x0 === 0 && p.v0 === 0) warnings.push('x₀ と v₀ が共に 0 のため運動が生じません(静止解)。');
       if (p.dt > T / 4) warnings.push('Δt が周期 T=' + U.fmt(T, 3) + ' s の 1/4 を超えています。数値解の精度・安定性が大きく損なわれます。');
       if (p.tEnd / p.dt > 400000) return { errors: { dt: 'ステップ数が 400,000 を超えます。Δt を大きくするか計算時間を短くしてください' } };
-      if (p.method === 'euler' && p.tEnd / T * w * p.dt > 50) warnings.push('前進Euler法は調和振動子に対して常に不安定(振幅増大)です。');
+      if (p.method === 'euler') warnings.push('前進Euler法は調和振動子に対して常に不安定(振幅増大)です。');
       return { warnings };
     },
     theory: `

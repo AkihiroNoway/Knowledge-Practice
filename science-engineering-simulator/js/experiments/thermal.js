@@ -78,7 +78,7 @@
       { name: 'ガソリン機関相当(ε=9)', params: { cycle: 'otto', r: 9, Tmax: 2000 } },
       { name: 'ディーゼル機関相当(ε=18)', params: { cycle: 'diesel', r: 18, Tmax: 2200 } },
       { name: 'カルノー(300 K–600 K)', params: { cycle: 'carnot', T1: 300, Tmax: 600, rIso: 2 } },
-      { name: '数値積分が粗い(N_p=4)', params: { cycle: 'otto', r: 9, Tmax: 2000, Np: 4 } },
+      { name: '数値積分が粗い(N_p=4)', demo: true, params: { cycle: 'otto', r: 9, Tmax: 2000, Np: 4 } },
     ],
     validate(p) {
       const errors = {}; const T2 = p.T1 * Math.pow(p.r, p.gamma - 1);
@@ -223,7 +223,7 @@
     presets: [
       { name: '銅棒の冷却(CN法)', params: { init: 'uniform', T0: 100, TL: 0, TR: 0, method: 'cn', nx: 50, dt: 0.01, tEnd: 20 } },
       { name: 'FTCS 安定(r ≈ 0.28)', params: { init: 'uniform', method: 'ftcs', nx: 50, dt: 0.01, tEnd: 20 } },
-      { name: 'FTCS 不安定(r ≈ 0.55)', params: { init: 'uniform', method: 'ftcs', nx: 50, dt: 0.02, tEnd: 5 }, note: 'r > 1/2 で振動しながら発散' },
+      { name: 'FTCS 不安定(r ≈ 0.55)', demo: true, params: { init: 'uniform', method: 'ftcs', nx: 50, dt: 0.02, tEnd: 5 }, note: 'r > 1/2 で振動しながら発散' },
       { name: '陰解法は大きな Δt でも安定', params: { init: 'uniform', method: 'btcs', nx: 50, dt: 0.5, tEnd: 20 } },
       { name: '両端温度が異なる(定常の直線分布へ)', params: { init: 'uniform', T0: 20, TL: 100, TR: 0, method: 'cn', nx: 50, dt: 0.01, tEnd: 60 } },
       { name: '単一モードの減衰', params: { init: 'sine', A: 50, m: 2, TL: 0, TR: 0, method: 'cn', nx: 50, dt: 0.01, tEnd: 5 } },

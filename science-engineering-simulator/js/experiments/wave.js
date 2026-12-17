@@ -48,8 +48,8 @@
     presets: [
       { name: 'ガウスパルスの伝播と反射(C=0.5)', params: { shape: 'gauss', C: 0.5, nx: 200, tPer: 1 } },
       { name: 'C = 1(魔法の時間刻み:差分解が厳密)', params: { shape: 'gauss', C: 1, nx: 200, tPer: 1 } },
-      { name: 'CFL 条件違反(C = 1.05、不安定)', params: { shape: 'gauss', C: 1.05, nx: 200, tPer: 0.5 } },
-      { name: '粗い格子での数値分散', params: { shape: 'gauss', C: 0.5, nx: 40, width: 0.05, tPer: 2 } },
+      { name: 'CFL 条件違反(C = 1.05、不安定)', demo: true, params: { shape: 'gauss', C: 1.05, nx: 200, tPer: 0.5 } },
+      { name: '粗い格子での数値分散', demo: true, params: { shape: 'gauss', C: 0.5, nx: 40, width: 0.05, tPer: 2 } },
       { name: '第3固有モード(定在波)', params: { shape: 'mode', mode: 3, C: 0.5, nx: 200, tPer: 1 } },
     ],
     validate(p) {
@@ -141,7 +141,7 @@
     presets: [
       { name: '標準(D/d = 10)', params: { lambda: 0.05, d: 0.2, D: 2, Y: 1.5, dphi: 0 } },
       { name: '遠方(D/d = 100、近似が良い)', params: { lambda: 0.05, d: 0.2, D: 20, Y: 3, dphi: 0 } },
-      { name: '近距離(D/d = 2、近似が破綻)', params: { lambda: 0.05, d: 0.2, D: 0.4, Y: 0.6, dphi: 0 } },
+      { name: '近距離(D/d = 2、近似が破綻)', demo: true, params: { lambda: 0.05, d: 0.2, D: 0.4, Y: 0.6, dphi: 0 } },
       { name: '逆位相の波源', params: { lambda: 0.05, d: 0.2, D: 2, Y: 1.5, dphi: 180 } },
     ],
     validate(p) { const w = []; if (p.d < p.lambda) w.push('d < λ のため明線は中央の1本(m=0)しか現れません。'); if (p.Y / p.lambda > 5e4 || p.D / p.lambda > 5e4) return { errors: { lambda: '波長に対して領域が大きすぎ、描画分解能が不足します' } }; return { warnings: w }; },

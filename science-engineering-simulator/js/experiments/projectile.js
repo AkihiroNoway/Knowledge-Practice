@@ -44,7 +44,7 @@
     presets: [
       { name: '野球ボール(速度2乗抵抗)', params: { model: 'quad', m: 0.145, v0: 40, angle: 45, g: 9.81, Cd: 0.35, A: 0.0042, rho: 1.2, method: 'rk4', dt: 0.01 } },
       { name: '速度比例抵抗(解析解と比較)', params: { model: 'linear', m: 0.145, v0: 40, angle: 45, g: 9.81, kLin: 0.02, method: 'rk4', dt: 0.01 } },
-      { name: '真空中(前進Euler法の誤差)', params: { model: 'none', m: 1, v0: 40, angle: 45, g: 9.81, method: 'euler', dt: 0.05 } },
+      { name: '真空中(前進Euler法の誤差)', demo: true, params: { model: 'none', m: 1, v0: 40, angle: 45, g: 9.81, method: 'euler', dt: 0.05 } },
       { name: 'ピンポン玉(抵抗が支配的)', params: { model: 'quad', m: 0.0027, v0: 20, angle: 30, g: 9.81, Cd: 0.5, A: 0.00126, rho: 1.2, method: 'rk4', dt: 0.002 } },
     ],
     validate(p) { const T = 2 * p.v0 / p.g; if (T / p.dt > 400000) return { errors: { dt: 'ステップ数が多すぎます' } }; return { warnings: T / p.dt < 30 ? ['飛行時間に対して Δt が粗く、着地点の精度が低下します。'] : [] }; },

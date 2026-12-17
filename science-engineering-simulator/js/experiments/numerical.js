@@ -42,11 +42,11 @@
     ],
     presets: [
       { name: 'RK4・Δt = 0.1(高精度)', params: { problem: 'decay', lam: 2, method: 'rk4', dt: 0.1, T: 5 } },
-      { name: '前進Euler・Δt = 0.1(1次の誤差)', params: { problem: 'decay', lam: 2, method: 'euler', dt: 0.1, T: 5 } },
-      { name: '硬い問題で前進Euler が不安定(λΔt = 2.5)', params: { problem: 'decay', lam: 50, method: 'euler', dt: 0.05, T: 2 } },
-      { name: '同じ条件で後退Euler は安定', params: { problem: 'decay', lam: 50, method: 'beuler', dt: 0.05, T: 2 } },
+      { name: '前進Euler・Δt = 0.1(1次の誤差)', demo: true, params: { problem: 'decay', lam: 2, method: 'euler', dt: 0.1, T: 5 } },
+      { name: '硬い問題で前進Euler が不安定(λΔt = 2.5)', demo: true, params: { problem: 'decay', lam: 50, method: 'euler', dt: 0.05, T: 2 } },
+      { name: '同じ条件で後退Euler は安定', demo: true, params: { problem: 'decay', lam: 50, method: 'beuler', dt: 0.05, T: 2 } },
       { name: 'ロジスティック方程式(適応刻み)', params: { problem: 'logistic', lam: 1.5, method: 'dp45', rtol: 1e-6, T: 10 } },
-      { name: '非自励系(Heun 法)', params: { problem: 'forced', method: 'heun', dt: 0.2, T: 15 } },
+      { name: '非自励系(Heun 法)', demo: true, params: { problem: 'forced', method: 'heun', dt: 0.2, T: 15 } },
     ],
     validate(p) { if (p.method !== 'dp45' && p.T / p.dt > 400000) return { errors: { dt: 'ステップ数が多すぎます' } }; const w = []; const lam = p.problem === 'forced' ? 1 : p.lam; if (['euler', 'heun', 'rk4'].includes(p.method) && p.problem === 'decay' && lam * p.dt > { euler: 2, heun: 2, rk4: 2.785 }[p.method]) w.push('λΔt = ' + U.fmt(lam * p.dt, 3) + ' が安定領域の外にあり、数値解は発散します。'); return { warnings: w }; },
     theory: `<h4>初期値問題</h4><div class="eq">dy/dt = f(t, y),   y(0) = y₀</div>
@@ -140,7 +140,7 @@
     ],
     presets: [
       { name: '2次関数 κ=10・最急降下法', params: { func: 'quad', kappa: 10, method: 'gd', alpha: 0.15, x0: 2.5, y0: 1.5, maxIter: 500 } },
-      { name: '学習率が大きすぎて発散(α > 2/κ)', params: { func: 'quad', kappa: 10, method: 'gd', alpha: 0.21, x0: 2.5, y0: 1.5, maxIter: 100 } },
+      { name: '学習率が大きすぎて発散(α > 2/κ)', demo: true, params: { func: 'quad', kappa: 10, method: 'gd', alpha: 0.21, x0: 2.5, y0: 1.5, maxIter: 100 } },
       { name: '条件数が大きい(κ=100)とジグザグ', params: { func: 'quad', kappa: 100, method: 'gd', alpha: 0.0199, x0: 2.5, y0: 1.5, maxIter: 2000 } },
       { name: 'κ=100 でもモーメンタム法は速い', params: { func: 'quad', kappa: 100, method: 'mom', alpha: 0.01, beta: 0.8, x0: 2.5, y0: 1.5, maxIter: 2000 } },
       { name: 'ローゼンブロック・Newton 法', params: { func: 'rosen', method: 'newton', x0: -1.2, y0: 1, maxIter: 100 } },

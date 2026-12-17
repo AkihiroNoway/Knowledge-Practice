@@ -41,8 +41,8 @@
     presets: [
       { name: 'サイクロトロン運動(E = 0)', params: { particle: 'proton', B: 0.1, Ex: 0, Ey: 0, Ez: 0, vx0: 1e5, vy0: 0, vz0: 0, method: 'boris', nPer: 5, spp: 100 } },
       { name: 'E×B ドリフト', params: { particle: 'proton', B: 0.1, Ex: 0, Ey: 2000, Ez: 0, vx0: 1e5, vy0: 0, vz0: 0, method: 'boris', nPer: 5, spp: 100 } },
-      { name: '長時間:RK4 のエネルギー減衰', params: { particle: 'proton', B: 0.1, Ex: 0, Ey: 0, Ez: 0, vx0: 1e5, vy0: 0, vz0: 0, method: 'rk4', nPer: 300, spp: 12 } },
-      { name: '長時間:Boris 法(速さを厳密に保存)', params: { particle: 'proton', B: 0.1, Ex: 0, Ey: 0, Ez: 0, vx0: 1e5, vy0: 0, vz0: 0, method: 'boris', nPer: 300, spp: 12 } },
+      { name: '長時間:RK4 のエネルギー減衰', demo: true, params: { particle: 'proton', B: 0.1, Ex: 0, Ey: 0, Ez: 0, vx0: 1e5, vy0: 0, vz0: 0, method: 'rk4', nPer: 300, spp: 12 } },
+      { name: '長時間:Boris 法(速さを厳密に保存)', demo: true, params: { particle: 'proton', B: 0.1, Ex: 0, Ey: 0, Ez: 0, vx0: 1e5, vy0: 0, vz0: 0, method: 'boris', nPer: 300, spp: 12 } },
       { name: '電子のらせん運動(v_z ≠ 0)', params: { particle: 'electron', B: 0.001, Ex: 0, Ey: 0, Ez: 0, vx0: 1e6, vy0: 0, vz0: 3e5, method: 'boris', nPer: 5, spp: 100 } },
     ],
     validate(p) {
