@@ -22,7 +22,7 @@ let passed = 0, failed = 0;
 const results = [];
 async function step(name, fn) {
   try { await fn(); passed++; results.push(`PASS ${name}`); }
-  catch (e) { failed++; if (shots && globalThis.__page) await globalThis.__page.screenshot({ path: join(shotDir, "FAIL_" + passed + failed + ".png") }).catch(() => {}); results.push(`FAIL ${name}: ${e.message.split("\n").slice(0, 3).join(" ").slice(0, 400)}`); }
+  catch (e) { failed++; if (globalThis.__page) console.log("  [debug] " + await globalThis.__page.evaluate(() => location.hash + " / " + (document.querySelector("h1")?.textContent) + " / dialog=" + !!document.querySelector("dialog[open]")).catch(() => "")); if (shots && globalThis.__page) await globalThis.__page.screenshot({ path: join(shotDir, "FAIL_" + passed + failed + ".png") }).catch(() => {}); results.push(`FAIL ${name}: ${e.message.split("\n").slice(0, 3).join(" ").slice(0, 400)}`); }
 }
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 

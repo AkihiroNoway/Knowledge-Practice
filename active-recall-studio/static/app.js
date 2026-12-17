@@ -786,7 +786,7 @@ async function viewEdit(id) {
   };
   form.addEventListener("submit", (ev) => { ev.preventDefault(); doSave(); });
   state.saveForm = doSave;
-  page(id ? "問題を編集" : "問題を作成", id ? `ID ${id}${q.is_sample ? "(サンプルデータ)" : ""}` : "問題を1件ずつ登録します。まとめて登録する場合は「一括登録」を使ってください。", form);
+  pageAt(navTok, id ? "問題を編集" : "問題を作成", id ? `ID ${id}${q.is_sample ? "(サンプルデータ)" : ""}` : "問題を1件ずつ登録します。まとめて登録する場合は「一括登録」を使ってください。", form);
   $("#f-title").focus();
 }
 
