@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Quality Inspector</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Document Quality Inspector <span id="ver" class="muted"></span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="inspect" title="Alt+1">検査</button>
+    <button role="tab" data-tab="result" title="Alt+2">結果</button>
+    <button role="tab" data-tab="rules" title="Alt+3">ルール</button>
+    <button role="tab" data-tab="data" title="Alt+4">データ管理</button>
+  </nav>
+  <div class="tools">
+    <span id="renderer" class="muted"></span>
+    <button id="themeBtn" class="ghost" title="表示テーマの切替">表示: 自動</button>
+    <button id="helpBtn" class="ghost" title="?">キー操作</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="検査履歴">
+    <div class="side-head">
+      <h2>検査履歴</h2>
+      <input id="histQ" type="search" placeholder="ファイル名で検索">
+      <div class="row">
+        <select id="histKind"><option value="">種別:すべて</option><option value="pptx">PowerPoint</option><option value="docx">Word</option><option value="xlsx">Excel</option></select>
+        <select id="histData"><option value="">区分:すべて</option><option value="real">実データ</option><option value="sample">サンプル</option></select>
+      </div>
+      <select id="histSort"><option value="new">新しい順</option><option value="old">古い順</option><option value="err">エラーの多い順</option><option value="name">ファイル名順</option></select>
+    </div>
+    <ul id="histList" class="hist"></ul>
+  </aside>
+
+  <main>
+    <!-- 検査 -->
+    <section id="tab-inspect" class="tab">
+      <h1>ファイルを検査する</h1>
+      <div id="drop" class="drop" tabindex="0">
+        <p>PowerPoint(.pptx)・Word(.docx)・Excel(.xlsx)をここにドラッグ&ドロップ</p>
+        <p class="muted">または <label class="link"><input id="fileInput" type="file" multiple accept=".pptx,.docx,.xlsx,.pptm,.docm,.xlsm">ファイルを選択</label>(複数可)</p>
+        <p class="muted small">ファイルはこのPC内(データ保存先)にのみ保存され、外部へ送信されません。原本は変更しません。</p>
+      </div>
+      <div class="opts">
+        <label>ルールセット <select id="rulesetSel"></select></label>
+        <label><input id="visualChk" type="checkbox" checked> 描画検査(視覚検査)を行う</label>
+        <span id="visualNote" class="muted small"></span>
+      </div>
+      <div id="queue" class="queue"></div>
+      <h2>サンプルで試す <span class="badge sample">サンプル</span></h2>
+      <p class="muted small">架空データのサンプルです。結果は「サンプル」として実データと区別して保存されます。</p>
+      <div id="samples" class="samples"></div>
+    </section>
+
+    <!-- 結果 -->
+    <section id="tab-result" class="tab">
+      <div id="resultEmpty" class="muted">左の検査履歴から結果を選択するか、ファイルを検査してください。</div>
+      <div id="resultView" hidden>
+        <div class="res-head">
+          <div>
+            <h1 id="resName"></h1>
+            <div id="resMeta" class="muted small"></div>
+          </div>
+          <div class="actions">
+            <span class="muted small">レポート:</span>
+            <a id="dlMd" class="btn">Markdown</a><a id="dlHtml" class="btn">HTML</a><a id="dlXlsx" class="btn">Excel</a><a id="dlJson" class="btn">JSON</a>
+            <button id="fixBtn" class="primary">自動修正…</button>
+            <button id="delBtn" class="ghost danger">履歴から削除</button>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+        <div id="errorsBox"></div>
+        <div class="filters" role="search">
+          <input id="fq" type="search" placeholder="検索(/ キー):内容・箇所・根拠・ルール">
+          <select id="fsev"><option value="">重大度:すべて</option><option value="error">エラー</option><option value="warning">警告</option><option value="info">情報</option></select>
+          <select id="fcat"><option value="">区分:すべて</option><option value="required">必須</option><option value="prohibited">禁止</option><option value="recommended">推奨</option></select>
+          <select id="fmet"><option value="">検査方法:すべて</option><option value="structure">構造検査</option><option value="visual">視覚検査</option></select>
+          <select id="fst"><option value="open">要対応のみ</option><option value="">すべて</option><option value="excepted">例外適用のみ</option></select>
+          <select id="frule"><option value="">ルール:すべて</option></select>
+          <label class="small"><input id="ffix" type="checkbox"> 自動修正可のみ</label>
+          <span id="fcount" class="muted small"></span>
+        </div>
+        <div class="split">
+          <div class="tablewrap">
+            <table id="ftable" class="grid">
+              <thead><tr>
+                <th data-k="sev">重大度</th><th data-k="cat">区分</th><th data-k="met">方法</th><th data-k="rule">ルール</th>
+                <th data-k="loc">検出箇所</th><th data-k="msg">内容</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <aside id="detail" class="detail" aria-live="polite"><p class="muted">行を選択すると詳細(検出根拠・修正案)を表示します。j / k で移動。</p></aside>
+        </div>
+        <div id="pagesBox"></div>
+        <div id="fixedBox"></div>
+      </div>
+    </section>
+
+    <!-- ルール -->
+    <section id="tab-rules" class="tab">
+      <h1>検査ルール</h1>
+      <p class="muted small">ルールは YAML で定義します。区分は 必須(required)/禁止(prohibited)/推奨(recommended)、例外は exceptions に理由付きで定義します。組み込みの「default」は変更できないため、別名で保存して編集してください。</p>
+      <div class="opts">
+        <label>ルールセット <select id="rsEditSel"></select></label>
+        <button id="rsUseBtn">既定に設定</button>
+        <button id="rsDelBtn" class="ghost danger">削除</button>
+      </div>
+      <div class="rules-split">
+        <div>
+          <textarea id="yaml" spellcheck="false" aria-label="ルールYAML"></textarea>
+          <div class="opts">
+            <button id="rsValidate">検証</button>
+            <label>保存名 <input id="rsName" placeholder="例: my_rules" size="18"></label>
+            <button id="rsSave" class="primary">検証して保存</button>
+            <span id="rsMsg" class="small"></span>
+          </div>
+        </div>
+        <div>
+          <h2>ルール一覧</h2>
+          <input id="ruleQ" type="search" placeholder="ルールを検索">
+          <div class="tablewrap short"><table id="ruleTable" class="grid"><thead><tr><th>ID</th><th>対象</th><th>区分</th><th>重大度</th><th>名称</th><th>有効</th></tr></thead><tbody></tbody></table></div>
+          <h2>例外</h2>
+          <div id="excList" class="small"></div>
+          <h2>利用できる検査処理(check)</h2>
+          <div class="tablewrap short"><table id="checkTable" class="grid"><thead><tr><th>check</th><th>対象</th><th>内容</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- データ管理 -->
+    <section id="tab-data" class="tab">
+      <h1>データ管理</h1>
+      <p class="muted small" id="dataDir"></p>
+      <h2>バックアップ</h2>
+      <div class="opts">
+        <label><input id="bkOrig" type="checkbox" checked> 原本の控えを含める</label>
+        <button id="bkBtn" class="primary">バックアップを作成</button>
+      </div>
+      <ul id="bkList" class="plain"></ul>
+      <h2>復元</h2>
+      <p class="muted small">バックアップ(ZIP)から検査履歴・ルールセット・設定を復元します。復元前の状態は自動でバックアップされます。</p>
+      <div class="opts"><input id="rsFile" type="file" accept=".zip"><button id="restoreBtn">復元する…</button></div>
+      <h2>ごみ箱</h2>
+      <p class="muted small">削除した履歴・ルールセットはごみ箱へ移動し、ここから元に戻せます。</p>
+      <ul id="trashList" class="plain"></ul>
+    </section>
+  </main>
+</div>
+
+<dialog id="fixDlg">
+  <form method="dialog" class="dlg">
+    <h2>自動修正のプレビュー</h2>
+    <p class="muted small">修正内容を確認し、適用する項目を選択してください。原本は変更せず、<b>別ファイル</b>として出力します。</p>
+    <div class="opts"><button type="button" id="fixAll">すべて選択</button><button type="button" id="fixNone">選択解除</button>
+      <input id="fixQ" type="search" placeholder="絞り込み"><span id="fixCount" class="muted small"></span></div>
+    <div class="tablewrap dlgtable"><table class="grid" id="fixTable"><thead><tr><th></th><th>ルール</th><th>箇所</th><th>修正内容</th><th>変更前</th><th>変更後</th></tr></thead><tbody></tbody></table></div>
+    <div class="opts right">
+      <button value="cancel">キャンセル</button>
+      <button type="button" id="fixApply" class="primary">承認して別ファイルに出力</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="helpDlg">
+  <form method="dialog" class="dlg">
+    <h2>キー操作</h2>
+    <table class="grid small">
+      <tr><td>Alt+1~4</td><td>タブ切替(検査/結果/ルール/データ管理)</td></tr>
+      <tr><td>/</td><td>結果の検索欄へ移動</td></tr>
+      <tr><td>j / k</td><td>検出一覧で次 / 前の行</td></tr>
+      <tr><td>Esc</td><td>ダイアログを閉じる・検索欄から抜ける</td></tr>
+      <tr><td>Ctrl+S</td><td>ルール編集中:検証して保存</td></tr>
+    </table>
+    <div class="opts right"><button value="ok">閉じる</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

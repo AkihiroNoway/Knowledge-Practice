@@ -1,0 +1,11 @@
+# 実データ・検査結果(個人情報・社外秘を含み得るためコミットしない)
+dqi-data/
+dqi-reports/
+*_修正版_*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
