@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+active-recall-studio/data/
+active-recall-studio/tests/e2e/node_modules/
+active-recall-studio/tests/e2e/screenshots/
+.pytest_cache/

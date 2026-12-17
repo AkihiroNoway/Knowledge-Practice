@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Recall Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="layout">
+  <nav class="sidebar" aria-label="メインメニュー">
+    <div class="brand">Active Recall Studio</div>
+    <ul class="nav">
+      <li><a href="#/" data-nav="home">ホーム<span class="key">g h</span></a></li>
+      <li><a href="#/study" data-nav="study">学習する<span class="key">g s</span></a></li>
+      <li><a href="#/questions" data-nav="questions">問題一覧<span class="key">g q</span></a></li>
+      <li><a href="#/questions/new" data-nav="new">問題を作成<span class="key">n</span></a></li>
+      <li><a href="#/import" data-nav="import">一括登録<span class="key">g i</span></a></li>
+      <li><a href="#/history" data-nav="history">解答履歴<span class="key">g r</span></a></li>
+      <li><a href="#/domains" data-nav="domains">学習分野<span class="key">g d</span></a></li>
+      <li><a href="#/settings" data-nav="settings">設定・データ<span class="key">g c</span></a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <button type="button" class="link" id="help-btn">キーボード操作 (?)</button>
+      <div class="ver" id="app-version"></div>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<script src="/app.js"></script>
+</body>
+</html>
