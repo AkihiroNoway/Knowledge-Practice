@@ -1,0 +1,10 @@
+# 実データ・バックアップはリポジトリに含めない
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.env
+tests/e2e/screenshots/
+tests/e2e/node_modules/
