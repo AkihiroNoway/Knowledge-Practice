@@ -1,0 +1,1222 @@
+{
+ "format": "eqs-sample",
+ "note": "サンプルデータ(架空)。実データと区別され、問題IDは SMP- で始まる。結果データも架空。",
+ "questions": [
+  {
+   "public_id": "SMP-IP-000001",
+   "exam_code": "IP",
+   "syllabus_code": "11",
+   "syllabus_detail": "情報セキュリティの要素",
+   "learning_objective": "情報セキュリティの3要素(機密性・完全性・可用性)を区別できる。",
+   "stem": "情報セキュリティの3要素のうち、可用性を高める対策として、最も適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "重要なファイルを暗号化して保存する。",
+     "is_correct": false,
+     "rationale": "暗号化は第三者に内容を読まれないようにする対策であり、機密性を高める。"
+    },
+    {
+     "label": "イ",
+     "text": "サーバを冗長化し、1台が故障してもサービスを継続できるようにする。",
+     "is_correct": true,
+     "rationale": "正しい。必要なときに利用できる状態を保つ対策であり、可用性を高める。"
+    },
+    {
+     "label": "ウ",
+     "text": "ファイルにディジタル署名を付与する。",
+     "is_correct": false,
+     "rationale": "ディジタル署名は改ざんの検知に用いられ、主に完全性を高める。"
+    },
+    {
+     "label": "エ",
+     "text": "利用者ごとにアクセス権限を設定する。",
+     "is_correct": false,
+     "rationale": "権限のない者の閲覧を防ぐ対策であり、主に機密性を高める。"
+    }
+   ],
+   "explanation": "可用性は、認可された利用者が必要なときに情報や資産を利用できる特性である。冗長化はシステムの停止を防ぐ代表的な対策であり、正解はイである。",
+   "estimated_difficulty": 1,
+   "prerequisites": "機密性・完全性・可用性の定義",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "セキュリティ,CIA"
+  },
+  {
+   "public_id": "SMP-IP-000002",
+   "exam_code": "IP",
+   "syllabus_code": "22",
+   "syllabus_detail": "会計と財務",
+   "learning_objective": "損益分岐点の計算ができる。",
+   "stem": "ある製品の販売価格は1個2,000円、変動費は1個1,200円、固定費は年間400万円である。損益分岐点となる年間販売数量は何個か。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "2,000個",
+     "is_correct": false,
+     "rationale": "固定費を販売価格で割った値であり、変動費を考慮していない。"
+    },
+    {
+     "label": "イ",
+     "text": "3,334個",
+     "is_correct": false,
+     "rationale": "固定費を変動費で割った値であり、計算方法が誤り。"
+    },
+    {
+     "label": "ウ",
+     "text": "5,000個",
+     "is_correct": true,
+     "rationale": "正しい。400万円 ÷ (2,000円 − 1,200円) = 5,000個。"
+    },
+    {
+     "label": "エ",
+     "text": "8,000個",
+     "is_correct": false,
+     "rationale": "計算過程で限界利益を誤って半分にしている。"
+    }
+   ],
+   "explanation": "1個当たりの限界利益は 2,000 − 1,200 = 800円である。固定費400万円を回収する販売数量は 4,000,000 ÷ 800 = 5,000個となる。正解はウ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "変動費・固定費・限界利益の意味",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "計算,会計"
+  },
+  {
+   "public_id": "SMP-IP-000003",
+   "exam_code": "IP",
+   "syllabus_code": "14",
+   "syllabus_detail": "プロジェクトのスケジュール管理",
+   "learning_objective": "プロジェクトのクリティカルパスの意味を説明できる。",
+   "stem": "プロジェクトのクリティカルパスに関する記述として、適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "作業の中で、最も費用がかかる作業を結んだ経路である。",
+     "is_correct": false,
+     "rationale": "クリティカルパスは費用ではなく、所要日数に着目した経路である。"
+    },
+    {
+     "label": "イ",
+     "text": "開始から終了までの経路のうち、所要日数の合計が最も長い経路である。",
+     "is_correct": true,
+     "rationale": "正しい。この経路上の作業が遅れると、プロジェクト全体の完了が遅れる。"
+    },
+    {
+     "label": "ウ",
+     "text": "余裕日数が最も大きい作業を結んだ経路である。",
+     "is_correct": false,
+     "rationale": "クリティカルパス上の作業の余裕日数は0であり、逆の説明である。"
+    },
+    {
+     "label": "エ",
+     "text": "担当者が最も多い作業を結んだ経路である。",
+     "is_correct": false,
+     "rationale": "要員数はクリティカルパスの定義と関係がない。"
+    }
+   ],
+   "explanation": "クリティカルパスは、アローダイアグラムなどで表した作業経路のうち、所要日数の合計が最長の経路である。この経路上の作業の遅れは全体の遅れに直結する。正解はイ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "アローダイアグラムの読み方",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "PM"
+  },
+  {
+   "public_id": "SMP-IP-000004",
+   "exam_code": "IP",
+   "syllabus_code": "23",
+   "syllabus_detail": "セキュリティ関連法規",
+   "learning_objective": "個人情報保護法における個人情報の定義を理解する。",
+   "stem": "個人情報保護法における個人情報に該当するものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "上場企業の法人名と所在地",
+     "is_correct": false,
+     "rationale": "法人そのものの情報は、個人情報保護法の個人情報には該当しない。"
+    },
+    {
+     "label": "イ",
+     "text": "生存する特定の個人の氏名と勤務先",
+     "is_correct": true,
+     "rationale": "正しい。生存する個人に関する情報で、特定の個人を識別できるものは個人情報である。"
+    },
+    {
+     "label": "ウ",
+     "text": "統計処理され、個人を識別できない来店者数の推移",
+     "is_correct": false,
+     "rationale": "特定の個人を識別できない統計情報は個人情報に該当しない。"
+    },
+    {
+     "label": "エ",
+     "text": "市販されている書籍の書名と価格",
+     "is_correct": false,
+     "rationale": "個人に関する情報ではない。"
+    }
+   ],
+   "explanation": "個人情報保護法では、生存する個人に関する情報であって、氏名や生年月日などにより特定の個人を識別できるものを個人情報としている。正解はイ。",
+   "estimated_difficulty": 1,
+   "prerequisites": "個人情報の定義、個人識別符号",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "法務"
+  },
+  {
+   "public_id": "SMP-IP-000005",
+   "exam_code": "IP",
+   "syllabus_code": "10",
+   "syllabus_detail": "ネットワーク応用",
+   "learning_objective": "IPアドレスとドメイン名の対応付けの仕組みを説明できる。",
+   "stem": "インターネット上で、ドメイン名とIPアドレスの対応付けを行うサーバーはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "DHCPサーバ",
+     "is_correct": false,
+     "rationale": "DHCPはIPアドレスなどのネットワーク設定を自動で割り当てる。"
+    },
+    {
+     "label": "イ",
+     "text": "DNSサーバ",
+     "is_correct": true,
+     "rationale": "正しい。DNSはドメイン名とIPアドレスを対応付ける名前解決を行う。"
+    },
+    {
+     "label": "ウ",
+     "text": "プロキシサーバ",
+     "is_correct": false,
+     "rationale": "プロキシは通信を中継する。名前解決を担う仕組みではない。"
+    },
+    {
+     "label": "エ",
+     "text": "メールサーバ",
+     "is_correct": false,
+     "rationale": "メールの送受信を担う。"
+    }
+   ],
+   "explanation": "DNS(Domain Name System)は、ドメイン名からIPアドレスを求める名前解決の仕組みである。正解はイ。",
+   "estimated_difficulty": 1,
+   "prerequisites": "IPアドレス、ドメイン名",
+   "author": "サンプル作問者",
+   "review_status": "in_review",
+   "reviewer": "",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "ネットワーク"
+  },
+  {
+   "public_id": "SMP-IP-000006",
+   "exam_code": "IP",
+   "syllabus_code": "9",
+   "syllabus_detail": "データベース設計",
+   "learning_objective": "主キーの役割を説明できる。",
+   "stem": "関係データベースの主キーに関する記述として、適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "主キーの値は、表の中で重複してはならない。",
+     "is_correct": true,
+     "rationale": "正しい。主キーは行を一意に識別するため、重複は許されない。"
+    },
+    {
+     "label": "イ",
+     "text": "主キーには、空値(NULL)を設定できる。",
+     "is_correct": false,
+     "rationale": "主キーには空値を設定できない。"
+    },
+    {
+     "label": "ウ",
+     "text": "主キーは、表の中の行を一意に識別するための列または列の組である。",
+     "is_correct": true,
+     "rationale": "これも主キーの説明として正しい。"
+    },
+    {
+     "label": "エ",
+     "text": "一つの表には、主キーを複数定義できる。",
+     "is_correct": false,
+     "rationale": "一つの表に定義できる主キーは一つである。"
+    }
+   ],
+   "explanation": "主キーは表の行を一意に識別するための列(または列の組)であり、値の重複と空値は許されない。",
+   "estimated_difficulty": 2,
+   "prerequisites": "表・行・列の概念",
+   "author": "サンプル作問者",
+   "review_status": "draft",
+   "reviewer": "",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "DB"
+  },
+  {
+   "public_id": "SMP-FE-000001",
+   "exam_code": "FE",
+   "syllabus_code": "1",
+   "syllabus_detail": "数値の表現",
+   "learning_objective": "2進数の補数表現を理解し、負の数を表現できる。",
+   "stem": "8ビットの2の補数表現で −6 を表したものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "00000110",
+     "is_correct": false,
+     "rationale": "+6 の表現である。"
+    },
+    {
+     "label": "イ",
+     "text": "10000110",
+     "is_correct": false,
+     "rationale": "符号ビットだけを1にした符号付き絶対値表現であり、2の補数ではない。"
+    },
+    {
+     "label": "ウ",
+     "text": "11111001",
+     "is_correct": false,
+     "rationale": "1の補数表現(ビット反転のみ)である。"
+    },
+    {
+     "label": "エ",
+     "text": "11111010",
+     "is_correct": true,
+     "rationale": "正しい。+6 を反転した 11111001 に1を加えた値である。"
+    }
+   ],
+   "explanation": "2の補数は、正の数のビットを反転して1を加えて求める。+6 = 00000110 → 反転 11111001 → +1 で 11111010。正解はエ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "2進数、ビット演算",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "基数,計算"
+  },
+  {
+   "public_id": "SMP-FE-000002",
+   "exam_code": "FE",
+   "syllabus_code": "2",
+   "syllabus_detail": "探索",
+   "learning_objective": "二分探索の計算量を説明できる。",
+   "stem": "昇順に整列された1,024個のデータから、二分探索で目的のデータを探すとき、比較回数の最大はおよそ何回か。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "10回",
+     "is_correct": false,
+     "rationale": "log2 1024 = 10 であるが、見つからない場合や境界を含めると最大で1回多く比較が必要になる。"
+    },
+    {
+     "label": "イ",
+     "text": "11回",
+     "is_correct": true,
+     "rationale": "正しい。探索範囲を半分にする操作を繰り返し、最大で ⌊log2 N⌋ + 1 = 11 回の比較となる。"
+    },
+    {
+     "label": "ウ",
+     "text": "512回",
+     "is_correct": false,
+     "rationale": "線形探索の平均比較回数に近い値である。"
+    },
+    {
+     "label": "エ",
+     "text": "1,024回",
+     "is_correct": false,
+     "rationale": "線形探索の最大比較回数である。"
+    }
+   ],
+   "explanation": "二分探索は1回の比較で探索範囲を半分にする。N = 1,024 = 2^10 のとき、最大比較回数は ⌊log2 N⌋ + 1 = 11 回である。正解はイ。",
+   "estimated_difficulty": 3,
+   "prerequisites": "対数、探索アルゴリズム",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "アルゴリズム"
+  },
+  {
+   "public_id": "SMP-FE-000003",
+   "exam_code": "FE",
+   "syllabus_code": "3",
+   "syllabus_detail": "メモリ",
+   "learning_objective": "キャッシュメモリのヒット率から実効アクセス時間を計算できる。",
+   "stem": "キャッシュメモリのアクセス時間が10ナノ秒、主記憶のアクセス時間が60ナノ秒、ヒット率が90%のとき、実効アクセス時間は何ナノ秒か。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "15",
+     "is_correct": true,
+     "rationale": "正しい。10 × 0.9 + 60 × 0.1 = 9 + 6 = 15。"
+    },
+    {
+     "label": "イ",
+     "text": "35",
+     "is_correct": false,
+     "rationale": "ヒット率を考慮せず、単純平均を求めている。"
+    },
+    {
+     "label": "ウ",
+     "text": "51",
+     "is_correct": false,
+     "rationale": "ヒット率とミス率を逆に適用している。"
+    },
+    {
+     "label": "エ",
+     "text": "70",
+     "is_correct": false,
+     "rationale": "キャッシュと主記憶の時間を合計している。"
+    }
+   ],
+   "explanation": "実効アクセス時間 = キャッシュのアクセス時間 × ヒット率 + 主記憶のアクセス時間 × (1 − ヒット率) = 10 × 0.9 + 60 × 0.1 = 15ナノ秒。正解はア。",
+   "estimated_difficulty": 2,
+   "prerequisites": "期待値の計算、記憶階層",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "計算,ハードウェア"
+  },
+  {
+   "public_id": "SMP-FE-000004",
+   "exam_code": "FE",
+   "syllabus_code": "11",
+   "syllabus_detail": "セキュリティ実装技術",
+   "learning_objective": "SQLインジェクションの対策を説明できる。",
+   "stem": "Webアプリケーションに対するSQLインジェクション攻撃の対策として、最も適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "通信をTLSで暗号化する。",
+     "is_correct": false,
+     "rationale": "通信経路の盗聴対策であり、SQL文の組立ての問題は防げない。"
+    },
+    {
+     "label": "イ",
+     "text": "プレースホルダを用いてSQL文を組み立てる。",
+     "is_correct": true,
+     "rationale": "正しい。入力値がSQL文の構文として解釈されなくなる根本的な対策である。"
+    },
+    {
+     "label": "ウ",
+     "text": "パスワードの最小文字数を長くする。",
+     "is_correct": false,
+     "rationale": "パスワード推測への対策であり、SQLインジェクションとは関係がない。"
+    },
+    {
+     "label": "エ",
+     "text": "ファイアウォールで不要なポートを閉じる。",
+     "is_correct": false,
+     "rationale": "Webアプリケーションへの正規の通信経由で行われる攻撃は防げない。"
+    }
+   ],
+   "explanation": "SQLインジェクションは入力値に含まれる文字列がSQL文の一部として解釈されることで起こる。プレースホルダ(バインド機構)を用いると、入力値は常にデータとして扱われる。正解はイ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "SQLの基礎、Webアプリケーションの構成",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "セキュリティ,SQL"
+  },
+  {
+   "public_id": "SMP-FE-000005",
+   "exam_code": "FE",
+   "syllabus_code": "9",
+   "syllabus_detail": "データベース設計",
+   "learning_objective": "正規化の目的を説明できる。",
+   "stem": "関係データベースの正規化の主な目的として、適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "データの冗長性を排除し、更新時の不整合を防ぐ。",
+     "is_correct": true,
+     "rationale": "正しい。正規化により同じ事実を1か所で管理し、更新時異状を防ぐ。"
+    },
+    {
+     "label": "イ",
+     "text": "検索処理を常に高速にする。",
+     "is_correct": false,
+     "rationale": "正規化により結合が増え、検索が遅くなる場合もある。"
+    },
+    {
+     "label": "ウ",
+     "text": "データを暗号化して機密性を高める。",
+     "is_correct": false,
+     "rationale": "正規化は暗号化とは無関係である。"
+    },
+    {
+     "label": "エ",
+     "text": "表の数をできるだけ少なくする。",
+     "is_correct": false,
+     "rationale": "正規化を進めると一般に表は分割され、数は増える。"
+    }
+   ],
+   "explanation": "正規化は、データの重複を排除し、挿入・更新・削除時の不整合(更新時異状)を防ぐための設計手法である。正解はア。",
+   "estimated_difficulty": 2,
+   "prerequisites": "関数従属、主キー",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "DB"
+  },
+  {
+   "public_id": "SMP-FE-000006",
+   "exam_code": "FE",
+   "syllabus_code": "14",
+   "syllabus_detail": "スケジュール管理",
+   "learning_objective": "プロジェクトのクリティカルパスの意味を説明できる。",
+   "stem": "プロジェクトのクリティカルパスに関する記述として、最も適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "所要日数の合計が最も長い経路であり、この経路上の作業の遅れは全体の遅れになる。",
+     "is_correct": true,
+     "rationale": "正しい。"
+    },
+    {
+     "label": "イ",
+     "text": "費用の合計が最も大きい経路である。",
+     "is_correct": false,
+     "rationale": "費用ではなく所要日数に着目する。"
+    },
+    {
+     "label": "ウ",
+     "text": "余裕日数が最大の作業の集まりである。",
+     "is_correct": false,
+     "rationale": "クリティカルパス上の作業の余裕日数は0である。"
+    },
+    {
+     "label": "エ",
+     "text": "最初に着手する作業だけを結んだ経路である。",
+     "is_correct": false,
+     "rationale": "着手順とは関係がない。"
+    }
+   ],
+   "explanation": "クリティカルパスは所要日数の合計が最長の経路であり、プロジェクト全体の所要期間を決める。正解はア。",
+   "estimated_difficulty": 3,
+   "prerequisites": "アローダイアグラム",
+   "author": "サンプル作問者",
+   "review_status": "in_review",
+   "reviewer": "",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "PM"
+  },
+  {
+   "public_id": "SMP-FE-000007",
+   "exam_code": "FE",
+   "syllabus_code": "2",
+   "syllabus_detail": "データ構造",
+   "learning_objective": "スタックとキューの操作を追跡できる。",
+   "stem": "空のスタックに対して、push 1、push 2、pop、push 3、push 4、pop、pop の順に操作を行った。最後の pop で取り出される値はどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "1",
+     "is_correct": false,
+     "rationale": "1はスタックの底に残っている。"
+    },
+    {
+     "label": "イ",
+     "text": "2",
+     "is_correct": false,
+     "rationale": "2は最初の pop で取り出されている。"
+    },
+    {
+     "label": "ウ",
+     "text": "3",
+     "is_correct": true,
+     "rationale": "正しい。後入れ先出しのため、4の次に3が取り出される。"
+    },
+    {
+     "label": "エ",
+     "text": "4",
+     "is_correct": false,
+     "rationale": "4は2回目の pop で取り出されている。"
+    }
+   ],
+   "explanation": "スタックは後入れ先出し(LIFO)である。[1]→[1,2]→pop 2→[1]→[1,3]→[1,3,4]→pop 4→pop 3。最後に取り出されるのは3であり、正解はウ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "データ構造の基本",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "アルゴリズム,トレース"
+  },
+  {
+   "public_id": "SMP-AP-000001",
+   "exam_code": "AP",
+   "syllabus_code": "10",
+   "syllabus_detail": "IPネットワーク",
+   "learning_objective": "サブネットマスクから接続可能なホスト数を求められる。",
+   "stem": "IPv4ネットワークで、サブネットマスクが 255.255.255.224 のとき、一つのサブネットに割り当て可能なホストアドレスの数はどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "14",
+     "is_correct": false,
+     "rationale": "マスクが /28 の場合の値である。"
+    },
+    {
+     "label": "イ",
+     "text": "30",
+     "is_correct": true,
+     "rationale": "正しい。ホスト部は5ビットで 2^5 − 2 = 30。"
+    },
+    {
+     "label": "ウ",
+     "text": "32",
+     "is_correct": false,
+     "rationale": "ネットワークアドレスとブロードキャストアドレスを除いていない。"
+    },
+    {
+     "label": "エ",
+     "text": "62",
+     "is_correct": false,
+     "rationale": "マスクが /26 の場合の値である。"
+    }
+   ],
+   "explanation": "255.255.255.224 は /27 であり、ホスト部は 32 − 27 = 5 ビット。ネットワークアドレスとブロードキャストアドレスを除くため 2^5 − 2 = 30。正解はイ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "2進数、IPアドレスの構造",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "ネットワーク,計算"
+  },
+  {
+   "public_id": "SMP-AP-000002",
+   "exam_code": "AP",
+   "syllabus_code": "4",
+   "syllabus_detail": "システムの評価指標",
+   "learning_objective": "システムの稼働率を計算できる。",
+   "stem": "稼働率0.9の装置を2台並列に接続したシステムがある。少なくとも1台が稼働していればシステムは稼働しているとみなす。システム全体の稼働率はどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "0.81",
+     "is_correct": false,
+     "rationale": "直列接続の稼働率(0.9 × 0.9)である。"
+    },
+    {
+     "label": "イ",
+     "text": "0.90",
+     "is_correct": false,
+     "rationale": "1台分の稼働率であり、冗長化の効果を考慮していない。"
+    },
+    {
+     "label": "ウ",
+     "text": "0.99",
+     "is_correct": true,
+     "rationale": "正しい。1 − (1 − 0.9)^2 = 1 − 0.01 = 0.99。"
+    },
+    {
+     "label": "エ",
+     "text": "1.80",
+     "is_correct": false,
+     "rationale": "稼働率を単純に加算しており、確率として誤り。"
+    }
+   ],
+   "explanation": "並列システムが停止するのは2台とも停止する場合だけであり、その確率は (1 − 0.9)^2 = 0.01。よって稼働率は 0.99。正解はウ。",
+   "estimated_difficulty": 2,
+   "prerequisites": "確率の基本、直列・並列システム",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "信頼性,計算"
+  },
+  {
+   "public_id": "SMP-AP-000003",
+   "exam_code": "AP",
+   "syllabus_code": "11",
+   "syllabus_detail": "暗号技術",
+   "learning_objective": "公開鍵暗号を用いたディジタル署名の仕組みを説明できる。",
+   "stem": "ディジタル署名で、受信者が署名を検証するために用いる鍵はどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "受信者の公開鍵",
+     "is_correct": false,
+     "rationale": "受信者の公開鍵は、送信者が受信者宛てに暗号化する場合に用いる。"
+    },
+    {
+     "label": "イ",
+     "text": "受信者の秘密鍵",
+     "is_correct": false,
+     "rationale": "受信者の秘密鍵は、受信者宛ての暗号文の復号に用いる。"
+    },
+    {
+     "label": "ウ",
+     "text": "送信者の公開鍵",
+     "is_correct": true,
+     "rationale": "正しい。送信者の秘密鍵で生成された署名は、送信者の公開鍵で検証する。"
+    },
+    {
+     "label": "エ",
+     "text": "送信者の秘密鍵",
+     "is_correct": false,
+     "rationale": "送信者の秘密鍵は署名の生成に用いる。受信者は持っていない。"
+    }
+   ],
+   "explanation": "ディジタル署名では、送信者が自分の秘密鍵で署名を生成し、受信者は送信者の公開鍵で署名を検証する。これにより、送信者の真正性と改ざんの有無を確認できる。正解はウ。",
+   "estimated_difficulty": 3,
+   "prerequisites": "公開鍵暗号方式、ハッシュ関数",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "セキュリティ"
+  },
+  {
+   "public_id": "SMP-AP-000004",
+   "exam_code": "AP",
+   "syllabus_code": "15",
+   "syllabus_detail": "サービスマネジメントプロセス",
+   "learning_objective": "ITILにおけるインシデント管理と問題管理の違いを説明できる。",
+   "stem": "サービスマネジメントにおける問題管理の目的として、最も適切なものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "サービスを可能な限り迅速に通常の状態に回復させる。",
+     "is_correct": false,
+     "rationale": "インシデント管理の目的である。"
+    },
+    {
+     "label": "イ",
+     "text": "インシデントの根本原因を特定し、再発を防止する。",
+     "is_correct": true,
+     "rationale": "正しい。問題管理は根本原因の特定と恒久的な対策を目的とする。"
+    },
+    {
+     "label": "ウ",
+     "text": "利用者からの問合せを一元的に受け付ける。",
+     "is_correct": false,
+     "rationale": "サービスデスクの役割である。"
+    },
+    {
+     "label": "エ",
+     "text": "変更を安全に実施するために評価・承認する。",
+     "is_correct": false,
+     "rationale": "変更管理の目的である。"
+    }
+   ],
+   "explanation": "インシデント管理はサービスの迅速な回復を、問題管理はインシデントの根本原因の特定と再発防止を目的とする。正解はイ。",
+   "estimated_difficulty": 3,
+   "prerequisites": "インシデント、サービスデスクの概念",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "ITIL"
+  },
+  {
+   "public_id": "SMP-AP-000005",
+   "exam_code": "AP",
+   "syllabus_code": "19",
+   "syllabus_detail": "経営戦略手法",
+   "learning_objective": "SWOT分析の要素を分類できる。",
+   "stem": "SWOT分析において、外部環境のうち自社にとってマイナスに働く要因を表すものはどれか。",
+   "choices": [
+    {
+     "label": "ア",
+     "text": "Strengths",
+     "is_correct": false,
+     "rationale": "内部環境のプラス要因(強み)である。"
+    },
+    {
+     "label": "イ",
+     "text": "Weaknesses",
+     "is_correct": false,
+     "rationale": "内部環境のマイナス要因(弱み)である。"
+    },
+    {
+     "label": "ウ",
+     "text": "Opportunities",
+     "is_correct": false,
+     "rationale": "外部環境のプラス要因(機会)である。"
+    },
+    {
+     "label": "エ",
+     "text": "Threats",
+     "is_correct": true,
+     "rationale": "正しい。外部環境のマイナス要因(脅威)である。"
+    }
+   ],
+   "explanation": "SWOT分析は、内部環境を強み(S)・弱み(W)、外部環境を機会(O)・脅威(T)に分類する。外部のマイナス要因は脅威であり、正解はエ。",
+   "estimated_difficulty": 1,
+   "prerequisites": "経営戦略の基本",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "IPA 試験要綱 Ver.5.6 出題範囲(共通キャリア・スキルフレームワーク)の該当中分類に基づき作成。既存問題集・過去問の文章は不使用。",
+   "originality_declared": true,
+   "tags": "ストラテジ"
+  },
+  {
+   "public_id": "SMP-PYB-000001",
+   "exam_code": "PYB",
+   "syllabus_code": "3",
+   "syllabus_detail": "文字列",
+   "learning_objective": "文字列のスライスの結果を予測できる。",
+   "stem": "次のコードを実行したときの出力として、正しいものはどれか。\n\n```python\nword = \"Python\"\nprint(word[1:4])\n```",
+   "choices": [
+    {
+     "label": "A",
+     "text": "Pyt",
+     "is_correct": false,
+     "rationale": "インデックス0から始めた場合の結果である。"
+    },
+    {
+     "label": "B",
+     "text": "yth",
+     "is_correct": true,
+     "rationale": "正しい。インデックス1から4の手前(3)までの文字が取り出される。"
+    },
+    {
+     "label": "C",
+     "text": "ytho",
+     "is_correct": false,
+     "rationale": "終了位置の4を含めた場合の結果であり、誤り。"
+    },
+    {
+     "label": "D",
+     "text": "tho",
+     "is_correct": false,
+     "rationale": "開始位置を2とした場合の結果である。"
+    }
+   ],
+   "explanation": "スライス s[i:j] は、インデックス i から j の手前までを取り出す。\"Python\" の1〜3番目は y, t, h であり、出力は yth。正解はB。",
+   "estimated_difficulty": 1,
+   "prerequisites": "インデックスは0から始まること",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "Pythonチュートリアル 第4版の該当章の内容に基づき、公式ドキュメントで動作を確認して作成。既存問題集の文章は不使用。",
+   "originality_declared": true,
+   "tags": "文字列,スライス"
+  },
+  {
+   "public_id": "SMP-PYB-000002",
+   "exam_code": "PYB",
+   "syllabus_code": "4",
+   "syllabus_detail": "デフォルトの引数値",
+   "learning_objective": "関数のデフォルト引数にミュータブルなオブジェクトを使う際の挙動を説明できる。",
+   "stem": "次のコードを実行したときの出力として、正しいものはどれか。\n\n```python\ndef f(a, L=[]):\n    L.append(a)\n    return L\n\nf(1)\nf(2)\nprint(f(3))\n```",
+   "choices": [
+    {
+     "label": "A",
+     "text": "[3]",
+     "is_correct": false,
+     "rationale": "呼び出しごとに新しいリストが作られると考えた場合の誤った結果である。"
+    },
+    {
+     "label": "B",
+     "text": "[1, 2, 3]",
+     "is_correct": true,
+     "rationale": "正しい。デフォルト値は関数定義時に一度だけ評価され、同じリストが共有される。"
+    },
+    {
+     "label": "C",
+     "text": "[1, 3]",
+     "is_correct": false,
+     "rationale": "2回目の呼び出しの結果が失われると考えた誤りである。"
+    },
+    {
+     "label": "D",
+     "text": "エラーになる",
+     "is_correct": false,
+     "rationale": "このコードは文法上も実行時も問題なく動作する。"
+    }
+   ],
+   "explanation": "デフォルト引数の値は関数定義時に一度だけ評価される。リストのようなミュータブルなオブジェクトを指定すると、呼び出し間で同じオブジェクトが共有され、要素が蓄積される。正解はB。",
+   "estimated_difficulty": 3,
+   "prerequisites": "関数定義、リストの append",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "Pythonチュートリアル 第4版の該当章の内容に基づき、公式ドキュメントで動作を確認して作成。既存問題集の文章は不使用。",
+   "originality_declared": true,
+   "tags": "関数,落とし穴"
+  },
+  {
+   "public_id": "SMP-PYB-000003",
+   "exam_code": "PYB",
+   "syllabus_code": "5",
+   "syllabus_detail": "辞書",
+   "learning_objective": "辞書の基本操作を理解する。",
+   "stem": "辞書 d = {\"a\": 1, \"b\": 2} について、存在しないキー \"c\" を指定したときに例外を発生させず None を返す式はどれか。",
+   "choices": [
+    {
+     "label": "A",
+     "text": "d[\"c\"]",
+     "is_correct": false,
+     "rationale": "存在しないキーを角括弧で参照すると KeyError が発生する。"
+    },
+    {
+     "label": "B",
+     "text": "d.get(\"c\")",
+     "is_correct": true,
+     "rationale": "正しい。get メソッドはキーが存在しない場合に既定値 None を返す。"
+    },
+    {
+     "label": "C",
+     "text": "d.pop(\"c\")",
+     "is_correct": false,
+     "rationale": "既定値を指定しない pop は、キーが存在しないと KeyError を発生させる。"
+    },
+    {
+     "label": "D",
+     "text": "d.index(\"c\")",
+     "is_correct": false,
+     "rationale": "辞書には index メソッドがなく AttributeError になる。"
+    }
+   ],
+   "explanation": "dict.get(key) は、キーが存在すればその値を、存在しなければ既定値(省略時 None)を返す。正解はB。",
+   "estimated_difficulty": 2,
+   "prerequisites": "辞書の生成とキー参照",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "Pythonチュートリアル 第4版の該当章の内容に基づき、公式ドキュメントで動作を確認して作成。既存問題集の文章は不使用。",
+   "originality_declared": true,
+   "tags": "辞書"
+  },
+  {
+   "public_id": "SMP-PYB-000004",
+   "exam_code": "PYB",
+   "syllabus_code": "8",
+   "syllabus_detail": "例外の処理",
+   "learning_objective": "try 文の else 節と finally 節が実行される条件を説明できる。",
+   "stem": "次のコードを実行したときの出力として、正しいものはどれか。\n\n```python\ntry:\n    x = 10 / 2\nexcept ZeroDivisionError:\n    print(\"A\", end=\"\")\nelse:\n    print(\"B\", end=\"\")\nfinally:\n    print(\"C\", end=\"\")\n```",
+   "choices": [
+    {
+     "label": "A",
+     "text": "AC",
+     "is_correct": false,
+     "rationale": "ZeroDivisionError は発生しないため except 節は実行されない。"
+    },
+    {
+     "label": "B",
+     "text": "BC",
+     "is_correct": true,
+     "rationale": "正しい。例外が発生しないため else 節が実行され、最後に finally 節が実行される。"
+    },
+    {
+     "label": "C",
+     "text": "B",
+     "is_correct": false,
+     "rationale": "finally 節は例外の有無にかかわらず実行される。"
+    },
+    {
+     "label": "D",
+     "text": "C",
+     "is_correct": false,
+     "rationale": "例外が発生しない場合は else 節も実行される。"
+    }
+   ],
+   "explanation": "try 節で例外が発生しなかった場合は else 節が実行され、finally 節は例外の有無にかかわらず最後に実行される。出力は BC。正解はB。",
+   "estimated_difficulty": 2,
+   "prerequisites": "例外の基本",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "Pythonチュートリアル 第4版の該当章の内容に基づき、公式ドキュメントで動作を確認して作成。既存問題集の文章は不使用。",
+   "originality_declared": true,
+   "tags": "例外"
+  },
+  {
+   "public_id": "SMP-PYB-000005",
+   "exam_code": "PYB",
+   "syllabus_code": "5",
+   "syllabus_detail": "リスト内包表記",
+   "learning_objective": "リスト内包表記の結果を予測できる。",
+   "stem": "次の式の評価結果として、正しいものはどれか。\n\n```python\n[x * 2 for x in range(5) if x % 2 == 0]\n```",
+   "choices": [
+    {
+     "label": "A",
+     "text": "[0, 4, 8]",
+     "is_correct": true,
+     "rationale": "正しい。0, 2, 4 が条件を満たし、それぞれ2倍される。"
+    },
+    {
+     "label": "B",
+     "text": "[2, 6]",
+     "is_correct": false,
+     "rationale": "奇数を対象にした場合の結果である。"
+    },
+    {
+     "label": "C",
+     "text": "[0, 2, 4]",
+     "is_correct": false,
+     "rationale": "2倍する前の値である。"
+    },
+    {
+     "label": "D",
+     "text": "[0, 4, 8, 12]",
+     "is_correct": false,
+     "rationale": "range(5) に 6 が含まれると誤解した結果である。"
+    }
+   ],
+   "explanation": "range(5) は 0〜4 を生成する。if 節で偶数 0, 2, 4 を選び、x * 2 で 0, 4, 8 となる。正解はA。",
+   "estimated_difficulty": 2,
+   "prerequisites": "range、for 文",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "Pythonチュートリアル 第4版の該当章の内容に基づき、公式ドキュメントで動作を確認して作成。既存問題集の文章は不使用。",
+   "originality_declared": true,
+   "tags": "リスト"
+  },
+  {
+   "public_id": "SMP-PYB-000006",
+   "exam_code": "PYB",
+   "syllabus_code": "9",
+   "syllabus_detail": "クラス変数とインスタンス変数",
+   "learning_objective": "クラス変数とインスタンス変数の違いを説明できる。",
+   "stem": "次のコードを実行したときの出力として、正しいものはどれか。\n\n```python\nclass Dog:\n    tricks = []\n    def add(self, t):\n        self.tricks.append(t)\n\na = Dog(); b = Dog()\na.add(\"roll\")\nb.add(\"sit\")\nprint(len(a.tricks))\n```",
+   "choices": [
+    {
+     "label": "A",
+     "text": "0",
+     "is_correct": false,
+     "rationale": "append はリストを変更するため、要素数は0にならない。"
+    },
+    {
+     "label": "B",
+     "text": "1",
+     "is_correct": false,
+     "rationale": "インスタンスごとに別のリストを持つと考えた誤りである。"
+    },
+    {
+     "label": "C",
+     "text": "2",
+     "is_correct": true,
+     "rationale": "正しい。tricks はクラス変数であり、全インスタンスで1つのリストが共有される。"
+    },
+    {
+     "label": "D",
+     "text": "エラーになる",
+     "is_correct": false,
+     "rationale": "このコードは正常に実行できる。"
+    }
+   ],
+   "explanation": "クラス定義の直下で代入した tricks はクラス変数であり、すべてのインスタンスで共有される。a と b の追加はどちらも同じリストに入るため、要素数は2。正解はC。",
+   "estimated_difficulty": 3,
+   "prerequisites": "クラス定義、self",
+   "author": "サンプル作問者",
+   "review_status": "approved",
+   "reviewer": "サンプルレビュアー",
+   "originality_basis": "Pythonチュートリアル 第4版の該当章の内容に基づき、公式ドキュメントで動作を確認して作成。既存問題集の文章は不使用。",
+   "originality_declared": true,
+   "tags": "クラス,落とし穴"
+  }
+ ],
+ "results": [
+  {
+   "public_id": "SMP-IP-000001",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 40,
+   "n_correct": 36,
+   "choice_counts": {
+    "ア": 2,
+    "イ": 36,
+    "ウ": 1,
+    "エ": 1
+   }
+  },
+  {
+   "public_id": "SMP-IP-000002",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 40,
+   "n_correct": 22,
+   "choice_counts": {
+    "ア": 6,
+    "イ": 8,
+    "ウ": 22,
+    "エ": 4
+   }
+  },
+  {
+   "public_id": "SMP-IP-000003",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 40,
+   "n_correct": 31,
+   "choice_counts": {
+    "ア": 4,
+    "イ": 31,
+    "ウ": 5,
+    "エ": 0
+   }
+  },
+  {
+   "public_id": "SMP-IP-000004",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 40,
+   "n_correct": 35,
+   "choice_counts": {
+    "ア": 1,
+    "イ": 35,
+    "ウ": 3,
+    "エ": 1
+   }
+  },
+  {
+   "public_id": "SMP-FE-000001",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 30,
+   "n_correct": 17,
+   "choice_counts": {
+    "ア": 1,
+    "イ": 5,
+    "ウ": 7,
+    "エ": 17
+   }
+  },
+  {
+   "public_id": "SMP-FE-000002",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 30,
+   "n_correct": 9,
+   "choice_counts": {
+    "ア": 17,
+    "イ": 9,
+    "ウ": 2,
+    "エ": 2
+   }
+  },
+  {
+   "public_id": "SMP-FE-000003",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 30,
+   "n_correct": 21,
+   "choice_counts": {
+    "ア": 21,
+    "イ": 5,
+    "ウ": 2,
+    "エ": 2
+   }
+  },
+  {
+   "public_id": "SMP-FE-000004",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 30,
+   "n_correct": 26,
+   "choice_counts": {
+    "ア": 2,
+    "イ": 26,
+    "ウ": 1,
+    "エ": 1
+   }
+  },
+  {
+   "public_id": "SMP-AP-000001",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 25,
+   "n_correct": 15,
+   "choice_counts": {
+    "ア": 4,
+    "イ": 15,
+    "ウ": 5,
+    "エ": 1
+   }
+  },
+  {
+   "public_id": "SMP-AP-000002",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 25,
+   "n_correct": 19,
+   "choice_counts": {
+    "ア": 4,
+    "イ": 2,
+    "ウ": 19,
+    "エ": 0
+   }
+  },
+  {
+   "public_id": "SMP-PYB-000001",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 35,
+   "n_correct": 31,
+   "choice_counts": {
+    "A": 1,
+    "B": 31,
+    "C": 3,
+    "D": 0
+   }
+  },
+  {
+   "public_id": "SMP-PYB-000002",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 35,
+   "n_correct": 12,
+   "choice_counts": {
+    "A": 19,
+    "B": 12,
+    "C": 3,
+    "D": 1
+   }
+  },
+  {
+   "public_id": "SMP-PYB-000003",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 35,
+   "n_correct": 30,
+   "choice_counts": {
+    "A": 2,
+    "B": 30,
+    "C": 2,
+    "D": 1
+   }
+  },
+  {
+   "public_id": "SMP-PYB-000004",
+   "administered_on": "2026-11-10",
+   "context": "サンプル研修A(架空)",
+   "n_total": 6,
+   "n_correct": 4,
+   "choice_counts": {
+    "A": 0,
+    "B": 4,
+    "C": 1,
+    "D": 1
+   }
+  }
+ ]
+}
