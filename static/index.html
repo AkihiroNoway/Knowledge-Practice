@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoWay Knowledge Cockpit</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="/static/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="topbar">
+    <button type="button" class="btn-icon nav-toggle" id="nav-toggle" aria-label="メニューの表示切替" aria-controls="sidebar" aria-expanded="true">≡</button>
+    <a class="brand" href="#/dashboard"><span class="brand-main">NoWay</span> Knowledge Cockpit</a>
+    <button type="button" class="search-trigger" id="search-trigger" aria-label="横断検索を開く">
+      <span>横断検索</span><kbd>/</kbd>
+    </button>
+    <div class="topbar-right">
+      <span id="sample-indicator" class="tag tag-sample" hidden></span>
+      <button type="button" class="btn btn-small" id="capture-btn" title="クイック記録(C)">＋ クイック記録 <kbd>C</kbd></button>
+      <button type="button" class="btn btn-small" id="theme-btn" title="表示テーマ切替">表示: 自動</button>
+      <button type="button" class="btn btn-small" id="help-btn" title="ショートカット一覧(?)">?</button>
+    </div>
+  </header>
+  <nav class="sidebar" id="sidebar" aria-label="メインメニュー"></nav>
+  <main id="main" tabindex="-1"></main>
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+{
+ "format": "noway-knowledge-cockpit-export",
+ "format_version": 1,
+ "app": "NoWay Knowledge Cockpit",
+ "app_version": "1.0.0",
+ "exported_at": "2026-12-17T09:00:00+09:00",
+ "schema": {},
+ "include_sample": true,
+ "sample": true,
+ "base_date": "2026-12-17",
+ "note": "サンプルデータです。読み込み時に日付は今日を基準にずらされ、すべて『サンプル』として登録されます。人物名・書名・URLは架空です。",
+ "data": {
+  "projects": [
+   {
+    "uid": "sample-prj-0001",
+    "is_sample": true,
+    "created_at": "2026-11-07T09:00:00+09:00",
+    "updated_at": "2026-11-09T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "Java基礎研修 教材改訂(2027年度版)",
+    "category": "研修・教材",
+    "status": "進行中",
+    "priority": "高",
+    "start_date": "2026-11-07",
+    "due_date": "2027-01-11",
+    "progress": 45,
+    "next_action": "第5章 例外処理の演習問題を作成",
+    "description": "新人研修向けJava基礎テキスト(全10章)と演習・解答解説を改訂する。Java 21 LTS対応、レコード・switch式を追加。",
+    "tags": [
+     "Java",
+     "新人研修",
+     "教材"
+    ]
+   },
+   {
+    "uid": "sample-prj-0002",
+    "is_sample": true,
+    "created_at": "2026-11-27T09:00:00+09:00",
+    "updated_at": "2026-11-29T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "生成AI活用研修(管理職向け)企画",
+    "category": "業務",
+    "status": "進行中",
+    "priority": "高",
+    "start_date": "2026-11-27",
+    "due_date": "2026-12-27",
+    "progress": 30,
+    "next_action": "到達目標と評価方法をクライアントと合意",
+    "description": "半日研修。業務での活用判断、リスク管理、プロンプト設計の基礎を扱う。",
+    "tags": [
+     "生成AI",
+     "研修企画"
+    ]
+   },
+   {
+    "uid": "sample-prj-0003",
+    "is_sample": true,
+    "created_at": "2026-10-18T09:00:00+09:00",
+    "updated_at": "2026-10-20T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "Git/GitHub 演習環境の整備",
+    "category": "研修・教材",
+    "status": "進行中",
+    "priority": "中",
+    "start_date": "2026-10-18",
+    "due_date": "2027-01-26",
+    "progress": 60,
+    "next_action": "コンフリクト演習用リポジトリを準備",
+    "description": "受講者が安全に失敗できる演習用リポジトリとハンズオン手順書を作る。",
+    "tags": [
+     "Git",
+     "演習"
+    ]
+   },
+   {
+    "uid": "sample-prj-0004",
+    "is_sample": true,
+    "created_at": "2026-12-12T09:00:00+09:00",
+    "updated_at": "2026-12-14T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "Knowledge Cockpit の運用ルール策定",
+    "category": "個人",
+    "status": "計画中",
+    "priority": "中",
+    "start_date": "2026-12-12",
+    "due_date": "2027-01-16",
+    "progress": 10,
+    "next_action": "週次レビューの手順を決める",
+    "description": "個人の知的生産の流れ(収集→整理→活用→振り返り)を定着させる。",
+    "tags": [
+     "個人",
+     "仕組み化"
+    ]
+   },
+   {
+    "uid": "sample-prj-0005",
+    "is_sample": true,
+    "created_at": "2026-08-19T09:00:00+09:00",
+    "updated_at": "2026-08-21T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "Python入門研修(3日間)実施",
+    "category": "業務",
+    "status": "完了",
+    "priority": "中",
+    "start_date": "2026-08-19",
+    "due_date": "2026-11-17",
+    "progress": 100,
+    "next_action": "",
+    "description": "受講者アンケート平均4.5。演習の難易度調整が次回課題。",
+    "tags": [
+     "Python",
+     "研修実施"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "uid": "sample-tsk-0006",
+    "is_sample": true,
+    "created_at": "2026-12-14T09:00:00+09:00",
+    "updated_at": "2026-12-16T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "第5章 例外処理の演習問題を3問作成",
+    "status": "進行中",
+    "priority": "高",
+    "planned_date": "2026-12-17",
+    "due_date": "2026-12-19",
+    "estimate_min": 90,
+    "notes": "try-with-resources を必ず含める。誤答例も用意。",
+    "tags": [
+     "Java"
+    ],
+    "project_id__uid": "sample-prj-0001"
+   },
+   {
+    "uid": "sample-tsk-0007",
+    "is_sample": true,
+    "created_at": "2026-12-11T09:00:00+09:00",
+    "updated_at": "2026-12-13T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "第4章 コレクションの図解を差し替え",
+    "status": "未着手",
+    "priority": "中",
+    "planned_date": "2026-12-17",
+    "due_date": "2026-12-22",
+    "estimate_min": 60,
+    "tags": [
+     "Java",
+     "図解"
+    ],
+    "project_id__uid": "sample-prj-0001"
+   },
+   {
+    "uid": "sample-tsk-0008",
+    "is_sample": true,
+    "created_at": "2026-12-15T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "研修の到達目標案を作成",
+    "status": "未着手",
+    "priority": "高",
+    "planned_date": "2026-12-17",
+    "due_date": "2026-12-18",
+    "estimate_min": 45,
+    "tags": [
+     "生成AI"
+    ],
+    "project_id__uid": "sample-prj-0002"
+   },
+   {
+    "uid": "sample-tsk-0009",
+    "is_sample": true,
+    "created_at": "2026-12-13T09:00:00+09:00",
+    "updated_at": "2026-12-15T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "事例収集(社内規程・リスク事例)",
+    "status": "進行中",
+    "priority": "中",
+    "due_date": "2026-12-16",
+    "estimate_min": 120,
+    "notes": "期限超過。優先して片付ける。",
+    "tags": [
+     "生成AI",
+     "調査"
+    ],
+    "project_id__uid": "sample-prj-0002"
+   },
+   {
+    "uid": "sample-tsk-0010",
+    "is_sample": true,
+    "created_at": "2026-12-07T09:00:00+09:00",
+    "updated_at": "2026-12-09T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "コンフリクト演習リポジトリ作成",
+    "status": "未着手",
+    "priority": "中",
+    "planned_date": "2026-12-20",
+    "due_date": "2026-12-31",
+    "estimate_min": 120,
+    "tags": [
+     "Git"
+    ],
+    "project_id__uid": "sample-prj-0003"
+   },
+   {
+    "uid": "sample-tsk-0011",
+    "is_sample": true,
+    "created_at": "2026-12-05T09:00:00+09:00",
+    "updated_at": "2026-12-07T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "ハンズオン手順書 v0.9 レビュー",
+    "status": "完了",
+    "priority": "中",
+    "due_date": "2026-12-15",
+    "estimate_min": 60,
+    "completed_at": "2026-12-15T16:30:00+09:00",
+    "tags": [
+     "Git"
+    ],
+    "project_id__uid": "sample-prj-0003"
+   },
+   {
+    "uid": "sample-tsk-0012",
+    "is_sample": true,
+    "created_at": "2026-12-16T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "週次レビュー手順のたたき台",
+    "status": "未着手",
+    "priority": "低",
+    "planned_date": "2026-12-19",
+    "estimate_min": 30,
+    "project_id__uid": "sample-prj-0004"
+   },
+   {
+    "uid": "sample-tsk-0013",
+    "is_sample": true,
+    "created_at": "2026-11-12T09:00:00+09:00",
+    "updated_at": "2026-11-14T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "受講者アンケートの集計",
+    "status": "完了",
+    "priority": "中",
+    "due_date": "2026-11-17",
+    "completed_at": "2026-11-16T11:00:00+09:00",
+    "project_id__uid": "sample-prj-0005"
+   },
+   {
+    "uid": "sample-tsk-0014",
+    "is_sample": true,
+    "created_at": "2026-12-10T09:00:00+09:00",
+    "updated_at": "2026-12-12T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "確定申告の書類整理",
+    "status": "保留",
+    "priority": "低",
+    "due_date": "2027-02-15",
+    "tags": [
+     "生活"
+    ],
+    "project_id__uid": null
+   }
+  ],
+  "learning_plans": [
+   {
+    "uid": "sample-lp-0015",
+    "is_sample": true,
+    "created_at": "2026-10-28T09:00:00+09:00",
+    "updated_at": "2026-10-30T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "Java 21 の新機能を研修で説明できるようにする",
+    "area": "IT・プログラミング",
+    "status": "学習中",
+    "priority": "高",
+    "start_date": "2026-10-28",
+    "target_date": "2027-01-06",
+    "target_hours": 20,
+    "goal": "レコード、パターンマッチング、仮想スレッドを、具体例と適用条件を添えて10分で説明できる。",
+    "resources": "公式ドキュメント(JEP一覧)、自作サンプルコード",
+    "next_step": "仮想スレッドのベンチマークを書く",
+    "tags": [
+     "Java"
+    ]
+   },
+   {
+    "uid": "sample-lp-0016",
+    "is_sample": true,
+    "created_at": "2026-11-17T09:00:00+09:00",
+    "updated_at": "2026-11-19T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "LLMの仕組み(Transformer)を原理から理解する",
+    "area": "生成AI",
+    "status": "学習中",
+    "priority": "中",
+    "start_date": "2026-11-17",
+    "target_date": "2027-02-15",
+    "target_hours": 30,
+    "goal": "自己注意の計算を数値例で手計算し、研修で図解できる。",
+    "resources": "原論文、講義動画、線形代数の復習ノート",
+    "next_step": "位置エンコーディングの式を導出",
+    "tags": [
+     "生成AI",
+     "数学"
+    ]
+   },
+   {
+    "uid": "sample-lp-0017",
+    "is_sample": true,
+    "created_at": "2026-09-18T09:00:00+09:00",
+    "updated_at": "2026-09-20T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "応用情報技術者試験 午後対策",
+    "area": "資格試験",
+    "status": "計画中",
+    "priority": "低",
+    "start_date": "2027-01-16",
+    "target_date": "2027-04-16",
+    "target_hours": 60,
+    "goal": "午後問題で安定して60%以上。",
+    "resources": "過去問題集",
+    "next_step": "過去3回分の分野別正答率を出す",
+    "tags": [
+     "資格"
+    ]
+   },
+   {
+    "uid": "sample-lp-0018",
+    "is_sample": true,
+    "created_at": "2026-09-08T09:00:00+09:00",
+    "updated_at": "2026-09-10T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "インストラクショナルデザインの基礎",
+    "area": "教育・研修設計",
+    "status": "完了",
+    "priority": "中",
+    "start_date": "2026-09-08",
+    "target_date": "2026-11-27",
+    "target_hours": 15,
+    "goal": "ADDIEとガニェの9教授事象を自分の研修設計に適用できる。",
+    "resources": "専門書2冊",
+    "next_step": "",
+    "tags": [
+     "教育"
+    ]
+   }
+  ],
+  "learning_logs": [
+   {
+    "uid": "sample-ll-0019",
+    "is_sample": true,
+    "created_at": "2026-12-11T09:00:00+09:00",
+    "updated_at": "2026-12-13T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-12-11",
+    "minutes": 60,
+    "content": "レコードとコンパクトコンストラクタ",
+    "understanding": 4,
+    "reflection": "不変性の説明に使える",
+    "plan_id__uid": "sample-lp-0015"
+   },
+   {
+    "uid": "sample-ll-0020",
+    "is_sample": true,
+    "created_at": "2026-12-13T09:00:00+09:00",
+    "updated_at": "2026-12-15T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-12-13",
+    "minutes": 45,
+    "content": "switch のパターンマッチング",
+    "understanding": 3,
+    "next_step": "網羅性チェックを試す",
+    "plan_id__uid": "sample-lp-0015"
+   },
+   {
+    "uid": "sample-ll-0021",
+    "is_sample": true,
+    "created_at": "2026-12-14T09:00:00+09:00",
+    "updated_at": "2026-12-16T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-12-14",
+    "minutes": 90,
+    "content": "Scaled dot-product attention の計算を手で追う",
+    "understanding": 3,
+    "reflection": "√d_k で割る理由を分散で説明できた",
+    "plan_id__uid": "sample-lp-0016"
+   },
+   {
+    "uid": "sample-ll-0022",
+    "is_sample": true,
+    "created_at": "2026-12-15T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-12-15",
+    "minutes": 30,
+    "content": "仮想スレッドの概要",
+    "understanding": 2,
+    "next_step": "ベンチマーク作成",
+    "plan_id__uid": "sample-lp-0015"
+   },
+   {
+    "uid": "sample-ll-0023",
+    "is_sample": true,
+    "created_at": "2026-12-16T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-12-16",
+    "minutes": 40,
+    "content": "Multi-head attention の行列サイズ整理",
+    "understanding": 4,
+    "plan_id__uid": "sample-lp-0016"
+   },
+   {
+    "uid": "sample-ll-0024",
+    "is_sample": true,
+    "created_at": "2026-12-17T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-12-17",
+    "minutes": 25,
+    "content": "sealed クラスとパターンマッチングの組み合わせ",
+    "understanding": 3,
+    "plan_id__uid": "sample-lp-0015"
+   },
+   {
+    "uid": "sample-ll-0025",
+    "is_sample": true,
+    "created_at": "2026-11-22T09:00:00+09:00",
+    "updated_at": "2026-11-24T18:00:00+09:00",
+    "deleted_at": null,
+    "date": "2026-11-22",
+    "minutes": 60,
+    "content": "ガニェの9教授事象を自作研修に当てはめ",
+    "understanding": 5,
+    "plan_id__uid": "sample-lp-0018"
+   }
+  ],
+  "notes": [
+   {
+    "uid": "sample-nt-0026",
+    "is_sample": true,
+    "created_at": "2026-12-16T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "演習の『誤答例』を先に作ると解説の質が上がる",
+    "kind": "アイデア",
+    "status": "未処理",
+    "body": "受講者がつまずく典型誤答を先に列挙し、そこから問題文を逆算する。",
+    "tags": [
+     "教材設計"
+    ]
+   },
+   {
+    "uid": "sample-nt-0027",
+    "is_sample": true,
+    "created_at": "2026-12-17T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "生成AI研修で『使わない判断』の演習を入れる",
+    "kind": "アイデア",
+    "status": "未処理",
+    "body": "AIを使うべきでない業務を判定するケーススタディ。",
+    "tags": [
+     "生成AI",
+     "研修企画"
+    ]
+   },
+   {
+    "uid": "sample-nt-0028",
+    "is_sample": true,
+    "created_at": "2026-12-15T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "DJのBPM遷移と研修の緩急設計の類似",
+    "kind": "アイデア",
+    "status": "未処理",
+    "body": "ピークの作り方、ブレイクの入れ方。90分単位の構成に応用できないか。",
+    "tags": [
+     "音楽",
+     "研修設計"
+    ]
+   },
+   {
+    "uid": "sample-nt-0029",
+    "is_sample": true,
+    "created_at": "2026-12-09T09:00:00+09:00",
+    "updated_at": "2026-12-11T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "Git の三つの領域(作業ツリー/ステージ/リポジトリ)説明手順",
+    "kind": "手順",
+    "status": "整理済み",
+    "pinned": true,
+    "body": "1. 作業ツリーで編集\n2. git add でステージへ\n3. git commit でリポジトリへ\n図: 3つの箱と矢印。各コマンドの前後で git status を見せる。",
+    "tags": [
+     "Git",
+     "説明手順"
+    ],
+    "project_id__uid": "sample-prj-0003"
+   },
+   {
+    "uid": "sample-nt-0030",
+    "is_sample": true,
+    "created_at": "2026-12-02T09:00:00+09:00",
+    "updated_at": "2026-12-04T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "自己注意の直感的説明(検索のたとえ)",
+    "kind": "ナレッジ",
+    "status": "整理済み",
+    "body": "Query=検索語、Key=索引、Value=本文。類似度で重み付けして本文を混ぜる。",
+    "source": "自分の学習ノート",
+    "tags": [
+     "生成AI",
+     "説明"
+    ],
+    "plan_id__uid": "sample-lp-0016"
+   },
+   {
+    "uid": "sample-nt-0031",
+    "is_sample": true,
+    "created_at": "2026-11-27T09:00:00+09:00",
+    "updated_at": "2026-11-29T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "『理解』の確認は自力説明で行う",
+    "kind": "ナレッジ",
+    "status": "採用",
+    "body": "確認問題は正誤だけでなく、理由を1文で説明させる。",
+    "tags": [
+     "教育"
+    ]
+   },
+   {
+    "uid": "sample-nt-0032",
+    "is_sample": true,
+    "created_at": "2026-12-13T09:00:00+09:00",
+    "updated_at": "2026-12-15T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "気になった記事: 研修効果測定のカークパトリックモデル再考",
+    "kind": "引用・抜粋",
+    "status": "検討中",
+    "source": "https://example.com/article",
+    "body": "レベル3(行動変容)の測定設計をどうするか。",
+    "tags": [
+     "教育",
+     "評価"
+    ]
+   }
+  ],
+  "books": [
+   {
+    "uid": "sample-bk-0033",
+    "is_sample": true,
+    "created_at": "2026-11-17T09:00:00+09:00",
+    "updated_at": "2026-11-19T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "教えることの科学(サンプル)",
+    "author": "サンプル著者A",
+    "format": "電子書籍",
+    "status": "読書中",
+    "started_on": "2026-12-05",
+    "total_pages": 320,
+    "current_page": 180,
+    "location": "電子書籍アプリ",
+    "summary": "検索練習と分散学習の効果。研修の確認問題設計に使える。",
+    "tags": [
+     "教育",
+     "学習科学"
+    ]
+   },
+   {
+    "uid": "sample-bk-0034",
+    "is_sample": true,
+    "created_at": "2026-10-18T09:00:00+09:00",
+    "updated_at": "2026-10-20T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "計算機プログラムの構造と原理を読む(サンプル)",
+    "author": "サンプル著者B",
+    "format": "紙",
+    "status": "積読",
+    "total_pages": 600,
+    "location": "書斎 棚2",
+    "tags": [
+     "プログラミング"
+    ]
+   },
+   {
+    "uid": "sample-bk-0035",
+    "is_sample": true,
+    "created_at": "2026-09-18T09:00:00+09:00",
+    "updated_at": "2026-09-20T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "山岳気象入門(サンプル)",
+    "author": "サンプル著者C",
+    "format": "紙",
+    "status": "読了",
+    "started_on": "2026-11-07",
+    "finished_on": "2026-12-07",
+    "rating": 4,
+    "total_pages": 240,
+    "current_page": 240,
+    "summary": "稜線での風速と体感温度の関係。冬山計画のチェックリストに反映。",
+    "tags": [
+     "登山",
+     "気象"
+    ]
+   },
+   {
+    "uid": "sample-bk-0036",
+    "is_sample": true,
+    "created_at": "2026-12-07T09:00:00+09:00",
+    "updated_at": "2026-12-09T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "ビートメイキングの理論(サンプル)",
+    "author": "サンプル著者D",
+    "format": "電子書籍",
+    "status": "欲しい",
+    "tags": [
+     "音楽"
+    ]
+   }
+  ],
+  "ai_requests": [
+   {
+    "uid": "sample-ai-0037",
+    "is_sample": true,
+    "created_at": "2026-12-14T09:00:00+09:00",
+    "updated_at": "2026-12-16T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "例外処理の演習問題 草案生成",
+    "purpose": "教材作成",
+    "ai_tool": "Claude",
+    "status": "レビュー中",
+    "requested_on": "2026-12-14",
+    "prompt": "Java 21 前提で、try-with-resources を含む例外処理の演習問題を3問...",
+    "output": "(生成結果のサンプル)問題1: ファイルを読み込み...",
+    "artifact_location": "教材/java/ch05/exercises_draft.md",
+    "evaluation": 3,
+    "review_notes": "問題2の難易度が高すぎる。checked/unchecked の区別を明確に。",
+    "tags": [
+     "Java"
+    ],
+    "project_id__uid": "sample-prj-0001"
+   },
+   {
+    "uid": "sample-ai-0038",
+    "is_sample": true,
+    "created_at": "2026-12-08T09:00:00+09:00",
+    "updated_at": "2026-12-10T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "管理職向け研修のリスク事例リサーチ",
+    "purpose": "調査",
+    "ai_tool": "Claude",
+    "status": "採用",
+    "requested_on": "2026-12-08",
+    "prompt": "生成AIの業務利用におけるリスク事例を分類して...",
+    "output": "(生成結果のサンプル)1. 情報漏えい 2. 著作権 3. 誤情報...",
+    "artifact_location": "企画/genai/risk_cases.md",
+    "evaluation": 4,
+    "review_notes": "出典を一次情報で確認済み(3件差し替え)。",
+    "tags": [
+     "生成AI"
+    ],
+    "project_id__uid": "sample-prj-0002"
+   },
+   {
+    "uid": "sample-ai-0039",
+    "is_sample": true,
+    "created_at": "2026-12-16T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "週次レビューのテンプレート案",
+    "purpose": "企画・アイデア",
+    "ai_tool": "Claude",
+    "status": "下書き",
+    "requested_on": "2026-12-16",
+    "prompt": "個人の週次レビューで使う問いを5つ...",
+    "tags": [
+     "仕組み化"
+    ],
+    "project_id__uid": null
+   }
+  ],
+  "reviews": [
+   {
+    "uid": "sample-rv-0040",
+    "is_sample": true,
+    "created_at": "2026-12-13T09:00:00+09:00",
+    "updated_at": "2026-12-15T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "週次レビュー 2026-12-07",
+    "period": "週次",
+    "period_start": "2026-12-07",
+    "energy": 3,
+    "good": "Java教材の第4章を書き上げた。",
+    "problems": "事例収集が後ろ倒し。",
+    "learnings": "午前中に執筆、午後に調査の分担が効率的。",
+    "next_actions": "事例収集を今週前半に完了させる。",
+    "metrics": "",
+    "tags": [
+     "週次"
+    ]
+   },
+   {
+    "uid": "sample-rv-0041",
+    "is_sample": true,
+    "created_at": "2026-12-16T09:00:00+09:00",
+    "updated_at": "2026-12-17T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "日次レビュー 2026-12-16",
+    "period": "日次",
+    "period_start": "2026-12-16",
+    "energy": 4,
+    "good": "LLMの学習で行列サイズを整理できた。",
+    "problems": "会議が多く執筆時間が取れなかった。",
+    "learnings": "",
+    "next_actions": "到達目標案を午前に作る。",
+    "tags": [
+     "日次"
+    ]
+   }
+  ],
+  "interests": [
+   {
+    "uid": "sample-it-0042",
+    "is_sample": true,
+    "created_at": "2026-05-31T09:00:00+09:00",
+    "updated_at": "2026-06-02T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "冬季の比良山系・鈴鹿山系 縦走計画",
+    "category": "登山・アウトドア",
+    "status": "探究中",
+    "last_activity": "2026-12-08",
+    "questions": "積雪期の安全な撤退判断基準は何か。",
+    "description": "日帰りで行ける雪山ルートの調査と装備の見直し。",
+    "activity_log": "2026-11-07 鈴鹿 御在所岳 中道\n2026-12-08 比良 武奈ヶ岳 偵察",
+    "next_step": "アイゼン歩行の練習",
+    "tags": [
+     "登山"
+    ]
+   },
+   {
+    "uid": "sample-it-0043",
+    "is_sample": true,
+    "created_at": "2026-07-20T09:00:00+09:00",
+    "updated_at": "2026-07-22T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "HIPHOP のサンプリング文化と著作権",
+    "category": "音楽・DJ",
+    "status": "関心あり",
+    "questions": "サンプリングの許諾慣行は国ごとにどう違うか。",
+    "next_step": "関連文献を3本読む",
+    "tags": [
+     "HIPHOP",
+     "著作権"
+    ]
+   },
+   {
+    "uid": "sample-it-0044",
+    "is_sample": true,
+    "created_at": "2026-02-20T09:00:00+09:00",
+    "updated_at": "2026-02-22T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "エネルギー変換効率の教材化(熱力学)",
+    "category": "科学・技術",
+    "status": "休止",
+    "questions": "カルノー効率を中高生にどう直感的に伝えるか。",
+    "description": "大学院での研究テーマを一般向け教材に再構成する。",
+    "tags": [
+     "物理",
+     "教材"
+    ]
+   },
+   {
+    "uid": "sample-it-0045",
+    "is_sample": true,
+    "created_at": "2026-11-17T09:00:00+09:00",
+    "updated_at": "2026-11-19T18:00:00+09:00",
+    "deleted_at": null,
+    "title": "ランニング: ハーフマラソン 1時間45分切り",
+    "category": "ランニング",
+    "status": "探究中",
+    "last_activity": "2026-12-15",
+    "activity_log": "2026-12-12 10km ペース5:05\n2026-12-15 インターバル 1km×5",
+    "next_step": "週1回のロング走を習慣化",
+    "tags": [
+     "ランニング"
+    ]
+   }
+  ]
+ }
+}
