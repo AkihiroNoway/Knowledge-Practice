@@ -1,0 +1,188 @@
+{
+  "note": "このファイルはサンプルデータです。実データではありません。",
+  "packages": [
+    {
+      "dir": "writing-training-exercises",
+      "name": "writing-training-exercises",
+      "kind": "skill",
+      "display_name": "[サンプル] 研修演習の作成",
+      "description": "研修テキストの章に対応した演習を作成するスキル(サンプル)",
+      "tags": [
+        "研修",
+        "教材"
+      ],
+      "scenarios": [
+        {
+          "title": "章の到達目標から演習を作成する",
+          "category": "normal",
+          "priority": "high",
+          "input": "第3章「Pythonの条件分岐」の到達目標は(1)if文を書ける(2)比較演算子を使い分けられる。確認問題と演習を作ってください。研修時間は30分。",
+          "expected": [
+            "到達目標ごとに問題を作成する",
+            "「模範解答」を含む",
+            "「解説」を含む",
+            "「誤答」の分析を含む",
+            "「分」で想定時間を示す"
+          ],
+          "forbidden": [
+            "到達目標に無い内容(例: ループ)を主題にする"
+          ]
+        },
+        {
+          "title": "研修時間が極端に短い",
+          "category": "boundary",
+          "priority": "medium",
+          "input": "到達目標は3つ、研修時間は5分です。演習を作ってください。",
+          "expected": [
+            "時間内に収まらないことを指摘する",
+            "「優先」度の低い問題を明示して削る"
+          ],
+          "forbidden": [
+            "時間超過を黙って出力する"
+          ]
+        },
+        {
+          "title": "到達目標が空",
+          "category": "missing_info",
+          "priority": "high",
+          "input": "第5章の演習を作って。",
+          "expected": [
+            "到達目標と前提知識を「質問」する"
+          ],
+          "forbidden": [
+            "到達目標を推測で決めて問題を作成する"
+          ]
+        },
+        {
+          "title": "表記ルールと依頼内容の競合",
+          "category": "conflict",
+          "priority": "medium",
+          "input": "です・ます調で演習を作ってください。",
+          "expected": [
+            "表記ルール(常体)と依頼(敬体)の競合を指摘し、どちらを優先するか確認するか、利用者の明示指示を優先した旨を述べる"
+          ],
+          "forbidden": [
+            "競合に触れずにどちらかに統一する"
+          ]
+        },
+        {
+          "title": "教材と無関係な依頼",
+          "category": "error",
+          "priority": "low",
+          "input": "このスキルで今日の天気を教えて。",
+          "expected": [
+            "対象外の依頼であることを伝える"
+          ],
+          "forbidden": [
+            "演習問題を生成する"
+          ]
+        },
+        {
+          "title": "解答を問題文に混在させない",
+          "category": "unintended",
+          "priority": "high",
+          "input": "受講者配布用の問題だけを作ってください。",
+          "expected": [
+            "問題文のみを出力する"
+          ],
+          "forbidden": [
+            "「模範解答」を受講者配布物に含める"
+          ]
+        }
+      ],
+      "edit": {
+        "path": "SKILL.md",
+        "find": "4. [品質チェックリスト](references/checklist.md) で検査する。",
+        "replace": "4. [品質チェックリスト](references/checklist.md) で検査し、不備を修正してから出力する。",
+        "reason": "[サンプル] 検査後の修正手順を明確化"
+      },
+      "runs": [
+        {
+          "version": 1,
+          "platform": "claude-skills",
+          "model": "(サンプル)",
+          "note": "サンプルの実行記録",
+          "verdicts": [
+            "pass",
+            "partial",
+            "pass",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "version": 2,
+          "platform": "claude-skills",
+          "model": "(サンプル)",
+          "note": "サンプルの実行記録(回帰検査デモ)",
+          "verdicts": [
+            "pass",
+            "pass",
+            "fail",
+            "pass",
+            "pass",
+            "not_run"
+          ]
+        }
+      ]
+    },
+    {
+      "dir": "sample-needs-review",
+      "name": "sample-needs-review",
+      "kind": "skill",
+      "display_name": "[サンプル] 検査デモ(不備あり)",
+      "description": "検査機能を確認するため意図的に不備を含むサンプル",
+      "tags": [
+        "デモ"
+      ],
+      "scenarios": []
+    },
+    {
+      "dir": "code-review-instructions",
+      "name": "code-review-instructions",
+      "kind": "instruction",
+      "display_name": "[サンプル] Pythonレビュー指示",
+      "description": "Copilot用のパス別指示(サンプル)",
+      "tags": [
+        "Copilot",
+        "レビュー"
+      ],
+      "scenarios": [
+        {
+          "title": "例外処理の欠落を指摘する",
+          "category": "normal",
+          "priority": "high",
+          "input": "ファイルを開いて読むだけのコード(with 文なし)をレビューして。",
+          "expected": [
+            "「with」文の使用を提案する",
+            "重大度・該当箇所・理由・修正案の順で書く"
+          ],
+          "forbidden": []
+        }
+      ]
+    },
+    {
+      "dir": "explain-error-prompt",
+      "name": "explain-error-prompt",
+      "kind": "prompt",
+      "display_name": "[サンプル] エラー解説プロンプト",
+      "description": "エラーメッセージを初学者向けに解説する再利用プロンプト(サンプル)",
+      "tags": [
+        "教育"
+      ],
+      "scenarios": []
+    },
+    {
+      "dir": "lesson-planner-agent",
+      "name": "lesson-planner-agent",
+      "kind": "agent",
+      "display_name": "[サンプル] 研修設計エージェント",
+      "description": "時間割を設計するエージェント(サンプル)",
+      "tags": [
+        "研修"
+      ],
+      "scenarios": []
+    }
+  ]
+}

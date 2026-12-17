@@ -1,0 +1,68 @@
+{
+  "id": "copilot-prompt",
+  "label": "GitHub Copilot プロンプトファイル(*.prompt.md)",
+  "vendor": "GitHub / VS Code",
+  "kinds": [
+    "prompt"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "vscode-prompt-files",
+      "title": "VS Code Docs: Use prompt files in VS Code",
+      "url": "https://code.visualstudio.com/docs/agent-customization/prompt-files",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "PROMPT.md",
+  "description": ".github/prompts/<name>.prompt.md として出力する。/<name> で呼び出せる再利用プロンプト。",
+  "rules": [
+    {
+      "id": "entry-required",
+      "type": "required_file",
+      "path": "PROMPT.md",
+      "severity": "error",
+      "source": "vscode-prompt-files",
+      "status": "verified",
+      "message": "PROMPT.md が必要です。"
+    },
+    {
+      "id": "desc-recommended",
+      "type": "fm_recommended",
+      "field": "description",
+      "severity": "info",
+      "source": "vscode-prompt-files",
+      "status": "verified",
+      "message": "description を設定すると用途が分かりやすくなります。"
+    },
+    {
+      "id": "agent-values",
+      "type": "fm_enum_or_free",
+      "field": "agent",
+      "values": [
+        "ask",
+        "agent",
+        "plan"
+      ],
+      "severity": "info",
+      "source": "vscode-prompt-files",
+      "status": "verified",
+      "message": "agent は ask / agent / plan またはカスタムエージェント名です。"
+    },
+    {
+      "id": "single-file",
+      "type": "single_file_only",
+      "severity": "warning",
+      "source": "vscode-prompt-files",
+      "status": "verified",
+      "message": "1ファイルのみ出力されます。"
+    }
+  ],
+  "export": {
+    "root": ".github/prompts",
+    "entry_dest": "{name}.prompt.md",
+    "include_other_files": false,
+    "zip_root_folder": false
+  },
+  "unverified_notes": []
+}

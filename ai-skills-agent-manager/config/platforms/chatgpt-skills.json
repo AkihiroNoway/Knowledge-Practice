@@ -1,0 +1,98 @@
+{
+  "id": "chatgpt-skills",
+  "label": "ChatGPT / Codex スキル",
+  "vendor": "OpenAI",
+  "kinds": [
+    "skill"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "openai-build-skills",
+      "title": "OpenAI: Build skills (ChatGPT / Codex)",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": "openai-plugins-skills",
+      "title": "OpenAI Developers: Plugins - Skills",
+      "url": "https://developers.openai.com/plugins/build/skills",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": "agentskills-spec",
+      "title": "Agent Skills Specification",
+      "url": "https://agentskills.io/specification",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "SKILL.md",
+  "description": "ChatGPT デスクトップアプリ・Codex のスキル。SKILL.md と任意の agents/openai.yaml。",
+  "rules": [
+    {
+      "id": "skill-md-required",
+      "type": "required_file",
+      "path": "SKILL.md",
+      "severity": "error",
+      "source": "openai-build-skills",
+      "status": "verified",
+      "message": "SKILL.md が必要です。"
+    },
+    {
+      "id": "fm-present",
+      "type": "fm_present",
+      "severity": "error",
+      "source": "openai-build-skills",
+      "status": "verified",
+      "message": "SKILL.md にYAMLフロントマターが必要です。"
+    },
+    {
+      "id": "name-required",
+      "type": "fm_required",
+      "field": "name",
+      "severity": "error",
+      "source": "openai-build-skills",
+      "status": "verified",
+      "message": "name は必須です。"
+    },
+    {
+      "id": "desc-required",
+      "type": "fm_required",
+      "field": "description",
+      "severity": "error",
+      "source": "openai-build-skills",
+      "status": "verified",
+      "message": "description は必須です。"
+    },
+    {
+      "id": "name-pattern-std",
+      "type": "fm_pattern",
+      "field": "name",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "severity": "warning",
+      "source": "agentskills-spec",
+      "status": "unverified",
+      "message": "OpenAI の文書では name の文字種制約を明示確認できていません。Agent Skills 標準に合わせることを推奨します(未確認)。"
+    },
+    {
+      "id": "desc-maxlen-std",
+      "type": "fm_max_length",
+      "field": "description",
+      "max": 1024,
+      "severity": "warning",
+      "source": "agentskills-spec",
+      "status": "unverified",
+      "message": "description 長の上限は OpenAI 文書で未確認です。標準仕様の1024文字以内を推奨します。"
+    }
+  ],
+  "export": {
+    "root": "{name}",
+    "entry_dest": "SKILL.md",
+    "include_other_files": true,
+    "zip_root_folder": true
+  },
+  "unverified_notes": [
+    "ChatGPT へのZIPアップロード可否・サイズ上限は公式文書で確認できていません(未確認)。",
+    "対応プラン・利用可能な画面は変動するため、利用前に公式文書を確認してください。"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "agents-md",
+  "label": "AGENTS.md(Codex / Copilot 等)",
+  "vendor": "OpenAI / GitHub",
+  "kinds": [
+    "instruction"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "vscode-instructions-ref",
+      "title": "VS Code Docs: Custom instructions reference",
+      "url": "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "INSTRUCTIONS.md",
+  "description": "リポジトリ直下の AGENTS.md として出力する。フロントマター不要。カスタムエージェント定義ではない点に注意。",
+  "rules": [
+    {
+      "id": "entry-required",
+      "type": "required_file",
+      "path": "INSTRUCTIONS.md",
+      "severity": "error",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "INSTRUCTIONS.md が必要です。"
+    },
+    {
+      "id": "single-file",
+      "type": "single_file_only",
+      "severity": "warning",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "1ファイルのみ出力されます。"
+    }
+  ],
+  "export": {
+    "root": "",
+    "entry_dest": "AGENTS.md",
+    "include_other_files": false,
+    "strip_frontmatter": true,
+    "zip_root_folder": false
+  },
+  "unverified_notes": [
+    "VS Code では設定 chat.useAgentsMdFile が必要です(参照文書による)。"
+  ]
+}

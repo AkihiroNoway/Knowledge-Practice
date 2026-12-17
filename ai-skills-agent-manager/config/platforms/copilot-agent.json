@@ -1,0 +1,56 @@
+{
+  "id": "copilot-agent",
+  "label": "GitHub Copilot カスタムエージェント(*.agent.md)",
+  "vendor": "GitHub / VS Code",
+  "kinds": [
+    "agent"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "vscode-custom-agents",
+      "title": "VS Code Docs: Custom agents",
+      "url": "https://code.visualstudio.com/docs/agent-customization/custom-agents",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "AGENT.md",
+  "description": ".github/agents/<name>.agent.md として出力する。",
+  "rules": [
+    {
+      "id": "entry-required",
+      "type": "required_file",
+      "path": "AGENT.md",
+      "severity": "error",
+      "source": "vscode-custom-agents",
+      "status": "verified",
+      "message": "AGENT.md が必要です。"
+    },
+    {
+      "id": "desc-recommended",
+      "type": "fm_recommended",
+      "field": "description",
+      "severity": "warning",
+      "source": "vscode-custom-agents",
+      "status": "verified",
+      "message": "description(役割の要約)を設定してください。"
+    },
+    {
+      "id": "single-file",
+      "type": "single_file_only",
+      "severity": "warning",
+      "source": "vscode-custom-agents",
+      "status": "verified",
+      "message": "1ファイルのみ出力されます。"
+    }
+  ],
+  "export": {
+    "root": ".github/agents",
+    "entry_dest": "{name}.agent.md",
+    "include_other_files": false,
+    "zip_root_folder": false
+  },
+  "unverified_notes": [
+    "フロントマター項目の完全な一覧は参照文書に記載がなく、custom agent file reference を別途確認してください(未確認)。"
+  ]
+}

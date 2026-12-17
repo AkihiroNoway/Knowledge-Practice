@@ -1,0 +1,101 @@
+{
+  "id": "copilot-skills",
+  "label": "GitHub Copilot エージェントスキル",
+  "vendor": "GitHub",
+  "kinds": [
+    "skill"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "gh-add-skills",
+      "title": "GitHub Docs: Adding agent skills for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": "agentskills-spec",
+      "title": "Agent Skills Specification",
+      "url": "https://agentskills.io/specification",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "SKILL.md",
+  "description": "リポジトリの .github/skills/<name>/SKILL.md に配置するスキル。",
+  "rules": [
+    {
+      "id": "skill-md-required",
+      "type": "required_file",
+      "path": "SKILL.md",
+      "severity": "error",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "SKILL.md が必要です。"
+    },
+    {
+      "id": "fm-present",
+      "type": "fm_present",
+      "severity": "error",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "SKILL.md にYAMLフロントマターが必要です。"
+    },
+    {
+      "id": "name-required",
+      "type": "fm_required",
+      "field": "name",
+      "severity": "error",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "name は必須です。"
+    },
+    {
+      "id": "desc-required",
+      "type": "fm_required",
+      "field": "description",
+      "severity": "error",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "description は必須です。"
+    },
+    {
+      "id": "name-pattern-gh",
+      "type": "fm_pattern",
+      "field": "name",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "severity": "error",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "name は小文字とハイフンで記述します。"
+    },
+    {
+      "id": "name-matches-dir-gh",
+      "type": "fm_matches_package_name",
+      "field": "name",
+      "severity": "warning",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "name はフォルダ名と一致させるのが一般的です。"
+    },
+    {
+      "id": "allowed-tools-shell",
+      "type": "fm_value_not_contains",
+      "field": "allowed-tools",
+      "words": [
+        "shell",
+        "bash"
+      ],
+      "severity": "warning",
+      "source": "gh-add-skills",
+      "status": "verified",
+      "message": "shell/bash の事前許可は、スキルとスクリプトを十分にレビューした場合に限定してください。"
+    }
+  ],
+  "export": {
+    "root": ".github/skills/{name}",
+    "entry_dest": "SKILL.md",
+    "include_other_files": true,
+    "zip_root_folder": false
+  },
+  "unverified_notes": []
+}
