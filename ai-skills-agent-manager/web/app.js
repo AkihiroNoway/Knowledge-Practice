@@ -87,7 +87,7 @@ function confirmDialog(title, message, okLabel = "実行", danger = false) {
 function reasonDialog(title, hint, defaultText = "") {
   return new Promise((resolve) => {
     openDialog(`<h1>${esc(title)}</h1><p class="hint">${esc(hint)}</p>
-      <textarea id="r-text" style="width:100%;min-height:90px" maxlength="2000">${esc(defaultText)}</textarea>
+      <textarea id="r-text" class="full tall" maxlength="2000">${esc(defaultText)}</textarea>
       <div class="hint">Ctrl+Enter で確定</div>
       <div class="dlg-actions"><button type="button" id="r-cancel">キャンセル</button><button type="button" id="r-ok" class="primary">確定</button></div>`, (b) => {
       const ok = () => {
@@ -177,6 +177,9 @@ async function selectPackage(id, keepTab = true) {
   state.pkg = await api(`/packages/${id}`);
   localStorage.setItem("aisam.lastPkg", String(id));
   state.source = "latest"; state.file = null; state.check = null;
+  // 前のパッケージの表示が残らないよう、タブの内容を消去する
+  for (const sel of ["#check-table tbody", "#check-summary", "#diff-view", "#reg-view", "#exp-table tbody", "#hist-table tbody", "#sc-table tbody", "#run-table tbody"]) $(sel).innerHTML = "";
+  $("#exp-report").hidden = true;
   $("#empty").hidden = true; $("#detail").hidden = false;
   renderList();
   await refreshDetail();
@@ -257,9 +260,9 @@ async function loadTree() {
     const parts = f.path.split("/");
     for (let i = 1; i < parts.length; i++) {
       const d = parts.slice(0, i).join("/");
-      if (!seenDirs.has(d)) { seenDirs.add(d); html += `<li class="dir" style="padding-left:${6 + (i - 1) * 14}px">${esc(parts[i - 1])}/</li>`; }
+      if (!seenDirs.has(d)) { seenDirs.add(d); html += `<li class="dir d${Math.min(i - 1, 9)}">${esc(parts[i - 1])}/</li>`; }
     }
-    html += `<li data-path="${esc(f.path)}" style="padding-left:${6 + (parts.length - 1) * 14}px" aria-selected="${state.file && state.file.path === f.path}" title="${esc(f.path)}">${esc(parts[parts.length - 1])}<span class="sz">${fmtSize(f.size)}</span></li>`;
+    html += `<li data-path="${esc(f.path)}" class="d${Math.min(parts.length - 1, 9)}" aria-selected="${state.file && state.file.path === f.path}" title="${esc(f.path)}">${esc(parts[parts.length - 1])}<span class="sz">${fmtSize(f.size)}</span></li>`;
   }
   ul.innerHTML = html;
   for (const b of ["#file-new", "#file-upload", "#file-rename", "#file-delete", "#ed-save"]) $(b).disabled = !editable();
@@ -335,7 +338,7 @@ async function newFile() {
 }
 function promptText(title, hint, def = "") {
   return new Promise((resolve) => {
-    openDialog(`<h1>${esc(title)}</h1><p class="hint">${esc(hint)}</p><input id="p-text" style="width:100%" value="${esc(def)}">
+    openDialog(`<h1>${esc(title)}</h1><p class="hint">${esc(hint)}</p><input id="p-text" class="full" value="${esc(def)}">
       <div class="dlg-actions"><button type="button" id="p-cancel">キャンセル</button><button type="button" id="p-ok" class="primary">OK</button></div>`, (b) => {
       const ok = () => { const v = $("#p-text", b).value.trim(); closeDialog(); resolve(v || null); };
       $("#p-cancel", b).onclick = () => { closeDialog(); resolve(null); };
@@ -500,7 +503,7 @@ function runDialog() {
       <div class="small">入力: ${esc(s.input)}</div>
       <textarea class="r-resp" placeholder="AIの応答(任意)"></textarea>
       <div class="row wrap"><select class="r-verdict" aria-label="判定">${Object.entries(V).map(([k, v]) => `<option value="${k}" ${k === "not_run" ? "selected" : ""}>${v}</option>`).join("")}</select>
-        <button type="button" class="r-auto">判定案</button><input class="r-note2" placeholder="メモ" style="flex:1"></div>
+        <button type="button" class="r-auto">判定案</button><input class="r-note2 grow" placeholder="メモ"></div>
       <div class="r-auto-out small"></div></div>`).join("")}
     <div class="dlg-actions"><button type="button" id="r-cancel">キャンセル</button><button type="button" id="r-ok" class="primary">記録</button></div>`, (b) => {
     $("#r-cancel", b).onclick = closeDialog;
@@ -669,7 +672,7 @@ async function deletePackage() {
   openDialog(`<h1>パッケージの完全削除</h1>
     <p>「${esc(p.display_name)}」のすべての版・シナリオ・テスト結果を削除します。削除前に自動でバックアップを作成し、そこから復元できます。</p>
     <p>通常は「アーカイブ」(一覧から隠すだけ)を推奨します。削除する場合は、確認のためパッケージ名 <span class="mono">${esc(p.name)}</span> を入力してください。</p>
-    <input id="del-name" style="width:100%">
+    <input id="del-name" class="full">
     <div class="dlg-actions"><button type="button" id="del-cancel">キャンセル</button><button type="button" id="del-ok" class="danger">バックアップして削除</button></div>`, (b) => {
     $("#del-cancel", b).onclick = closeDialog;
     $("#del-ok", b).onclick = () => guard(async () => {

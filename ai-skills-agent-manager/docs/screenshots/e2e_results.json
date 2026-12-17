@@ -1,0 +1,162 @@
+[
+  {
+    "name": "一覧にサンプルが表示される",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "サンプル表示がある",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "検索で絞り込める",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "種別で絞り込める",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "ファイルツリー表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "SKILL.md が開かれる",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Ctrl+Sで下書き保存し下書きバー表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "確定後に下書きバーが非表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "アーカイブ表示は非アーカイブ時に非表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "版として確定(版3)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "検査結果の表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "版一覧に原本表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "差分表示に追記行",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "6分類が充足",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "回帰検査の表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "判定案の表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "結果の記録",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "出力先の一覧",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "ZIP出力のダウンロード",
+    "ok": true,
+    "detail": "writing-training-exercises_v3_agent-skills.zip"
+  },
+  {
+    "name": "出力レポートに保証しない旨",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "リンク切れ検出",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "冗長検出",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "名前規則違反検出",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "検査結果から該当ファイルへ移動",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "移動後にファイルタブ",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "再読み込み後に選択中パッケージを復元",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "仕様設定に確認日表示",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "バックアップ作成",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "危険なZIPを拒否",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "ダークモード切替",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "タブレット縦で横はみ出しなし",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "コンソールエラーなし",
+    "ok": true,
+    "detail": ""
+  }
+]

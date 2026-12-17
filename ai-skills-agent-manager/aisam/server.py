@@ -163,7 +163,9 @@ class Handler(BaseHTTPRequestHandler):
             if path.startswith("/api/"):
                 if self.command in ("POST", "PUT", "PATCH", "DELETE") and self.headers.get("X-AISAM") != "1":
                     return self.error(403, "不正な要求です(X-AISAM ヘッダーがありません)。")
-                return self.route(self.command, path[4:], q)
+                # SQLite接続は1本を共有するため、API処理は直列化する(ローカル単一利用者向けで十分な性能)
+                with self.app.store.lock:
+                    return self.route(self.command, path[4:], q)
             if self.command in ("GET", "HEAD"):
                 return self.static(path)
             return self.error(405, "許可されていないメソッドです。")
