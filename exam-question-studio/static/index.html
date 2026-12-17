@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original Exam Question Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="navToggle" aria-label="メニューの表示切替" aria-expanded="false">≡</button>
+  <a class="brand" href="#/">Original Exam Question Studio</a>
+  <form class="global-search" id="globalSearch" role="search">
+    <input type="search" id="globalSearchInput" placeholder="問題を検索 (/)" aria-label="問題を検索">
+  </form>
+  <div class="top-actions">
+    <span class="env-badge" id="sampleBadge" hidden>サンプル含む</span>
+    <button class="btn ghost" id="themeBtn" title="表示テーマの切替">テーマ</button>
+    <button class="btn ghost" id="helpBtn" title="キーボード操作 (?)">操作一覧</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" id="sidenav" aria-label="メインメニュー">
+    <div class="nav-group">作問</div>
+    <a href="#/" data-nav="dashboard">ダッシュボード</a>
+    <a href="#/questions" data-nav="questions">問題一覧</a>
+    <a href="#/q/new" data-nav="new">新規作成</a>
+    <a href="#/quality" data-nav="quality">品質チェック</a>
+    <div class="nav-group">出題・評価</div>
+    <a href="#/builder" data-nav="builder">模擬試験の編成</a>
+    <a href="#/mocks" data-nav="mocks">模擬試験一覧</a>
+    <a href="#/analytics" data-nav="analytics">正答率・難易度分析</a>
+    <div class="nav-group">データ</div>
+    <a href="#/io" data-nav="io">出力・取込</a>
+    <a href="#/backup" data-nav="backup">バックアップ・復元</a>
+    <a href="#/trash" data-nav="trash">ゴミ箱</a>
+    <a href="#/settings" data-nav="settings">設定・出題範囲</a>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <form method="dialog" class="modal-body">
+    <h2 id="modalTitle"></h2>
+    <div id="modalContent"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>
