@@ -147,7 +147,7 @@
     const p = store.state.presets.find((x) => x.id === v.slice(2)); return p && { kind: p.origin, id: p.id, name: p.name, params: p.params, note: (p.origin === 'sample' ? 'サンプルデータから読み込んだ条件です。' : '利用者が保存した条件です(' + new Date(p.createdAt).toLocaleString('ja-JP') + ')。') + (p.note ? ' ' + p.note : '') };
   }
   function updatePresetNote() {
-    const p = selectedPreset(); $('#preset-note').textContent = p ? (p.kind === 'builtin' ? 'サンプル条件:' : '') + (p.note || '') : '';
+    const p = selectedPreset(); $('#preset-note').textContent = p ? (p.note ? (p.kind === 'builtin' ? '説明:' : '') + p.note : '') : '';
     $('#btn-preset-del').disabled = !p || p.kind === 'builtin';
   }
   function applyPreset() {
