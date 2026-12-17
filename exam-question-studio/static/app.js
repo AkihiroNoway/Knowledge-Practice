@@ -573,9 +573,13 @@ async function viewEditor(id) {
       }));
     }
   };
+  const token = {};
+  S.editorToken = token; // 画面遷移後に古い遅延チェックが結果を書き込まないようにする
   const liveCheck = debounce(async () => {
+    if (S.editorToken !== token) return;
     try {
       const r = await api("POST", "/api/check/preview", { ...collect(), id: id, public_id: q.public_id || "(編集中)" });
+      if (S.editorToken !== token) return;
       lastIssues = r.issues;
       if (tab === "check") renderTab();
     } catch (e) { /* 入力途中は無視 */ }

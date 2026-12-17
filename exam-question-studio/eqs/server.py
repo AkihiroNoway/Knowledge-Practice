@@ -517,7 +517,13 @@ def main(argv=None):
     if a.with_sample and not app.db.one("SELECT 1 FROM questions WHERE is_sample=1"):
         r = app.backups.load_samples(SAMPLE_PATH)
         print(f"サンプルデータを {r['created']} 問投入しました。")
-    srv = make_server(app, a.host, a.port)
+    try:
+        srv = make_server(app, a.host, a.port)
+    except OSError as e:
+        print(f"ポート {a.port} で待ち受けできません({e})。既に起動しているか、--port で別の番号を指定してください。",
+              file=sys.stderr)
+        app.db.close()
+        sys.exit(2)
     url = f"http://{'127.0.0.1' if a.host in ('0.0.0.0', '127.0.0.1') else a.host}:{srv.server_address[1]}/"
     print(f"{APP_NAME} {__version__}\n  URL: {url}\n  データ: {app.data_dir}\n  終了: Ctrl+C")
     if not a.no_browser:
