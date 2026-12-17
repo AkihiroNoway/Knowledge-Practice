@@ -1,0 +1,15 @@
+{
+  "name": "science-engineering-simulator",
+  "version": "1.0.0",
+  "description": "数値実験で数学・物理学・工学の原理を学ぶ Science & Engineering Simulator(依存ライブラリなしの静的Webアプリ)",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.js\"",
+    "build:sample": "node scripts/build-sample.js"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {}
+}

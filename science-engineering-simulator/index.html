@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Science &amp; Engineering Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar">
+  <button id="btn-sidebar" class="icon-btn only-narrow" aria-controls="sidebar" aria-expanded="true" title="実験一覧の表示切替">一覧</button>
+  <h1 class="app-title">Science &amp; Engineering Simulator <span class="subtitle">数値実験で学ぶ数学・物理学・工学</span></h1>
+  <div class="topbar-actions">
+    <span id="storage-status" class="status" role="status"></span>
+    <button id="btn-data" class="btn">データ管理</button>
+    <button id="btn-theme" class="btn" title="表示テーマの切替(T)">テーマ:自動</button>
+    <button id="btn-help" class="btn" title="使い方とショートカット(?)">ヘルプ</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="実験一覧">
+    <div class="side-controls">
+      <label class="lbl" for="search">検索 <kbd>/</kbd></label>
+      <input id="search" type="search" placeholder="例:振動、FFT、熱伝導、RK4" autocomplete="off">
+      <div class="row2">
+        <div>
+          <label class="lbl" for="filter-cat">分野</label>
+          <select id="filter-cat"><option value="">すべて</option></select>
+        </div>
+        <div>
+          <label class="lbl" for="sort">並べ替え</label>
+          <select id="sort">
+            <option value="order">学習順</option>
+            <option value="title">名称順</option>
+            <option value="category">分野順</option>
+            <option value="recent">最近使用順</option>
+          </select>
+        </div>
+      </div>
+      <div id="list-count" class="muted small" aria-live="polite"></div>
+    </div>
+    <ul id="exp-list" class="exp-list" role="listbox" aria-label="実験"></ul>
+  </aside>
+
+  <main id="main" class="main" tabindex="-1">
+    <section class="exp-head">
+      <div class="crumbs"><span id="exp-cat"></span></div>
+      <h2 id="exp-title"></h2>
+      <p id="exp-summary" class="summary"></p>
+      <div id="exp-tags" class="tags"></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel params" aria-labelledby="h-params">
+        <h3 id="h-params">パラメータ入力</h3>
+        <div class="preset-row">
+          <label class="lbl" for="preset">条件セット</label>
+          <select id="preset"></select>
+          <div class="btn-row">
+            <button id="btn-preset-apply" class="btn">適用</button>
+            <button id="btn-preset-save" class="btn">現在の条件を保存</button>
+            <button id="btn-preset-del" class="btn">削除</button>
+          </div>
+          <p id="preset-note" class="muted small"></p>
+        </div>
+        <form id="param-form" novalidate></form>
+        <div class="btn-row">
+          <button id="btn-run" class="btn primary" title="計算実行(R)">計算実行</button>
+          <button id="btn-reset" class="btn">既定値に戻す</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="auto-run"> 入力変更時に自動で再計算</label>
+        <div id="param-msg" class="msgs" aria-live="polite"></div>
+      </section>
+
+      <section class="results" aria-label="計算結果">
+        <div id="notices" class="msgs" aria-live="polite"></div>
+        <div id="run-status" class="run-status" role="status"></div>
+        <div id="warnings" class="msgs"></div>
+        <div class="panel">
+          <h3>主要な結果</h3>
+          <div id="metrics" class="metrics"></div>
+          <div id="check-summary" class="check-summary"></div>
+        </div>
+        <div class="panel anim-panel">
+          <h3>アニメーション</h3>
+          <canvas id="anim" class="anim-canvas" aria-label="アニメーション"></canvas>
+          <div class="anim-controls">
+            <button id="btn-play" class="btn" title="再生/一時停止(Space)">再生</button>
+            <input id="time-slider" type="range" min="0" max="1000" value="0" step="1" aria-label="時刻">
+            <span id="time-label" class="mono small">t = 0</span>
+            <label class="small" for="speed">速度</label>
+            <select id="speed">
+              <option value="0.25">×0.25</option><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>グラフ</h3>
+            <div class="btn-row">
+              <button id="btn-csv" class="btn">結果をCSV出力</button>
+            </div>
+          </div>
+          <div id="plots" class="plots"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel docs" aria-label="解説">
+      <div class="tabs" role="tablist" id="doc-tabs"></div>
+      <div id="doc-body" class="doc-body" role="tabpanel" tabindex="0"></div>
+    </section>
+    <footer class="foot muted small">
+      すべての計算はこのブラウザ内で行われ、外部への通信は行いません。数値・判定基準は学習用の目安です。
+    </footer>
+  </main>
+</div>
+
+<dialog id="dlg-data" aria-labelledby="dlg-data-title">
+  <div class="dlg-head"><h3 id="dlg-data-title">データ管理(エクスポート・インポート・バックアップ)</h3><button class="btn" data-close>閉じる</button></div>
+  <div class="dlg-body">
+    <p class="small">保存対象:各実験のパラメータ、保存した条件セット、考察メモ、表示設定。保存先はこのブラウザの内部ストレージ(localStorage)です。</p>
+    <h4>エクスポート</h4>
+    <div class="btn-row"><button id="btn-export" class="btn primary">利用者データをJSONで保存</button></div>
+    <h4>インポート</h4>
+    <div class="btn-row">
+      <input id="file-import" type="file" accept=".json,application/json" aria-label="インポートするJSONファイル">
+      <select id="import-mode" aria-label="インポート方法"><option value="merge">追加(既存データを残す)</option><option value="replace">置換(現在のデータと入れ替え)</option></select>
+      <button id="btn-import" class="btn">インポート実行</button>
+    </div>
+    <div class="btn-row"><button id="btn-load-sample" class="btn">サンプルデータを追加読込</button><span class="muted small">サンプル由来の条件には「サンプル」と表示されます。</span></div>
+    <p class="muted small">インポート・復元・初期化の前には、現在のデータが自動でバックアップされます(最新 10 件)。</p>
+    <h4>バックアップ</h4>
+    <div class="btn-row"><button id="btn-backup" class="btn">今すぐバックアップ</button></div>
+    <table class="tbl" id="backup-table"><thead><tr><th>作成日時</th><th>理由</th><th class="num">保存条件</th><th class="num">メモ</th><th>操作</th></tr></thead><tbody></tbody></table>
+    <h4>初期化</h4>
+    <div class="btn-row"><button id="btn-reset-all" class="btn danger">すべての利用者データを初期化(バックアップ後)</button></div>
+    <div id="data-msg" class="msgs" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-help" aria-labelledby="dlg-help-title">
+  <div class="dlg-head"><h3 id="dlg-help-title">使い方とキーボード操作</h3><button class="btn" data-close>閉じる</button></div>
+  <div class="dlg-body">
+    <ol class="small">
+      <li>左の一覧から実験を選びます(検索・分野・並べ替えで絞り込み)。</li>
+      <li>パラメータを入力して「計算実行」(自動再計算が有効なら入力のたびに更新)。</li>
+      <li>「主要な結果」の検証欄で、解析解と数値解の比較結果(合格/不合格)を確認します。</li>
+      <li>下部の解説タブで、理論・仮定・誤差・応用・考察課題を学習し、考察メモを記録します。</li>
+    </ol>
+    <table class="tbl small">
+      <thead><tr><th>キー</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>/</kbd></td><td>検索欄へ移動</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>(一覧内)実験の移動、<kbd>Enter</kbd> で開く</td></tr>
+        <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>前 / 次の実験</td></tr>
+        <tr><td><kbd>R</kbd></td><td>計算実行</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>アニメーション再生 / 一時停止</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>(アニメーション停止中)コマ送り</td></tr>
+        <tr><td><kbd>1</kbd>〜<kbd>6</kbd></td><td>解説タブの切替</td></tr>
+        <tr><td><kbd>T</kbd></td><td>テーマ切替(自動 → ライト → ダーク)</td></tr>
+        <tr><td><kbd>?</kbd></td><td>このヘルプ</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>ダイアログを閉じる / 検索欄から離れる</td></tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>
+
+<script src="js/core/numerics.js"></script>
+<script src="js/core/registry.js"></script>
+<script src="js/core/plot.js"></script>
+<script src="js/core/draw.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/experiments/_common.js"></script>
+<script src="js/experiments/sho.js"></script>
+<script src="js/experiments/damped.js"></script>
+<script src="js/experiments/forced.js"></script>
+<script src="js/experiments/projectile.js"></script>
+<script src="js/experiments/msd2.js"></script>
+<script src="js/experiments/quartercar.js"></script>
+<script src="js/experiments/fourier.js"></script>
+<script src="js/experiments/wave.js"></script>
+<script src="js/experiments/thermal.js"></script>
+<script src="js/experiments/em.js"></script>
+<script src="js/experiments/stat.js"></script>
+<script src="js/experiments/numerical.js"></script>
+<script src="samples/sample-userdata.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
