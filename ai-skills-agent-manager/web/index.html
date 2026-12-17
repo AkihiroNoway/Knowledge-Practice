@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Skills &amp; Agent Manager</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AI Skills &amp; Agent Manager</div>
+  <div class="top-actions">
+    <button id="btn-new" title="新規作成 (N)">新規作成</button>
+    <button id="btn-import" title="ZIP取込 (I)">ZIP取込</button>
+    <button id="btn-backup" title="バックアップ・復元">バックアップ</button>
+    <button id="btn-platforms" title="プラットフォーム仕様">仕様設定</button>
+    <button id="btn-theme" title="表示切替">表示: 自動</button>
+    <button id="btn-help" title="キーボード操作 (?)">ヘルプ</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="パッケージ一覧">
+    <div class="filters">
+      <label class="sr" for="search">検索</label>
+      <input id="search" type="search" placeholder="検索(名前・説明・タグ) /">
+      <div class="filter-row">
+        <select id="f-kind" aria-label="種別">
+          <option value="">すべての種別</option>
+        </select>
+        <select id="f-sample" aria-label="データ区分">
+          <option value="all">実データとサンプル</option>
+          <option value="real">実データのみ</option>
+          <option value="sample">サンプルのみ</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <select id="f-sort" aria-label="並べ替え">
+          <option value="updated_desc">更新が新しい順</option>
+          <option value="updated_asc">更新が古い順</option>
+          <option value="name_asc">名前 昇順</option>
+          <option value="name_desc">名前 降順</option>
+          <option value="created_desc">作成が新しい順</option>
+        </select>
+        <label class="check"><input id="f-archived" type="checkbox"> アーカイブ</label>
+      </div>
+      <input id="f-tag" type="text" placeholder="タグで絞り込み" aria-label="タグ">
+    </div>
+    <div id="pkg-count" class="muted small"></div>
+    <ul id="pkg-list" class="pkg-list" role="listbox" aria-label="パッケージ"></ul>
+  </aside>
+
+  <main id="main" class="main">
+    <section id="empty" class="empty">
+      <h1>パッケージを選択してください</h1>
+      <p>左の一覧から選択するか、「新規作成」「ZIP取込」で登録します。</p>
+      <p id="empty-samples"></p>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section id="detail" hidden>
+      <div class="pkg-head">
+        <div>
+          <div class="pkg-title"><span id="d-title"></span> <span id="d-sample" class="label-sample" hidden>サンプル</span> <span id="d-archived" class="label-plain" hidden>アーカイブ</span></div>
+          <div class="muted small" id="d-sub"></div>
+          <div class="small" id="d-desc"></div>
+        </div>
+        <div class="pkg-actions">
+          <button id="d-edit-meta">情報を編集</button>
+          <button id="d-download">ZIP生成</button>
+          <button id="d-archive">アーカイブ</button>
+          <button id="d-delete" class="danger">削除</button>
+        </div>
+      </div>
+      <div id="draft-bar" class="draft-bar" hidden>
+        <span>未確定の下書きがあります(基準: <span id="draft-base"></span>)。</span>
+        <button id="draft-diff">差分を見る</button>
+        <button id="draft-commit" class="primary">版として確定</button>
+        <button id="draft-discard">下書きを破棄</button>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="files">1 ファイル</button>
+        <button role="tab" data-tab="check">2 検査</button>
+        <button role="tab" data-tab="versions">3 版・差分</button>
+        <button role="tab" data-tab="tests">4 テスト</button>
+        <button role="tab" data-tab="export">5 出力</button>
+        <button role="tab" data-tab="history">6 履歴</button>
+      </nav>
+
+      <div class="tab-panel" id="tab-files">
+        <div class="files-layout">
+          <div class="tree-pane">
+            <div class="row">
+              <select id="tree-source" aria-label="表示する版"></select>
+            </div>
+            <div class="row wrap">
+              <button id="file-new" title="下書きに新しいファイルを追加">新規</button>
+              <button id="file-upload">追加</button>
+              <button id="file-rename">名前変更</button>
+              <button id="file-delete">削除</button>
+              <input type="file" id="file-upload-input" hidden>
+            </div>
+            <ul id="tree" class="tree" aria-label="ファイルツリー"></ul>
+          </div>
+          <div class="editor-pane">
+            <div class="editor-bar">
+              <span id="ed-path" class="mono"></span>
+              <span id="ed-state" class="muted small"></span>
+              <span class="spacer"></span>
+              <span id="ed-pos" class="muted small mono"></span>
+              <button id="ed-save" class="primary" title="下書きに保存 (Ctrl+S)">下書きに保存</button>
+            </div>
+            <div id="ed-fm" class="fm-summary small"></div>
+            <textarea id="editor" spellcheck="false" aria-label="ファイル内容" disabled></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-check" hidden>
+        <div class="row wrap">
+          <select id="check-source" aria-label="検査対象"></select>
+          <span id="check-platforms" class="checks-inline"></span>
+          <button id="check-run" class="primary">検査を実行</button>
+        </div>
+        <div id="check-summary"></div>
+        <div class="row wrap">
+          <select id="check-level" aria-label="重要度で絞り込み">
+            <option value="">すべての重要度</option>
+            <option value="error">エラー</option>
+            <option value="warning">警告</option>
+            <option value="unverified">未確認ルール</option>
+            <option value="info">情報</option>
+          </select>
+          <select id="check-cat" aria-label="分類で絞り込み"><option value="">すべての分類</option></select>
+          <input id="check-q" type="search" placeholder="結果を検索">
+        </div>
+        <table class="grid" id="check-table">
+          <thead><tr><th>重要度</th><th>分類</th><th>対象</th><th>場所</th><th>内容</th><th>根拠</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="tab-versions" hidden>
+        <div class="row wrap">
+          <span>差分:</span>
+          <select id="diff-old" aria-label="比較元"></select>
+          <span>→</span>
+          <select id="diff-new" aria-label="比較先"></select>
+          <button id="diff-run" class="primary">差分を表示</button>
+          <span class="spacer"></span>
+          <button id="ver-import">ZIPから新しい版を取込</button>
+          <input type="file" id="ver-import-input" accept=".zip" hidden>
+        </div>
+        <table class="grid" id="ver-table">
+          <thead><tr><th>版</th><th>日時</th><th>由来</th><th>変更理由</th><th>差分要約</th><th>件数</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="diff-view"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-tests" hidden>
+        <h2>テストシナリオ</h2>
+        <div id="coverage" class="coverage"></div>
+        <div class="row wrap">
+          <button id="sc-new" class="primary">シナリオを追加</button>
+          <button id="sc-sheet">テストシートを出力(手動テスト用)</button>
+          <label class="check"><input type="checkbox" id="sc-show-inactive"> 無効化したものも表示</label>
+          <select id="sc-cat" aria-label="分類で絞り込み"><option value="">すべての分類</option></select>
+        </div>
+        <table class="grid" id="sc-table">
+          <thead><tr><th>ID</th><th>分類</th><th>優先度</th><th>シナリオ</th><th>期待</th><th>禁止</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <h2>テスト結果の記録</h2>
+        <div class="row wrap">
+          <button id="run-new" class="primary">結果を記録</button>
+          <button id="run-csv">結果をCSV出力</button>
+        </div>
+        <table class="grid" id="run-table">
+          <thead><tr><th>ID</th><th>日時</th><th>版</th><th>プラットフォーム</th><th>モデル</th><th>合格</th><th>一部</th><th>不合格</th><th>不可</th><th>未実行</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <h2>回帰検査</h2>
+        <div class="row wrap">
+          <span>基準版</span><select id="reg-base" aria-label="基準版"></select>
+          <span>対象版</span><select id="reg-target" aria-label="対象版"></select>
+          <select id="reg-platform" aria-label="プラットフォーム"><option value="">全プラットフォーム</option></select>
+          <button id="reg-run" class="primary">比較</button>
+        </div>
+        <div id="reg-view"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-export" hidden>
+        <p class="small">出力前に検査を行い、出力レポートを作成します。未確認の仕様項目について互換性は保証しません。</p>
+        <div class="row wrap">
+          <span>対象の版</span><select id="exp-version" aria-label="出力する版"></select>
+          <label class="check"><input type="checkbox" id="exp-allow"> エラーを承知で出力</label>
+        </div>
+        <table class="grid" id="exp-table">
+          <thead><tr><th>出力先</th><th>仕様確認日</th><th>判定</th><th>出力内容</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <pre id="exp-report" class="report" hidden></pre>
+      </div>
+
+      <div class="tab-panel" id="tab-history" hidden>
+        <table class="grid" id="hist-table">
+          <thead><tr><th>日時</th><th>操作</th><th>詳細</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg"><form method="dialog" id="dlg-form"><div id="dlg-body"></div></form></dialog>
+<script src="app.js" type="module"></script>
+</body>
+</html>

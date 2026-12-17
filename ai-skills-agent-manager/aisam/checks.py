@@ -10,6 +10,7 @@ unverified は「公式仕様で未確認のルールに抵触する可能性」
 
 from __future__ import annotations
 
+import difflib
 import posixpath
 import re
 from collections import defaultdict
@@ -166,11 +167,15 @@ def reference_graph(entry: str, texts: dict, files: dict):
     return depth
 
 
+LIST_MARK_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)、])\s*")
+
+
 def _norm_sentence(s: str) -> str:
+    s = LIST_MARK_RE.sub("", s)
     return re.sub(r"[\s、。,.・:：;；!！?？「」『』()（）\-*_`#>|]+", "", s).lower()
 
 
-def _shingles(s: str, n=3):
+def _shingles(s: str, n=2):
     return {s[i:i + n] for i in range(max(1, len(s) - n + 1))}
 
 
@@ -208,12 +213,15 @@ def check_redundancy(texts: dict, similarity_threshold=0.85, min_len=20):
                     continue
                 if abs(len(na) - len(nb)) > max(len(na), len(nb)) * 0.3:
                     continue
-                inter = len(sha & shb)
+                # 2文字単位の重なりで候補を絞り込んでから、編集距離に近い類似度で判定する
                 union = len(sha | shb)
-                if union and inter / union >= similarity_threshold:
+                if not union or len(sha & shb) / union < 0.5:
+                    continue
+                ratio = difflib.SequenceMatcher(None, na, nb, autojunk=False).ratio()
+                if ratio >= similarity_threshold:
                     reported.add((pb, ib))
                     out.append(finding("info", "redundancy",
-                                       f"よく似た記述があります({pa}:{ia}行目、類似度{inter / union:.2f}): {sb[:60]}", pb, ib))
+                                       f"よく似た記述があります({pa}:{ia}行目、類似度{ratio:.2f}): {sb[:60]}", pb, ib))
     # 3. 見出しの重複(同一ファイル内)
     for p, t in md.items():
         heads = defaultdict(list)
@@ -312,10 +320,19 @@ def apply_platform(files: dict, kind: str, name: str, profile: dict):
     data = fm.data if fm else {}
     body = fm.body if fm else ""
     texts = text_map(files)
+    entry_lines = texts.get(entry, "").split("\n")
+
+    def field_line(field):
+        if not fm or not fm.present or not field:
+            return None
+        for i, ln in enumerate(entry_lines[: fm.body_start_line - 1], 1):
+            if ln.startswith(f"{field}:"):
+                return i
+        return 1
 
     for r in profile["rules"]:
         msg = None
-        line = None
+        line = field_line(r.get("field"))
         path = entry
         t = r["type"]
         val = data.get(r.get("field")) if r.get("field") else None
