@@ -1,0 +1,64 @@
+{
+  "app": "cs-visual-lab",
+  "kind": "user-data",
+  "isSample": true,
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-17T00:00:00.000Z",
+  "data": {
+    "schemaVersion": 1,
+    "settings": {
+      "theme": "system",
+      "speed": 5,
+      "lastSim": "sort",
+      "lastTab": "sim"
+    },
+    "inputs": {},
+    "positions": {},
+    "presets": {
+      "sort": [
+        {
+          "name": "研修: 逆順10件の比較",
+          "input": {
+            "algorithm": "bubble",
+            "order": "asc",
+            "values": "10, 9, 8, 7, 6, 5, 4, 3, 2, 1"
+          },
+          "createdAt": "2026-12-17T00:00:00.000Z"
+        },
+        {
+          "name": "研修: 同じデータでマージ",
+          "input": {
+            "algorithm": "merge",
+            "order": "asc",
+            "values": "10, 9, 8, 7, 6, 5, 4, 3, 2, 1"
+          },
+          "createdAt": "2026-12-17T00:00:00.000Z"
+        }
+      ],
+      "subnet": [
+        {
+          "name": "演習: 社内LAN /23",
+          "input": {
+            "address": "10.20.31.200/23",
+            "mask": "",
+            "splitPrefix": "25",
+            "checkIp": "10.20.30.5"
+          },
+          "createdAt": "2026-12-17T00:00:00.000Z"
+        }
+      ],
+      "sqljoin": [
+        {
+          "name": "演習: 受注と顧客",
+          "input": {
+            "tables": "# customer\ncid,name,pref\n1,A商事,京都\n2,B工業,大阪\n3,C物産,NULL\n\n# orders\noid,cid,amount\n101,1,5000\n102,1,1200\n103,2,800\n104,9,300",
+            "query": "SELECT c.name, o.oid, o.amount\nFROM customer c\nLEFT JOIN orders o ON o.cid = c.cid\nORDER BY c.cid, o.oid"
+          },
+          "createdAt": "2026-12-17T00:00:00.000Z"
+        }
+      ]
+    },
+    "quiz": {},
+    "updatedAt": "2026-12-17T00:00:00.000Z"
+  }
+}

@@ -177,7 +177,8 @@
     var ref = reference(input), r = out.result;
     var checks = ['network', 'broadcast', 'mask', 'firstHost', 'lastHost', 'hosts'].map(function (k) {
       var names = { network: 'ネットワークアドレス', broadcast: 'ブロードキャストアドレス', mask: 'サブネットマスク', firstHost: '先頭ホスト', lastHost: '末尾ホスト', hosts: 'ホスト数' };
-      return { label: names[k] + ' = 参照実装(整数除算)', ok: String(ref[k]) === String(r[k]), expected: String(ref[k]), actual: String(r[k]) };
+      function show(x) { return x == null ? '(なし)' : String(x); }
+      return { label: names[k] + ' = 参照実装(整数除算)', ok: show(ref[k]) === show(r[k]), expected: show(ref[k]), actual: show(r[k]) };
     });
     if (ref.subnetCount != null) checks.push({ label: 'サブネット数', ok: ref.subnetCount === r.subnets.count, expected: String(ref.subnetCount), actual: String(r.subnets.count) });
     if (ref.inside != null) checks.push({ label: '所属判定', ok: ref.inside === r.membership.inside, expected: ref.inside ? '同一' : '別', actual: r.membership.inside ? '同一' : '別' });

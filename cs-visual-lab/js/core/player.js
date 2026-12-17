@@ -60,12 +60,12 @@
     this._emit('play');
     this._tick();
   };
-  Player.prototype.pause = function (silent) {
+  /** 停止する。再生中だった場合だけ通知する(ボタン表示の更新のため) */
+  Player.prototype.pause = function () {
     var was = this.playing;
     this.playing = false;
     if (this._timer != null) { this.clearTimer(this._timer); this._timer = null; }
-    if (was && !silent) this._emit('pause');
-    else if (was) this._emit('pause');
+    if (was) this._emit('pause');
   };
   Player.prototype.toggle = function () { if (this.playing) this.pause(); else this.play(); };
   Player.prototype.setSpeed = function (s) { this.speed = Math.max(1, Math.min(10, Number(s) || 5)); };

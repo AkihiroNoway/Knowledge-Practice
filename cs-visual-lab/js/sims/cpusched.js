@@ -34,6 +34,7 @@
       var names = out.result.metrics.map(function (m) { return m.name; });
       var procs = L.parseProcesses(input.processes).list;
       var g = f.gantt.concat(f.final ? [] : [f.running]);
+      while (g.length < out.result.gantt.length) g.push(undefined); // 将来の時刻は空欄で表示し、表の幅を固定する
       var html = '<h4 class="viz-h">ガントチャート(列 = 時刻、塗り = 実行中)</h4>' + gantt(g, names, f.final ? -1 : f.t);
       html += '<div class="two-col"><div><h4 class="viz-h">レディキュー(先頭 → 末尾)</h4><div class="queue small">' + (f.ready.length ? f.ready.map(function (n) { return '<div class="slot h"><span class="slot-val">' + esc(n) + '</span></div>'; }).join('') : '<span class="muted">(空)</span>') + '</div></div>' +
         '<div><h4 class="viz-h">プロセスの状態</h4><table class="data-table"><thead><tr><th>名前</th><th class="num">到着</th><th class="num">実行</th><th class="num">優先度</th><th class="num">残り</th><th>状態</th></tr></thead><tbody>' +

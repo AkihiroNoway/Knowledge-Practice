@@ -1,0 +1,15 @@
+{
+  "name": "cs-visual-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CS Visual Laboratory: コンピュータサイエンスの原理を操作しながら学ぶ学習用シミュレーター集",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/unit/*.test.js",
+    "test:oracle": "python3 tests/oracle/sqlite_oracle.py 600",
+    "test:e2e": "node --test tests/e2e/*.test.js",
+    "test:all": "npm test && npm run test:oracle && npm run test:e2e"
+  },
+  "devDependencies": {}
+}

@@ -37,7 +37,7 @@
       var rows = bits32('IP アドレス', f.ip, f.prefix);
       if (at >= 1) rows += bits32('マスク /' + f.prefix, f.mask, f.prefix, 'mask');
       if (at >= 2) rows += '<tr class="rule"><td colspan="34"></td></tr>' + bits32('ネットワーク(AND)', f.net, f.prefix, at === 2 ? 'res' : '');
-      if (at >= 3) rows += bits32('ブロードキャスト', f.bc, f.prefix, at === 3 ? 'res' : '');
+      if (at >= 3) rows += bits32(f.prefix >= 31 ? '末尾アドレス(OR)' : 'ブロードキャスト', f.bc, f.prefix, at === 3 ? 'res' : '');
       if (f.check != null && at >= 6) rows += '<tr class="rule"><td colspan="34"></td></tr>' + bits32('判定対象 IP', f.check, f.prefix) + bits32('判定対象 AND マスク', f.checkNet, f.prefix, 'res');
       var html = '<div class="scroll-x"><table class="bit-table bit32"><tbody>' + rows + '</tbody></table></div>' +
         '<p class="legend"><span class="lg netpart">ネットワーク部(' + f.prefix + ' ビット)</span><span class="lg hostpart">ホスト部(' + (32 - f.prefix) + ' ビット)</span></p>';
