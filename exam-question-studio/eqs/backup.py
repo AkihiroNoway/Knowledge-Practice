@@ -46,12 +46,15 @@ class BackupManager:
         st = os.stat(path)
         info = {"name": os.path.basename(path), "size": st.st_size,
                 "created_at": datetime.fromtimestamp(st.st_mtime).astimezone().isoformat(timespec="seconds")}
+        con = None
         try:
             con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
             info["questions"] = con.execute("SELECT COUNT(*) FROM questions WHERE deleted_at IS NULL").fetchone()[0]
-            con.close()
         except sqlite3.Error:
             info["questions"] = None
+        finally:
+            if con:
+                con.close()
         return info
 
     def list(self) -> list[dict]:
@@ -69,13 +72,16 @@ class BackupManager:
 
     @staticmethod
     def validate_db_file(path: str) -> None:
+        con = None
         try:
             con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
             ok = con.execute("PRAGMA integrity_check").fetchone()[0]
             tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            con.close()
         except sqlite3.Error as e:
             raise ValidationError([f"SQLite ファイルとして読み込めません: {e}"])
+        finally:
+            if con:
+                con.close()
         if ok != "ok":
             raise ValidationError(["バックアップファイルの整合性チェックに失敗しました。"])
         missing = {"questions", "exams", "syllabus_items", "mock_exams"} - tables
