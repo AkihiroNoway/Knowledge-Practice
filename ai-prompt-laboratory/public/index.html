@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Prompt Laboratory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="app-header">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">APL</span><span class="brand-name">AI Prompt Laboratory</span></div>
+  <div class="header-tools">
+    <label class="ws-switch">ワークスペース
+      <select id="ws-select" aria-label="ワークスペースの切替">
+        <option value="main">実データ</option>
+        <option value="sample">サンプル</option>
+      </select>
+    </label>
+    <div class="global-search">
+      <input id="global-search" type="search" placeholder="横断検索( / )" aria-label="横断検索" autocomplete="off">
+      <div id="search-results" class="search-results" role="listbox" hidden></div>
+    </div>
+    <button type="button" id="theme-toggle" class="btn btn-small" aria-label="表示テーマの切替">テーマ</button>
+    <button type="button" id="help-btn" class="btn btn-small" aria-label="キーボード操作の一覧">?</button>
+  </div>
+</header>
+<div id="ws-banner" class="ws-banner" hidden></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="メインメニュー">
+    <ul>
+      <li><a href="#/" data-nav="dashboard"><span class="key">g h</span>ホーム</a></li>
+      <li><a href="#/prompts" data-nav="prompts"><span class="key">g p</span>プロンプト</a></li>
+      <li><a href="#/experiments" data-nav="experiments"><span class="key">g e</span>実験</a></li>
+      <li><a href="#/runs" data-nav="runs"><span class="key">g r</span>実行記録</a></li>
+      <li><a href="#/compare" data-nav="compare"><span class="key">g c</span>出力比較</a></li>
+      <li><a href="#/evaluation" data-nav="evaluation"><span class="key">g v</span>評価</a></li>
+      <li><a href="#/analysis" data-nav="analysis"><span class="key">g a</span>分析</a></li>
+      <li><a href="#/data" data-nav="data"><span class="key">g d</span>データ管理・設定</a></li>
+      <li><a href="#/help" data-nav="help"><span class="key">g ?</span>使い方</a></li>
+    </ul>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </nav>
+  <main id="main" tabindex="-1"><p class="muted">読み込み中…</p></main>
+</div>
+<dialog id="modal" class="modal"></dialog>
+<div id="toast-area" class="toast-area" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

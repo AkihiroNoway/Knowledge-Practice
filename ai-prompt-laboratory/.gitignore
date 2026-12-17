@@ -1,0 +1,6 @@
+# 実データ・バックアップ・APIキーはコミットしない
+data/
+.env
+*.tmp
+test-results/
+node_modules/
