@@ -12,6 +12,7 @@ function h(tag, attrs, ...children) {
     for (const [k, v] of Object.entries(attrs)) {
       if (v === null || v === undefined || v === false) continue;
       if (k === "class") el.className = v;
+      else if (k === "style") el.style.cssText = v; // CSPで style 属性は不可のため CSSOM で設定
       else if (k === "dataset") Object.assign(el.dataset, v);
       else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
       else if (k === "value") el.value = v;
@@ -187,6 +188,7 @@ function modal({ title, body, okText = "OK", cancelText = "キャンセル", dan
 const routes = [
   [/^\/$/, viewHome, "home"],
   [/^\/study$/, viewStudySetup, "study"],
+  [/^\/study\/run$/, () => (state.study ? showStudyQuestion() : viewStudySetup()), "study"],
   [/^\/study\/(\d+)$/, (m) => startSingle(Number(m[1])), "study"],
   [/^\/questions$/, viewQuestions, "questions"],
   [/^\/questions\/new$/, () => viewEdit(null), "new"],
@@ -206,6 +208,7 @@ async function router() {
     state.dirty = false;
   }
   lastHash = location.hash;
+  const tok = ++navSeq;
   if (state.study && !path.startsWith("/study")) stopTimer();
   for (const [re, fn, nav] of routes) {
     const m = path.match(re);
@@ -216,11 +219,13 @@ async function router() {
       try {
         await fn(m);
       } catch (e) {
+        if (e instanceof StaleRender || tok !== navSeq) return;
         main.replaceChildren(h("h1", null, "エラー"));
         const box = h("div");
         main.appendChild(box);
         showError(e, box);
       }
+      if (tok !== navSeq) return;
       main.focus({ preventScroll: true });
       window.scrollTo(0, 0);
       return;
@@ -229,10 +234,18 @@ async function router() {
   location.hash = "#/";
 }
 
+// 画面遷移の世代番号. 読込中に別の画面へ移動した場合、古い画面の描画を破棄する
+let navSeq = 0;
+class StaleRender extends Error {}
+function pageAt(tok, ...args) {
+  if (tok !== navSeq) throw new StaleRender();
+  return page(...args);
+}
+
 function page(title, lead, ...content) {
   const main = $("#main");
   document.title = `${title} - Active Recall Studio`;
-  main.replaceChildren(h("h1", null, title), lead ? h("p", { class: "lead" }, lead) : null, ...content);
+  main.replaceChildren(...[h("h1", null, title), lead ? h("p", { class: "lead" }, lead) : null, ...content.flat(Infinity)].filter((x) => x !== null && x !== undefined && x !== false));
   return main;
 }
 
@@ -245,7 +258,7 @@ function domainSelect(value, { all = true, includeArchived = false, name = "doma
   return h("select", { name, "aria-label": "分野" },
     all ? h("option", { value: "" }, "すべての分野") : null,
     state.domains.filter((d) => includeArchived || !d.archived).map((d) =>
-      h("option", { value: d.id, selected: String(d.id) === String(value) }, d.name + (d.is_sample ? "(サンプル)" : ""))));
+      h("option", { value: d.id, selected: String(d.id) === String(value) }, d.name + (d.is_sample && d.sample_count === d.question_count ? "(サンプル)" : ""))));
 }
 
 function typeSelect(value, { all = true, name = "type" } = {}) {
@@ -263,6 +276,7 @@ function sampleSelect(value) {
 
 // ------------------------------------------------------------------ ホーム
 async function viewHome() {
+  const navTok = navSeq;
   const [s] = await Promise.all([api("/api/stats"), loadDomains()]);
   const statBox = (v, l) => h("div", { class: "stat" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l));
   const days = [];
@@ -303,7 +317,7 @@ async function viewHome() {
     s.domains.length ? h("div", { class: "table-wrap" }, h("table", null,
       h("thead", null, h("tr", null, h("th", null, "分野"), h("th", { class: "num" }, "問題数"), h("th", null, "平均習熟度"), h("th", null, ""))),
       h("tbody", null, s.domains.map((d) => h("tr", null,
-        h("td", null, d.name, " ", d.is_sample ? sampleTag(true) : null),
+        h("td", null, d.name, " ", sampleTag(d.is_sample && d.sample_count === d.question_count)),
         h("td", { class: "num" }, d.question_count),
         h("td", null, masteryBar(d.question_count ? d.avg_mastery : null)),
         h("td", null, h("a", { href: `#/questions?domain=${d.id}` }, "一覧"), " ", h("button", { class: "link", onclick: () => startQueue({ mode: "mixed", domain: d.id }) }, "この分野を学習")))))))
@@ -322,7 +336,7 @@ async function viewHome() {
       days.map((d) => h("div", { style: `height:${((byDay[d] || 0) / maxN) * 100}%`, title: `${d}: ${byDay[d] || 0}件` }))),
     h("div", { class: "activity-labels" }, days.map((d) => h("span", null, d.slice(8)))));
 
-  page("ホーム", "能動的に思い出し、自分の言葉で説明することで、知識を定着させます。", ...content);
+  pageAt(navTok, "ホーム", "能動的に思い出し、自分の言葉で説明することで、知識を定着させます。", ...content);
 }
 
 function recList(items) {
@@ -348,6 +362,9 @@ function readHashParams() {
 }
 
 async function viewStudySetup() {
+  const navTok = navSeq;
+  stopTimer();
+  state.study = null;
   await loadDomains();
   const pref = JSON.parse(localStorage.getItem("ars.studySetup") || "{}");
   const form = h("form", { class: "panel" },
@@ -367,7 +384,7 @@ async function viewStudySetup() {
     localStorage.setItem("ars.studySetup", JSON.stringify(f));
     startQueue(f);
   });
-  page("学習する", "問題を見て、まず何も見ずに思い出して書きます。次に、なぜそう言えるのかを説明します。", form,
+  pageAt(navTok, "学習する", "問題を見て、まず何も見ずに思い出して書きます。次に、なぜそう言えるのかを説明します。", form,
     h("div", { class: "panel sub small" },
       h("h3", null, "学習の流れ"),
       h("ol", null,
@@ -385,10 +402,15 @@ async function startQueue(f) {
   try {
     const r = await api("/api/study/queue?" + p);
     if (!r.ids.length) { toast("条件に合う問題がありません。条件を変えてください。", "error"); return; }
-    state.study = { queue: r.ids, pos: 0 };
-    if (location.hash !== "#/study") location.hash = "#/study";
-    await showStudyQuestion();
+    runStudy({ queue: r.ids, pos: 0 });
   } catch (e) { showError(e); }
+}
+
+/** 出題を開始する. 画面遷移はルーター経由で1回だけ行い、描画の競合を避ける */
+function runStudy(study) {
+  state.study = study;
+  if (location.hash === "#/study/run") router();
+  else location.hash = "#/study/run";
 }
 
 async function startSingle(id) {
@@ -400,6 +422,7 @@ let timerHandle = null;
 function stopTimer() { if (timerHandle) clearInterval(timerHandle); timerHandle = null; }
 
 async function showStudyQuestion() {
+  const navTok = navSeq;
   const st = state.study;
   const qid = st.queue[st.pos];
   const q = await api(`/api/questions/${qid}?study=1`);
@@ -426,7 +449,7 @@ async function showStudyQuestion() {
   answer.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); submit(); } });
   expl.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); submit(); } });
 
-  page("学習する", null,
+  pageAt(navTok, "学習する", null,
     h("div", { class: "progress-line" }, st.single ? "個別出題" : `${st.pos + 1} / ${st.queue.length} 問`, "  ", timer),
     questionHeader(q),
     h("div", { class: "guide" }, info.guide),
@@ -456,6 +479,7 @@ function questionHeader(q) {
 }
 
 function showStudyReview() {
+  const navTok = navSeq;
   const st = state.study;
   const q = st.full, a = st.attempt;
   const auto = a.auto_eval || {};
@@ -504,11 +528,10 @@ function showStudyReview() {
         rec.message ? h("p", null, rec.message) : null,
         rec.prerequisites.length ? [h("h3", null, "前提知識の問題"), recList(rec.prerequisites)] : null,
         rec.similar.length ? [h("h3", null, "類似問題"), recList(rec.similar)] : null,
-        !rec.prerequisites.length && !rec.similar.length ? h("p", { class: "muted" }, "関連する問題は見つかりませんでした。概念・前提知識・タグを設定すると推薦されます。") : null),
-      nextButtons());
+        !rec.prerequisites.length && !rec.similar.length ? h("p", { class: "muted" }, "関連する問題は見つかりませんでした。概念・前提知識・タグを設定すると推薦されます。") : null));
   }
 
-  const main = page("学習する: 答え合わせ", null,
+  const main = pageAt(navTok, "学習する: 答え合わせ", null,
     h("div", { class: "progress-line" }, st.single ? "個別出題" : `${st.pos + 1} / ${st.queue.length} 問`, `  解答時間 ${a.duration_sec ?? "-"}秒`),
     questionHeader(q),
     h("div", { class: "cols" },
@@ -595,6 +618,7 @@ function aiResult(r) {
 
 // ------------------------------------------------------------------ 問題一覧
 async function viewQuestions() {
+  const navTok = navSeq;
   await loadDomains();
   const hp = readHashParams();
   const saved = JSON.parse(sessionStorage.getItem("ars.qfilter") || "{}");
@@ -652,16 +676,21 @@ async function viewQuestions() {
   let t;
   search.addEventListener("input", () => { clearTimeout(t); t = setTimeout(load, 250); });
   controls.forEach((c) => c.addEventListener("change", load));
-  page("問題一覧", null,
+  pageAt(navTok, "問題一覧", null,
     h("div", { class: "toolbar" }, search, h("a", { class: "btn primary", href: "#/questions/new" }, "新規作成")),
     h("div", { class: "toolbar" }, controls,
-      h("button", { onclick: () => { sessionStorage.removeItem("ars.qfilter"); history.replaceState(null, "", "#/questions"); viewQuestions(); } }, "条件をクリア"),
+      h("button", { onclick: () => {
+        // 画面を作り直さずにその場で既定値へ戻す(描画の競合を避ける)
+        search.value = "";
+        const defaults = { sample: state.settings.sample_filter, archived: "0", sort: "updated", order: "desc" };
+        controls.forEach((c) => { c.value = defaults[c.name] ?? ""; });
+        history.replaceState(null, "", "#/questions");
+        load();
+      } }, "条件をクリア"),
       h("button", { onclick: () => {
         const ids = items.map((q) => q.id);
         if (!ids.length) return;
-        state.study = { queue: ids, pos: 0 };
-        location.hash = "#/study";
-        showStudyQuestion();
+        runStudy({ queue: ids, pos: 0 });
       } }, "表示中の問題を学習")),
     countLine, listBox,
     h("p", { class: "hint" }, "キーボード: / で検索、j / k で行を移動、Enter で解く、e で編集"));
@@ -679,6 +708,7 @@ function moveListSel(delta) {
 
 // ------------------------------------------------------------------ 問題の作成・編集
 async function viewEdit(id) {
+  const navTok = navSeq;
   await loadDomains();
   const q = id ? await api(`/api/questions/${id}`) : { qtype: "definition", difficulty: 2, key_points: [], misconceptions: [], prerequisites: [], tags: [], domain_id: state.domains.find((d) => !d.archived)?.id };
   const errBox = h("div");
@@ -762,6 +792,7 @@ async function viewEdit(id) {
 
 // ------------------------------------------------------------------ 一括登録
 async function viewImport() {
+  const navTok = navSeq;
   await loadDomains();
   const fmt = h("select", { name: "format", "aria-label": "形式" }, h("option", { value: "" }, "自動判定(ファイル拡張子)"), h("option", { value: "md" }, "Markdown"), h("option", { value: "csv" }, "CSV / TSV"), h("option", { value: "json" }, "JSON"));
   const file = h("input", { type: "file", accept: ".md,.markdown,.csv,.tsv,.txt,.json", "aria-label": "ファイル" });
@@ -813,7 +844,7 @@ async function viewImport() {
       toast(`${r.created}件を登録しました。`);
     } catch (e) { showError(e, errBox); }
   };
-  page("一括登録", "Markdown・CSV・JSON から問題をまとめて登録します。登録前に内容を検証し、登録時には自動でバックアップを作成します。",
+  pageAt(navTok, "一括登録", "Markdown・CSV・JSON から問題をまとめて登録します。登録前に内容を検証し、登録時には自動でバックアップを作成します。",
     h("div", { class: "panel" },
       h("div", { class: "form-grid" },
         h("div", null, h("label", null, "ファイル"), file),
@@ -841,6 +872,7 @@ async function viewImport() {
 
 // ------------------------------------------------------------------ 履歴
 async function viewHistory() {
+  const navTok = navSeq;
   await loadDomains();
   const search = h("input", { type: "search", placeholder: "問題タイトル・解答・振り返りを検索", "aria-label": "検索" });
   const rated = h("select", { name: "rated", "aria-label": "自己評価" }, h("option", { value: "" }, "すべて"), h("option", { value: "1" }, "自己評価済み"), h("option", { value: "0" }, "自己評価が未記録"));
@@ -875,12 +907,13 @@ async function viewHistory() {
   let t;
   search.addEventListener("input", () => { clearTimeout(t); t = setTimeout(load, 250); });
   controls.forEach((c) => c.addEventListener("change", load));
-  page("解答履歴", "自己評価(学習者の判定)と AI評価(任意・参考)は別々に記録されます。", h("div", { class: "toolbar" }, search, controls), box);
+  pageAt(navTok, "解答履歴", "自己評価(学習者の判定)と AI評価(任意・参考)は別々に記録されます。", h("div", { class: "toolbar" }, search, controls), box);
   await load();
 }
 
 // ------------------------------------------------------------------ 分野
 async function viewDomains() {
+  const navTok = navSeq;
   await loadDomains();
   const name = h("input", { type: "text", placeholder: "分野名(例: ネットワーク)", maxlength: 50, "aria-label": "分野名" });
   const desc = h("input", { type: "text", placeholder: "説明(任意)", maxlength: 500, "aria-label": "説明", style: "min-width:280px" });
@@ -898,7 +931,7 @@ async function viewDomains() {
       catch (e) { showError(e, errBox); }
     };
     return h("tr", null,
-      h("td", null, n, " ", sampleTag(d.is_sample), d.archived ? h("span", { class: "tag" }, "アーカイブ") : null),
+      h("td", null, n, " ", sampleTag(d.is_sample && d.sample_count === d.question_count), d.archived ? h("span", { class: "tag" }, "アーカイブ") : null),
       h("td", null, ds),
       h("td", { class: "num" }, d.question_count),
       h("td", null, masteryBar(d.question_count ? d.avg_mastery : null)),
@@ -906,7 +939,7 @@ async function viewDomains() {
         h("button", { onclick: () => save() }, "保存"), " ",
         h("button", { onclick: () => save({ archived: !d.archived }) }, d.archived ? "復元" : "アーカイブ")));
   });
-  page("学習分野", "IT・英語・数学・物理・ビジネススキルなど、学習分野ごとに問題を管理します。アーカイブした分野の問題は学習対象から外れます(削除はされません)。",
+  pageAt(navTok, "学習分野", "IT・英語・数学・物理・ビジネススキルなど、学習分野ごとに問題を管理します。アーカイブした分野の問題は学習対象から外れます(削除はされません)。",
     h("form", { class: "toolbar", onsubmit: add }, name, desc, h("button", { class: "primary", type: "submit" }, "分野を追加")),
     errBox,
     state.domains.length ? h("div", { class: "table-wrap" }, h("table", null,
@@ -916,6 +949,7 @@ async function viewDomains() {
 
 // ------------------------------------------------------------------ 設定・データ
 async function viewSettings() {
+  const navTok = navSeq;
   const [{ settings, ai }, backups] = await Promise.all([api("/api/settings"), api("/api/backups")]);
   const errBox = h("div");
   const sel = (name, opts, value) => h("select", { name, "aria-label": name }, opts.map(([v, l]) => h("option", { value: v, selected: v === value }, l)));
@@ -955,7 +989,7 @@ async function viewSettings() {
     try { const r = await api("/api/samples/remove", { method: "POST", body: { confirm: "サンプル削除" } }); toast(`サンプル問題 ${r.removed_questions}件を削除しました。`); await refreshMeta(); viewSettings(); }
     catch (e) { showError(e, errBox); }
   };
-  page("設定・データ", null, errBox,
+  pageAt(navTok, "設定・データ", null, errBox,
     h("h2", null, "表示"),
     h("div", { class: "form-grid" },
       h("div", null, h("label", null, "テーマ"), theme),

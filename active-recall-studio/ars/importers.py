@@ -9,7 +9,7 @@ import re
 from typing import Any
 
 from .qtypes import QTYPE_BY_CODE
-from .validation import FIELD_ALIASES, normalize_question
+from .validation import ALIAS_TO_FIELD, FIELD_ALIASES, normalize_question
 
 MAX_IMPORT_BYTES = 5 * 1024 * 1024
 MAX_IMPORT_ITEMS = 5000
@@ -171,7 +171,10 @@ def parse_markdown(text: str) -> list[dict]:
             if current is not None and section is None:
                 mm = META_RE.match(line)
                 if mm:
-                    current[mm.group(1).strip()] = mm.group(2).strip()
+                    key = mm.group(1).strip()
+                    if ALIAS_TO_FIELD.get(key.lower()) == "domain":
+                        key = "domain"  # 問題ごとの分野指定は既定の分野より優先
+                    current[key] = mm.group(2).strip()
                     continue
         if current is not None and section is not None:
             buf.append(line)

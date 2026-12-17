@@ -438,6 +438,8 @@ class Handler(BaseHTTPRequestHandler):
             n_d = conn.execute(
                 "DELETE FROM domains WHERE is_sample=1 AND NOT EXISTS (SELECT 1 FROM questions q WHERE q.domain_id=domains.id)"
             ).rowcount
+            # 実データが残った分野は実データの分野として扱う
+            conn.execute("UPDATE domains SET is_sample=0 WHERE is_sample=1")
         return {"removed_questions": n_q, "removed_attempts": n_att, "removed_domains": n_d, "backup": bk}
 
 
