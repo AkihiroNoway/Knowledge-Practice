@@ -1,0 +1,130 @@
+{
+  "id": "agent-skills",
+  "label": "Agent Skills 標準(オープン仕様)",
+  "vendor": "agentskills.io",
+  "kinds": [
+    "skill"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "agentskills-spec",
+      "title": "Agent Skills Specification",
+      "url": "https://agentskills.io/specification",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "SKILL.md",
+  "description": "Agent Skills のオープン仕様に沿ったフォルダ形式。複数製品が採用しているが、各製品の追加制約は個別プロファイルで確認すること。",
+  "rules": [
+    {
+      "id": "skill-md-required",
+      "type": "required_file",
+      "path": "SKILL.md",
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "SKILL.md が必要です。"
+    },
+    {
+      "id": "fm-present",
+      "type": "fm_present",
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "SKILL.md にYAMLフロントマターが必要です。"
+    },
+    {
+      "id": "name-required",
+      "type": "fm_required",
+      "field": "name",
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "name は必須です。"
+    },
+    {
+      "id": "desc-required",
+      "type": "fm_required",
+      "field": "description",
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "description は必須です。"
+    },
+    {
+      "id": "name-maxlen",
+      "type": "fm_max_length",
+      "field": "name",
+      "max": 64,
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "name は64文字以内です。"
+    },
+    {
+      "id": "name-pattern",
+      "type": "fm_pattern",
+      "field": "name",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "name は小文字英数字とハイフンのみ、先頭末尾と連続のハイフンは不可です。"
+    },
+    {
+      "id": "name-matches-dir",
+      "type": "fm_matches_package_name",
+      "field": "name",
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "name は親フォルダ名(出力時のフォルダ名)と一致させる必要があります。"
+    },
+    {
+      "id": "desc-maxlen",
+      "type": "fm_max_length",
+      "field": "description",
+      "max": 1024,
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "description は1024文字以内です。"
+    },
+    {
+      "id": "compat-maxlen",
+      "type": "fm_max_length",
+      "field": "compatibility",
+      "max": 500,
+      "severity": "error",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "compatibility は500文字以内です。"
+    },
+    {
+      "id": "body-lines",
+      "type": "body_max_lines",
+      "max": 500,
+      "severity": "warning",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "SKILL.md は500行未満が推奨です。詳細は参照ファイルへ分割してください。"
+    },
+    {
+      "id": "ref-depth",
+      "type": "reference_depth",
+      "max": 1,
+      "severity": "warning",
+      "source": "agentskills-spec",
+      "status": "verified",
+      "message": "参照ファイルはSKILL.mdから1階層までが推奨です。"
+    }
+  ],
+  "export": {
+    "root": "{name}",
+    "entry_dest": "SKILL.md",
+    "include_other_files": true,
+    "zip_root_folder": true
+  },
+  "unverified_notes": []
+}

@@ -1,0 +1,48 @@
+{
+  "id": "copilot-instructions",
+  "label": "GitHub Copilot リポジトリ指示",
+  "vendor": "GitHub / VS Code",
+  "kinds": [
+    "instruction"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "vscode-instructions-ref",
+      "title": "VS Code Docs: Custom instructions reference",
+      "url": "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "INSTRUCTIONS.md",
+  "description": ".github/copilot-instructions.md として出力する。フロントマター不要。",
+  "rules": [
+    {
+      "id": "entry-required",
+      "type": "required_file",
+      "path": "INSTRUCTIONS.md",
+      "severity": "error",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "INSTRUCTIONS.md(本アプリでの指示パッケージの本体ファイル)が必要です。"
+    },
+    {
+      "id": "single-file",
+      "type": "single_file_only",
+      "severity": "warning",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "このプラットフォームは1ファイルのみを読み込みます。他のファイルは出力されません。"
+    }
+  ],
+  "export": {
+    "root": ".github",
+    "entry_dest": "copilot-instructions.md",
+    "include_other_files": false,
+    "strip_frontmatter": true,
+    "zip_root_folder": false
+  },
+  "unverified_notes": [
+    "指示ファイルの長さ上限は今回の確認範囲で明記を確認できていません(未確認)。"
+  ]
+}

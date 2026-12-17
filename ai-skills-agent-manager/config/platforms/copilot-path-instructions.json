@@ -1,0 +1,57 @@
+{
+  "id": "copilot-path-instructions",
+  "label": "GitHub Copilot パス別指示(*.instructions.md)",
+  "vendor": "GitHub / VS Code",
+  "kinds": [
+    "instruction"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "vscode-instructions-ref",
+      "title": "VS Code Docs: Custom instructions reference",
+      "url": "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference",
+      "checked_on": "2026-12-17"
+    }
+  ],
+  "entry_file": "INSTRUCTIONS.md",
+  "description": ".github/instructions/<name>.instructions.md として出力する。applyTo / description を推奨。",
+  "rules": [
+    {
+      "id": "entry-required",
+      "type": "required_file",
+      "path": "INSTRUCTIONS.md",
+      "severity": "error",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "INSTRUCTIONS.md が必要です。"
+    },
+    {
+      "id": "applyto-or-desc",
+      "type": "fm_any_of",
+      "fields": [
+        "applyTo",
+        "description"
+      ],
+      "severity": "warning",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "applyTo と description の両方が無い場合、手動添付でしか使われません。"
+    },
+    {
+      "id": "single-file",
+      "type": "single_file_only",
+      "severity": "warning",
+      "source": "vscode-instructions-ref",
+      "status": "verified",
+      "message": "1ファイルのみ出力されます。"
+    }
+  ],
+  "export": {
+    "root": ".github/instructions",
+    "entry_dest": "{name}.instructions.md",
+    "include_other_files": false,
+    "zip_root_folder": false
+  },
+  "unverified_notes": []
+}

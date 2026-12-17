@@ -1,0 +1,55 @@
+{
+  "id": "chatgpt-gpt",
+  "label": "ChatGPT GPT(カスタムGPT)手動設定用",
+  "vendor": "OpenAI",
+  "kinds": [
+    "agent",
+    "instruction",
+    "prompt",
+    "skill"
+  ],
+  "spec_checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "openai-help-gpts",
+      "title": "OpenAI Help: Creating and editing GPTs",
+      "url": "https://help.openai.com/en/articles/8554397-creating-and-editing-custom-gpts",
+      "checked_on": "2026-12-17",
+      "note": "2026-12-17の確認時に取得失敗。上限値はコミュニティ情報のみで未確認。"
+    }
+  ],
+  "entry_file": "*",
+  "description": "GPTビルダーへ手動で貼り付けるための instructions.txt と knowledge/ フォルダを出力する。自動登録は行わない。",
+  "rules": [
+    {
+      "id": "instructions-length",
+      "type": "body_max_chars",
+      "max": 8000,
+      "severity": "warning",
+      "source": "openai-help-gpts",
+      "status": "unverified",
+      "message": "指示文の上限は8,000文字とする情報がありますが、公式文書を今回確認できていません(未確認)。"
+    },
+    {
+      "id": "knowledge-count",
+      "type": "max_files",
+      "max": 20,
+      "exclude_entry": true,
+      "severity": "warning",
+      "source": "openai-help-gpts",
+      "status": "unverified",
+      "message": "知識ファイルは20件までとする情報がありますが未確認です。"
+    }
+  ],
+  "export": {
+    "root": "",
+    "entry_dest": "instructions.txt",
+    "include_other_files": true,
+    "other_files_root": "knowledge",
+    "strip_frontmatter": true,
+    "zip_root_folder": false
+  },
+  "unverified_notes": [
+    "GPTの各種上限は公式ヘルプを確認できていないため、互換性を保証しません。"
+  ]
+}
