@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CS Visual Laboratory</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="app-header">
+  <button type="button" id="nav-toggle" class="btn ghost nav-toggle" aria-controls="sidebar" aria-expanded="false">メニュー</button>
+  <a class="brand" href="#/">CS Visual Laboratory</a>
+  <div class="search-wrap">
+    <label for="search" class="sr-only">シミュレーターを検索</label>
+    <input id="search" type="search" placeholder="検索(例: サブネット、JOIN、ソート)  /" autocomplete="off">
+  </div>
+  <nav class="header-links" aria-label="全体メニュー">
+    <a href="#/" data-route="home">一覧</a>
+    <a href="#/data" data-route="data">データ管理</a>
+    <a href="#/help" data-route="help">使い方</a>
+    <label class="theme-select"><span class="sr-only">表示テーマ</span>
+      <select id="theme">
+        <option value="system">テーマ: 自動</option>
+        <option value="light">テーマ: ライト</option>
+        <option value="dark">テーマ: ダーク</option>
+      </select>
+    </label>
+  </nav>
+</header>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="シミュレーター一覧">
+    <div class="filters">
+      <label>分野
+        <select id="f-category"><option value="">すべて</option></select>
+      </label>
+      <label>状態
+        <select id="f-status"><option value="">すべて</option><option value="ready">実装済み</option><option value="planned">実装予定</option></select>
+      </label>
+      <label>並べ替え
+        <select id="f-sort"><option value="no">番号順</option><option value="title">名称順</option><option value="category">分野順</option></select>
+      </label>
+    </div>
+    <p id="nav-count" class="nav-count" aria-live="polite"></p>
+    <ul id="nav-list" class="nav-list"></ul>
+  </aside>
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="alert">このアプリケーションの実行には JavaScript を有効にしてください。</p></noscript>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/registry.js"></script>
+<script src="js/core/player.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/logic/radix.js"></script>
+<script src="js/logic/bitops.js"></script>
+<script src="js/logic/sorting.js"></script>
+<script src="js/logic/searching.js"></script>
+<script src="js/logic/stackqueue.js"></script>
+<script src="js/logic/subnet.js"></script>
+<script src="js/logic/routing.js"></script>
+<script src="js/logic/sqlmini.js"></script>
+<script src="js/logic/cpusched.js"></script>
+<script src="js/logic/paging.js"></script>
+<script src="js/sims/radix.js"></script>
+<script src="js/sims/bitops.js"></script>
+<script src="js/sims/sorting.js"></script>
+<script src="js/sims/searching.js"></script>
+<script src="js/sims/stackqueue.js"></script>
+<script src="js/sims/subnet.js"></script>
+<script src="js/sims/routing.js"></script>
+<script src="js/sims/sqljoin.js"></script>
+<script src="js/sims/cpusched.js"></script>
+<script src="js/sims/paging.js"></script>
+<script src="js/sims/planned.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
