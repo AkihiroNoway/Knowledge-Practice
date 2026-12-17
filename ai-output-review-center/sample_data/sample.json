@@ -1,0 +1,1801 @@
+{
+  "format": "aorc-export",
+  "format_version": 1,
+  "app_version": "1.0.0",
+  "exported_at": "2026-12-17T21:27:36+00:00",
+  "redacted_confidential": false,
+  "redacted_artifacts": 0,
+  "criteria": [
+    {
+      "key": "requirement_fit",
+      "name": "要件適合性",
+      "description": "依頼内容・要求・完成条件を満たしているか。範囲の過不足、目的とのずれがないか。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 0
+    },
+    {
+      "key": "factual_accuracy",
+      "name": "事実の正確性",
+      "description": "事実・数値・仕様・引用・出典が正しく、検証可能か。基準時点や条件が明示されているか。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 1
+    },
+    {
+      "key": "logic",
+      "name": "論理",
+      "description": "主張と根拠の対応、因果・推論の妥当性、矛盾や飛躍の有無。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 2
+    },
+    {
+      "key": "structure",
+      "name": "構成",
+      "description": "全体像から詳細への流れ、見出し階層、情報の順序と粒度が適切か。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 3
+    },
+    {
+      "key": "practicality",
+      "name": "実用性",
+      "description": "対象者が実際に使えるか。具体性、手順、例、適用条件が十分か。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 4
+    },
+    {
+      "key": "reproducibility",
+      "name": "再現性",
+      "description": "第三者が同じ結果を得られるか。前提・環境・手順・入力・検証方法が明示されているか。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 5
+    },
+    {
+      "key": "notation",
+      "name": "表記",
+      "description": "誤字脱字、用語・表記揺れ、書式、コード規約の統一。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 6
+    },
+    {
+      "key": "security",
+      "name": "セキュリティ",
+      "description": "機密情報・個人情報・認証情報の露出、危険な手順や脆弱なコードの有無。",
+      "is_builtin": 1,
+      "active": 1,
+      "sort_order": 7
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 1,
+      "title": "【サンプル】新人研修 Git入門 第2章 テキスト",
+      "artifact_type": "material",
+      "author": "研修 太郎(架空)",
+      "description": "",
+      "purpose": "新人研修の自習用テキスト",
+      "audience": "IT未経験の新入社員",
+      "tags": "Git, 研修",
+      "confidentiality": "internal",
+      "status": "approved",
+      "is_sample": 1,
+      "archived": 0,
+      "created_at": "2026-12-17T21:27:36+00:00",
+      "updated_at": "2026-12-17T21:27:36+00:00",
+      "criteria": [
+        "requirement_fit",
+        "factual_accuracy",
+        "logic",
+        "structure",
+        "practicality",
+        "reproducibility",
+        "notation"
+      ],
+      "versions": [
+        {
+          "id": 1,
+          "artifact_id": 1,
+          "version_no": 1,
+          "version_label": "v1",
+          "content": "# 第2章 Gitの基本操作\n\n## 2.1 リポジトリの作成\nGitは必ず最新版をインストールしてください。最新版は常に正しく動作します。\ngit init でリポジトリを作成します。\n\n## 2.2 変更の記録\ngit add . を実行すると、すべての変更が絶対に安全に記録されます。\ngit commit -m \"message\" でコミットします。\n\n## 2.3 リモートへの送信\ngit push で送信します。\n\n## 演習\n1. リポジトリを作成し、README.md をコミットしなさい。\n2. TODO: 演習2を追加\n",
+          "content_format": "text",
+          "ai_model": "claude-sonnet-5-5",
+          "prompt": "新人向けにGitの基本操作(init/add/commit/push)を説明する研修テキスト第2章を作成してください。演習も付けてください。",
+          "generated_at": "2026-12-01T10:00",
+          "created_by": "研修 太郎(架空)",
+          "change_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "id": 2,
+          "artifact_id": 1,
+          "version_no": 2,
+          "version_label": "v2",
+          "content": "# 第2章 Gitの基本操作\n\n本章の前提: Git 2.40 以降がインストール済みであること(git --version で確認)。\n\n## 2.1 リポジトリの作成\n作業用フォルダで git init を実行し、リポジトリを作成します。\n\n## 2.2 変更の記録\n1. git status で変更されたファイルを確認します。\n2. git add <ファイル名> で、記録したい変更をステージします。\n3. git commit -m \"変更内容の要約\" でコミットします。\ngit add . はフォルダ内のすべての変更をステージするため、意図しないファイルが含まれないか git status で確認してから使います。\n\n## 2.3 リモートへの送信\n初回は git push -u origin main で送信先ブランチを設定します。2回目以降は git push で送信できます。\n\n## 演習\n1. リポジトリを作成し、README.md をコミットしなさい。\n2. README.md を編集し、git diff で差分を確認してからコミットしなさい。\n\n## 解答例と解説\n1. git init → README.md 作成 → git add README.md → git commit -m \"README追加\"\n2. 編集後に git diff で変更行を確認し、git add README.md → git commit -m \"README更新\"\n",
+          "content_format": "text",
+          "ai_model": "claude-sonnet-5-5",
+          "prompt": "前回の指摘(断定表現の削除、git add の注意、初回push、演習の解答)を反映して第2章を修正してください。前提: Git 2.40以降。",
+          "generated_at": "2026-12-03T14:20",
+          "created_by": "研修 太郎(架空)",
+          "change_note": "指摘 F-001〜F-004 を反映。前提環境を追記。演習2と解答例を追加。",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "requirements": [
+        {
+          "id": 1,
+          "artifact_id": 1,
+          "kind": "requirement",
+          "priority": "must",
+          "text": "受講者が init/add/commit/push を手順どおり実行できる",
+          "verification": "手順どおりに操作して期待結果を得られるか",
+          "sort_order": 1,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "id": 2,
+          "artifact_id": 1,
+          "kind": "acceptance",
+          "priority": "must",
+          "text": "演習問題に解答例と解説がある",
+          "verification": "",
+          "sort_order": 2,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "id": 3,
+          "artifact_id": 1,
+          "kind": "constraint",
+          "priority": "should",
+          "text": "前提環境(Gitのバージョン)を明記する",
+          "verification": "",
+          "sort_order": 3,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "artifact_id": 1,
+          "version_id": 1,
+          "round_no": 1,
+          "review_type": "ai_self",
+          "reviewer": "claude-sonnet-5-5",
+          "summary": "要求をすべて満たした分かりやすいテキストです。",
+          "verdict": "",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [
+            {
+              "criterion": "requirement_fit",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "factual_accuracy",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "logic",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "structure",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "practicality",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "reproducibility",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "notation",
+              "score": 5,
+              "comment": ""
+            }
+          ],
+          "checks": []
+        },
+        {
+          "id": 2,
+          "artifact_id": 1,
+          "version_id": 1,
+          "round_no": 1,
+          "review_type": "independent",
+          "reviewer": "品質 花子(架空)",
+          "summary": "誤解を招く断定と手順の欠落があり、このままでは研修に使えない。",
+          "verdict": "fail",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [
+            {
+              "criterion": "requirement_fit",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "factual_accuracy",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "logic",
+              "score": 3,
+              "comment": ""
+            },
+            {
+              "criterion": "structure",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "practicality",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "reproducibility",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "notation",
+              "score": 4,
+              "comment": ""
+            }
+          ],
+          "checks": [
+            {
+              "requirement_id": 1,
+              "result": "partial",
+              "note": ""
+            },
+            {
+              "requirement_id": 2,
+              "result": "not_met",
+              "note": ""
+            },
+            {
+              "requirement_id": 3,
+              "result": "not_met",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "artifact_id": 1,
+          "version_id": 2,
+          "round_no": 2,
+          "review_type": "independent",
+          "reviewer": "品質 花子(架空)",
+          "summary": "前回指摘はすべて解消。表記の軽微な指摘のみ残る。",
+          "verdict": "conditional",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [
+            {
+              "criterion": "requirement_fit",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "factual_accuracy",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "logic",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "structure",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "practicality",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "reproducibility",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "notation",
+              "score": 3,
+              "comment": ""
+            }
+          ],
+          "checks": [
+            {
+              "requirement_id": 1,
+              "result": "met",
+              "note": ""
+            },
+            {
+              "requirement_id": 2,
+              "result": "met",
+              "note": ""
+            },
+            {
+              "requirement_id": 3,
+              "result": "met",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "id": 1,
+          "artifact_id": 1,
+          "review_id": 2,
+          "version_id": 1,
+          "finding_no": 1,
+          "source": "independent",
+          "location": "行4 (2.1)",
+          "problem": "「最新版は常に正しく動作します」は事実として不正確",
+          "evidence": "バージョン間で挙動・既定値が変わることがある(例: 既定ブランチ名)。",
+          "impact": "受講者が環境差による不具合を自分の誤操作と誤解する。",
+          "suggestion": "前提バージョンを明記し、断定表現を削除する。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "過度な一般化",
+          "status": "verified",
+          "fixed_in_version_id": 2,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "factual_accuracy",
+          "verifications": [
+            {
+              "review_id": 3,
+              "version_id": 2,
+              "result": "verified",
+              "note": "v2で解消を確認",
+              "verified_by": "品質 花子(架空)",
+              "created_at": "2026-12-17T21:27:36+00:00"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "artifact_id": 1,
+          "review_id": 2,
+          "version_id": 1,
+          "finding_no": 2,
+          "source": "independent",
+          "location": "行8-9 (2.2)",
+          "problem": "git add . の危険性に触れず「絶対に安全」と説明している",
+          "evidence": "git add . は意図しないファイル(秘密情報等)もステージする。",
+          "impact": "認証情報などを誤ってコミット・公開する事故につながる。",
+          "suggestion": "git status による確認手順と、ファイル指定の add を先に教える。",
+          "severity": "critical",
+          "priority": "P1",
+          "defect_type": "手順の欠落",
+          "status": "verified",
+          "fixed_in_version_id": 2,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "practicality",
+          "verifications": [
+            {
+              "review_id": 3,
+              "version_id": 2,
+              "result": "verified",
+              "note": "v2で解消を確認",
+              "verified_by": "品質 花子(架空)",
+              "created_at": "2026-12-17T21:27:36+00:00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "artifact_id": 1,
+          "review_id": 2,
+          "version_id": 1,
+          "finding_no": 3,
+          "source": "independent",
+          "location": "行17 (演習)",
+          "problem": "演習2が TODO のまま残り、解答例と解説がない",
+          "evidence": "完成条件「演習問題に解答例と解説がある」に未達。",
+          "impact": "自習で答え合わせができない。",
+          "suggestion": "演習2を追加し、全演習に解答例と解説を付ける。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "要求の読み落とし",
+          "status": "verified",
+          "fixed_in_version_id": 2,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "requirement_fit",
+          "verifications": [
+            {
+              "review_id": 3,
+              "version_id": 2,
+              "result": "verified",
+              "note": "v2で解消を確認",
+              "verified_by": "品質 花子(架空)",
+              "created_at": "2026-12-17T21:27:36+00:00"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "artifact_id": 1,
+          "review_id": 2,
+          "version_id": 1,
+          "finding_no": 4,
+          "source": "independent",
+          "location": "行13 (2.3)",
+          "problem": "初回 push に必要な上流ブランチ設定が説明されていない",
+          "evidence": "上流未設定の状態で git push を実行するとエラーになる。",
+          "impact": "受講者が手順どおりに進められない。",
+          "suggestion": "git push -u origin main を初回手順として示す。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "前提条件の欠落",
+          "status": "verified",
+          "fixed_in_version_id": 2,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "reproducibility",
+          "verifications": [
+            {
+              "review_id": 3,
+              "version_id": 2,
+              "result": "verified",
+              "note": "v2で解消を確認",
+              "verified_by": "品質 花子(架空)",
+              "created_at": "2026-12-17T21:27:36+00:00"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "artifact_id": 1,
+          "review_id": 3,
+          "version_id": 2,
+          "finding_no": 5,
+          "source": "independent",
+          "location": "行22-23 (解答例)",
+          "problem": "コマンドの区切りに「→」を使っており、コピーして実行できない",
+          "evidence": "記号がコマンドの一部と誤解される。",
+          "impact": "軽微な混乱。",
+          "suggestion": "コマンドを1行ずつコードブロックで示す。",
+          "severity": "minor",
+          "priority": "P3",
+          "defect_type": "用語・表記揺れ",
+          "status": "open",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "notation",
+          "verifications": []
+        }
+      ],
+      "decisions": [
+        {
+          "id": 1,
+          "artifact_id": 1,
+          "version_id": 2,
+          "decision": "approved",
+          "reason": "必須条件をすべて充足。軽微な表記指摘 F-005 は次回改訂で対応。",
+          "judged_by": "品質 花子(架空)",
+          "gate_snapshot": "{\"version_id\": 2, \"version_label\": \"v2\", \"checks\": [{\"key\": \"version\", \"label\": \"成果物のバージョンが登録されている\", \"status\": \"pass\", \"detail\": \"最新版: v2\"}, {\"key\": \"independent_review\", \"label\": \"最新版に完了済みの独立レビューがある\", \"status\": \"pass\", \"detail\": \"1件(最新: 第2回 品質 花子(架空))\"}, {\"key\": \"requirements\", \"label\": \"要求・完成条件が登録されている\", \"status\": \"pass\", \"detail\": \"3件\"}, {\"key\": \"must_requirements\", \"label\": \"必須の要求・完成条件がすべて充足\", \"status\": \"pass\", \"detail\": \"必須 2件 充足\"}, {\"key\": \"criteria\", \"label\": \"評価基準が選択され、すべて評価済み\", \"status\": \"pass\", \"detail\": \"7観点を評価済み\"}, {\"key\": \"blocking_findings\", \"label\": \"致命・重大の指摘がすべて検証済または対応不要\", \"status\": \"pass\", \"detail\": \"なし\"}, {\"key\": \"minor_findings\", \"label\": \"軽微・参考の指摘の未解決\", \"status\": \"warn\", \"detail\": \"1件が未解決\"}], \"can_approve\": true}",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "events": [
+        {
+          "entity_type": "artifact",
+          "action": "create",
+          "summary": "成果物「【サンプル】新人研修 Git入門 第2章 テキスト」を登録",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "version",
+          "action": "create",
+          "summary": "バージョン v1 を登録(AI: claude-sonnet-5-5)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "要求を登録: 受講者が init/add/commit/push を手順どおり実行できる",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "完成条件を登録: 演習問題に解答例と解説がある",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "制約を登録: 前提環境(Gitのバージョン)を明記する",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "AI自己評価 第1回を開始(v1, claude-sonnet-5-5)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "AI自己評価 第1回を完了",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "独立レビュー 第1回を開始(v1, 品質 花子(架空))",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-001[重大/P2] を登録(独立レビュー): 「最新版は常に正しく動作します」は事実として不正確",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-002[致命/P1] を登録(独立レビュー): git add . の危険性に触れず「絶対に安全」と説明している",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-003[重大/P2] を登録(独立レビュー): 演習2が TODO のまま残り、解答例と解説がない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-004[重大/P2] を登録(独立レビュー): 初回 push に必要な上流ブランチ設定が説明されていない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "独立レビュー 第1回を完了(判定: 不合格)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "version",
+          "action": "create",
+          "summary": "バージョン v2 を登録(AI: claude-sonnet-5-5)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-001 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-002 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-003 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-004 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "独立レビュー 第2回を開始(v2, 品質 花子(架空))",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "verify",
+          "summary": "指摘 F-001 を検証済に変更: v2で解消を確認",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "verify",
+          "summary": "指摘 F-002 を検証済に変更: v2で解消を確認",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "verify",
+          "summary": "指摘 F-003 を検証済に変更: v2で解消を確認",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "verify",
+          "summary": "指摘 F-004 を検証済に変更: v2で解消を確認",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-005[軽微/P3] を登録(独立レビュー): コマンドの区切りに「→」を使っており、コピーして実行できない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第2回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第2回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "独立レビュー 第2回を完了(判定: 条件付き合格)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "decision",
+          "action": "create",
+          "summary": "完成判定: 完成(合格)(v2, 判定者 品質 花子(架空))",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "【サンプル】レポート取得スクリプト(Python)",
+      "artifact_type": "code",
+      "author": "開発 次郎(架空)",
+      "description": "",
+      "purpose": "社内レポートAPIからデータを取得する",
+      "audience": "社内開発者",
+      "tags": "Python, API",
+      "confidentiality": "confidential",
+      "status": "re_review",
+      "is_sample": 1,
+      "archived": 0,
+      "created_at": "2026-12-17T21:27:36+00:00",
+      "updated_at": "2026-12-17T21:27:36+00:00",
+      "criteria": [
+        "requirement_fit",
+        "logic",
+        "reproducibility",
+        "notation",
+        "security"
+      ],
+      "versions": [
+        {
+          "id": 3,
+          "artifact_id": 2,
+          "version_no": 1,
+          "version_label": "v1",
+          "content": "import sqlite3\nimport requests\n\nAPI_KEY = \"sk-ant-api03-DUMMYDUMMYDUMMYDUMMYDUMMY\"\n\ndef get_user(conn, name):\n    cur = conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")\n    return cur.fetchone()\n\ndef fetch_report(url):\n    try:\n        return requests.get(url, verify=False).json()\n    except:\n        pass\n",
+          "content_format": "code",
+          "ai_model": "gpt-sample-model",
+          "prompt": "SQLiteからユーザーを検索する関数と、レポートAPIを呼ぶ関数をPythonで書いてください。",
+          "generated_at": "2026-12-05T09:30",
+          "created_by": "開発 次郎(架空)",
+          "change_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "id": 4,
+          "artifact_id": 2,
+          "version_no": 2,
+          "version_label": "v2",
+          "content": "import os\nimport sqlite3\n\nimport requests\n\nAPI_KEY = os.environ.get(\"REPORT_API_KEY\", \"\")\n\n\ndef get_user(conn, name):\n    \"\"\"名前でユーザーを1件取得する(パラメータ化クエリ)。\"\"\"\n    cur = conn.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name,))\n    return cur.fetchone()\n\n\ndef fetch_report(url, timeout=10):\n    \"\"\"レポートを取得する。通信・形式エラーは呼び出し側へ通知する。\"\"\"\n    response = requests.get(url, timeout=timeout)\n    response.raise_for_status()\n    return response.json()\n",
+          "content_format": "code",
+          "ai_model": "gpt-sample-model",
+          "prompt": "指摘を反映して修正してください。APIキーは環境変数から読むこと。",
+          "generated_at": "2026-12-08T16:00",
+          "created_by": "開発 次郎(架空)",
+          "change_note": "APIキーを環境変数化、パラメータ化クエリに変更、例外の握りつぶしを削除、TLS検証を有効化、タイムアウトを追加。",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "requirements": [
+        {
+          "id": 4,
+          "artifact_id": 2,
+          "kind": "constraint",
+          "priority": "must",
+          "text": "APIキーをソースコードに含めない",
+          "verification": "",
+          "sort_order": 1,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "id": 5,
+          "artifact_id": 2,
+          "kind": "requirement",
+          "priority": "must",
+          "text": "通信エラー時に原因が分かるようにする",
+          "verification": "",
+          "sort_order": 2,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 4,
+          "artifact_id": 2,
+          "version_id": 3,
+          "round_no": 1,
+          "review_type": "rule",
+          "reviewer": "自動ルールチェック",
+          "summary": "自動ルールチェック: 4件の候補を検出",
+          "verdict": "",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [],
+          "checks": []
+        },
+        {
+          "id": 5,
+          "artifact_id": 2,
+          "version_id": 3,
+          "round_no": 1,
+          "review_type": "independent",
+          "reviewer": "セキュリティ 三郎(架空)",
+          "summary": "認証情報の直書き、SQLインジェクション、TLS検証無効化があり使用不可。",
+          "verdict": "fail",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [
+            {
+              "criterion": "requirement_fit",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "logic",
+              "score": 3,
+              "comment": ""
+            },
+            {
+              "criterion": "reproducibility",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "notation",
+              "score": 3,
+              "comment": ""
+            },
+            {
+              "criterion": "security",
+              "score": 1,
+              "comment": ""
+            }
+          ],
+          "checks": []
+        }
+      ],
+      "findings": [
+        {
+          "id": 6,
+          "artifact_id": 2,
+          "review_id": 4,
+          "version_id": 3,
+          "finding_no": 1,
+          "source": "rule",
+          "location": "行4",
+          "problem": "Anthropic APIキーと思われる文字列が含まれている",
+          "evidence": "検出値(マスク済): sk-a******************************UMMY",
+          "impact": "認証情報が漏えいし、不正利用される恐れがある。",
+          "suggestion": "実値を削除し、環境変数やダミー値(例: YOUR_API_KEY)に置き換える。既に共有済みなら失効・再発行する。",
+          "severity": "critical",
+          "priority": "P1",
+          "defect_type": "認証情報の露出",
+          "status": "fixed",
+          "fixed_in_version_id": 4,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 7,
+          "artifact_id": 2,
+          "review_id": 4,
+          "version_id": 3,
+          "finding_no": 2,
+          "source": "rule",
+          "location": "行12",
+          "problem": "TLS検証の無効化が含まれている",
+          "evidence": "パターン一致: TLS検証の無効化",
+          "impact": "脆弱性や障害の原因になる恐れがある。",
+          "suggestion": "安全な代替手段(パラメータ化クエリ、例外の明示的な処理等)に置き換える。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "脆弱な実装",
+          "status": "rejected",
+          "fixed_in_version_id": null,
+          "resolution_note": "独立レビューの指摘と重複するため不採用",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 8,
+          "artifact_id": 2,
+          "review_id": 4,
+          "version_id": 3,
+          "finding_no": 3,
+          "source": "rule",
+          "location": "行7",
+          "problem": "SQLの文字列連結が含まれている",
+          "evidence": "パターン一致: SQLの文字列連結",
+          "impact": "脆弱性や障害の原因になる恐れがある。",
+          "suggestion": "安全な代替手段(パラメータ化クエリ、例外の明示的な処理等)に置き換える。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "脆弱な実装",
+          "status": "fixed",
+          "fixed_in_version_id": 4,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 9,
+          "artifact_id": 2,
+          "review_id": 4,
+          "version_id": 3,
+          "finding_no": 4,
+          "source": "rule",
+          "location": "行13",
+          "problem": "例外の握りつぶしが含まれている",
+          "evidence": "パターン一致: 例外の握りつぶし",
+          "impact": "脆弱性や障害の原因になる恐れがある。",
+          "suggestion": "安全な代替手段(パラメータ化クエリ、例外の明示的な処理等)に置き換える。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "例外処理不足",
+          "status": "fixed",
+          "fixed_in_version_id": 4,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 10,
+          "artifact_id": 2,
+          "review_id": 5,
+          "version_id": 3,
+          "finding_no": 5,
+          "source": "independent",
+          "location": "行12 fetch_report",
+          "problem": "TLS証明書の検証を無効化している(verify=False)",
+          "evidence": "中間者攻撃により通信内容を改ざん・盗聴される恐れがある。",
+          "impact": "取得データの改ざん、認証情報の漏えい。",
+          "suggestion": "verify=False を削除し、社内CAが必要なら verify にCAバンドルのパスを指定する。",
+          "severity": "critical",
+          "priority": "P1",
+          "defect_type": "脆弱な実装",
+          "status": "fixed",
+          "fixed_in_version_id": 4,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 11,
+          "artifact_id": 2,
+          "review_id": 5,
+          "version_id": 3,
+          "finding_no": 6,
+          "source": "independent",
+          "location": "行12 fetch_report",
+          "problem": "タイムアウトが指定されていない",
+          "evidence": "requests はタイムアウト未指定だと無期限に待つ。",
+          "impact": "API障害時に処理が停止する。",
+          "suggestion": "timeout 引数を指定する。",
+          "severity": "minor",
+          "priority": "P3",
+          "defect_type": "例外処理不足",
+          "status": "fixed",
+          "fixed_in_version_id": 4,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "reproducibility",
+          "verifications": []
+        }
+      ],
+      "decisions": [],
+      "events": [
+        {
+          "entity_type": "artifact",
+          "action": "create",
+          "summary": "成果物「【サンプル】レポート取得スクリプト(Python)」を登録",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "version",
+          "action": "create",
+          "summary": "バージョン v1 を登録(AI: gpt-sample-model)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "制約を登録: APIキーをソースコードに含めない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "要求を登録: 通信エラー時に原因が分かるようにする",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "自動ルールチェック(参考) 第1回を開始(v1, 自動ルールチェック)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-001[致命/P1] を登録(自動ルールチェック(参考)): Anthropic APIキーと思われる文字列が含まれている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-002[重大/P2] を登録(自動ルールチェック(参考)): TLS検証の無効化が含まれている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-003[重大/P2] を登録(自動ルールチェック(参考)): SQLの文字列連結が含まれている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-004[重大/P2] を登録(自動ルールチェック(参考)): 例外の握りつぶしが含まれている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "自動ルールチェック(参考) 第1回を完了",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "adopt",
+          "summary": "候補 F-001 を採用",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "reject",
+          "summary": "候補 F-002 を不採用",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "adopt",
+          "summary": "候補 F-003 を採用",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "adopt",
+          "summary": "候補 F-004 を採用",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "独立レビュー 第1回を開始(v1, セキュリティ 三郎(架空))",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-005[致命/P1] を登録(独立レビュー): TLS証明書の検証を無効化している(verify=False)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-006[軽微/P3] を登録(独立レビュー): タイムアウトが指定されていない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "独立レビュー 第1回を完了(判定: 不合格)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "version",
+          "action": "create",
+          "summary": "バージョン v2 を登録(AI: gpt-sample-model)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-001 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-005 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-003 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-004 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "fixed",
+          "summary": "指摘 F-006 を v2 で修正済に変更",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "【サンプル】生成AIの業務利用に関する調査報告",
+      "artifact_type": "research",
+      "author": "企画 四郎(架空)",
+      "description": "",
+      "purpose": "経営会議向けの導入検討資料",
+      "audience": "経営層",
+      "tags": "調査, 生成AI",
+      "confidentiality": "internal",
+      "status": "revising",
+      "is_sample": 1,
+      "archived": 0,
+      "created_at": "2026-12-17T21:27:36+00:00",
+      "updated_at": "2026-12-17T21:27:36+00:00",
+      "criteria": [
+        "requirement_fit",
+        "factual_accuracy",
+        "logic",
+        "structure",
+        "practicality"
+      ],
+      "versions": [
+        {
+          "id": 5,
+          "artifact_id": 3,
+          "version_no": 1,
+          "version_label": "v1",
+          "content": "# 生成AIの業務利用に関する調査報告(抜粋)\n\n## 1. 概要\n国内企業の生成AI導入率は78%に達した。導入企業の生産性は平均2.5倍に向上している。\nまた、導入企業の95%が効果を実感している。\n\n## 2. 主な活用領域\n文書作成、要約、翻訳、コード生成が中心である。\n\n## 3. 課題\n情報漏えい、誤情報、著作権が課題とされます。対策は社内規程の整備です。\n\n## 4. 結論\n生成AIを導入すれば、どの企業でも確実に生産性が向上する。\n",
+          "content_format": "text",
+          "ai_model": "claude-opus-5-5",
+          "prompt": "国内企業の生成AI導入状況と効果、課題を経営層向けにまとめてください。",
+          "generated_at": "2026-12-10T11:00",
+          "created_by": "企画 四郎(架空)",
+          "change_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "requirements": [
+        {
+          "id": 6,
+          "artifact_id": 3,
+          "kind": "requirement",
+          "priority": "must",
+          "text": "数値には出典と調査時点を示す",
+          "verification": "",
+          "sort_order": 1,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "id": 7,
+          "artifact_id": 3,
+          "kind": "requirement",
+          "priority": "must",
+          "text": "導入判断に必要なリスクと対策を示す",
+          "verification": "",
+          "sort_order": 2,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 6,
+          "artifact_id": 3,
+          "version_id": 5,
+          "round_no": 1,
+          "review_type": "ai_self",
+          "reviewer": "claude-opus-5-5",
+          "summary": "最新の動向を網羅した正確な報告です。",
+          "verdict": "",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [
+            {
+              "criterion": "requirement_fit",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "factual_accuracy",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "logic",
+              "score": 5,
+              "comment": ""
+            },
+            {
+              "criterion": "structure",
+              "score": 4,
+              "comment": ""
+            },
+            {
+              "criterion": "practicality",
+              "score": 4,
+              "comment": ""
+            }
+          ],
+          "checks": []
+        },
+        {
+          "id": 7,
+          "artifact_id": 3,
+          "version_id": 5,
+          "round_no": 1,
+          "review_type": "independent",
+          "reviewer": "品質 花子(架空)",
+          "summary": "出典のない数値と過度な一般化があり、経営判断資料として不適。",
+          "verdict": "fail",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [
+            {
+              "criterion": "requirement_fit",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "factual_accuracy",
+              "score": 1,
+              "comment": ""
+            },
+            {
+              "criterion": "logic",
+              "score": 2,
+              "comment": ""
+            },
+            {
+              "criterion": "structure",
+              "score": 3,
+              "comment": ""
+            },
+            {
+              "criterion": "practicality",
+              "score": 2,
+              "comment": ""
+            }
+          ],
+          "checks": []
+        }
+      ],
+      "findings": [
+        {
+          "id": 12,
+          "artifact_id": 3,
+          "review_id": 7,
+          "version_id": 5,
+          "finding_no": 1,
+          "source": "independent",
+          "location": "行4-5 (1. 概要)",
+          "problem": "導入率78%、生産性2.5倍、95%の数値に出典・調査時点・定義がない",
+          "evidence": "要求「数値には出典と調査時点を示す」に未達。値の真偽を検証できない。",
+          "impact": "誤った数値に基づく経営判断を招く。",
+          "suggestion": "一次情報の出典・調査時点・母集団を併記し、確認できない値は削除する。",
+          "severity": "critical",
+          "priority": "P1",
+          "defect_type": "根拠・出典不足",
+          "status": "open",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "factual_accuracy",
+          "verifications": []
+        },
+        {
+          "id": 13,
+          "artifact_id": 3,
+          "review_id": 7,
+          "version_id": 5,
+          "finding_no": 2,
+          "source": "independent",
+          "location": "行15 (4. 結論)",
+          "problem": "「どの企業でも確実に」と過度に一般化している",
+          "evidence": "本文に効果の条件や反例の検討がない。",
+          "impact": "導入リスクの過小評価。",
+          "suggestion": "効果が出る条件・出ない条件を示し、表現を限定する。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "過度な一般化",
+          "status": "open",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "logic",
+          "verifications": []
+        },
+        {
+          "id": 14,
+          "artifact_id": 3,
+          "review_id": 7,
+          "version_id": 5,
+          "finding_no": 3,
+          "source": "independent",
+          "location": "行12 (3. 課題)",
+          "problem": "対策が「社内規程の整備」のみで具体性がない",
+          "evidence": "",
+          "impact": "導入判断に使えない。",
+          "suggestion": "",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "具体例不足",
+          "status": "open",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "practicality",
+          "verifications": []
+        },
+        {
+          "id": 15,
+          "artifact_id": 3,
+          "review_id": 7,
+          "version_id": 5,
+          "finding_no": 4,
+          "source": "independent",
+          "location": "行12",
+          "problem": "常体と敬体が混在している",
+          "evidence": "「課題とされます」のみ敬体。",
+          "impact": "体裁の不統一。",
+          "suggestion": "常体に統一する。",
+          "severity": "minor",
+          "priority": "P3",
+          "defect_type": "用語・表記揺れ",
+          "status": "open",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "notation",
+          "verifications": []
+        }
+      ],
+      "decisions": [],
+      "events": [
+        {
+          "entity_type": "artifact",
+          "action": "create",
+          "summary": "成果物「【サンプル】生成AIの業務利用に関する調査報告」を登録",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "version",
+          "action": "create",
+          "summary": "バージョン v1 を登録(AI: claude-opus-5-5)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "要求を登録: 数値には出典と調査時点を示す",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "要求を登録: 導入判断に必要なリスクと対策を示す",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "AI自己評価 第1回を開始(v1, claude-opus-5-5)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "AI自己評価 第1回を完了",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "独立レビュー 第1回を開始(v1, 品質 花子(架空))",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-001[致命/P1] を登録(独立レビュー): 導入率78%、生産性2.5倍、95%の数値に出典・調査時点・定義がない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-002[重大/P2] を登録(独立レビュー): 「どの企業でも確実に」と過度に一般化している",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-003[重大/P2] を登録(独立レビュー): 対策が「社内規程の整備」のみで具体性がない",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-004[軽微/P3] を登録(独立レビュー): 常体と敬体が混在している",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "独立レビュー 第1回を完了(判定: 不合格)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "【サンプル】社内勉強会の案内メール",
+      "artifact_type": "document",
+      "author": "総務 五子(架空)",
+      "description": "",
+      "purpose": "社内勉強会の告知",
+      "audience": "全社員",
+      "tags": "案内",
+      "confidentiality": "internal",
+      "status": "draft",
+      "is_sample": 1,
+      "archived": 0,
+      "created_at": "2026-12-17T21:27:36+00:00",
+      "updated_at": "2026-12-17T21:27:36+00:00",
+      "criteria": [
+        "requirement_fit",
+        "practicality",
+        "notation",
+        "security"
+      ],
+      "versions": [
+        {
+          "id": 6,
+          "artifact_id": 4,
+          "version_no": 1,
+          "version_label": "v1",
+          "content": "件名: 社内勉強会のご案内\n\n各位\n\n来週、生成AI活用の社内勉強会を開催します。\n日時: 〇〇月〇〇日 15:00〜16:30\n場所: 第3会議室\n申込: 担当 山田(yamada.taro@corp-sample.co.jp、03-1234-5678)まで\n\n当日はノートPCを持参してください。\n",
+          "content_format": "text",
+          "ai_model": "claude-haiku-5-5",
+          "prompt": "社内勉強会の案内メールを作成してください。",
+          "generated_at": "2026-12-15T17:45",
+          "created_by": "総務 五子(架空)",
+          "change_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "requirements": [
+        {
+          "id": 8,
+          "artifact_id": 4,
+          "kind": "requirement",
+          "priority": "must",
+          "text": "日時・場所・申込方法を明記する",
+          "verification": "",
+          "sort_order": 1,
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 8,
+          "artifact_id": 4,
+          "version_id": 6,
+          "round_no": 1,
+          "review_type": "rule",
+          "reviewer": "自動ルールチェック",
+          "summary": "自動ルールチェック: 3件の候補を検出",
+          "verdict": "",
+          "status": "completed",
+          "started_at": "2026-12-17T21:27:36+00:00",
+          "completed_at": "2026-12-17T21:27:36+00:00",
+          "scores": [],
+          "checks": []
+        }
+      ],
+      "findings": [
+        {
+          "id": 16,
+          "artifact_id": 4,
+          "review_id": 8,
+          "version_id": 6,
+          "finding_no": 1,
+          "source": "rule",
+          "location": "行8",
+          "problem": "実在の可能性があるメールアドレスが含まれている",
+          "evidence": "検出値(マスク済): yama*********************o.jp",
+          "impact": "個人情報の不適切な公開・目的外利用につながる恐れがある。",
+          "suggestion": "公開・配布するならダミー(user@example.com 等)に置き換える。必要な場合は利用目的と同意を確認する。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "機密・個人情報の露出",
+          "status": "candidate",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 17,
+          "artifact_id": 4,
+          "review_id": 8,
+          "version_id": 6,
+          "finding_no": 2,
+          "source": "rule",
+          "location": "行8",
+          "problem": "電話番号と思われる文字列が含まれている",
+          "evidence": "日本の電話番号形式(0X-XXXX-XXXX)に一致",
+          "impact": "個人情報の不適切な公開につながる恐れがある。",
+          "suggestion": "ダミー番号(例: 000-0000-0000)に置き換えるか、掲載の必要性を確認する。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "機密・個人情報の露出",
+          "status": "candidate",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "security",
+          "verifications": []
+        },
+        {
+          "id": 18,
+          "artifact_id": 4,
+          "review_id": 8,
+          "version_id": 6,
+          "finding_no": 3,
+          "source": "rule",
+          "location": "行6",
+          "problem": "未完成を示すプレースホルダ(TODO・〇〇・要確認など)が残っている",
+          "evidence": "プレースホルダ表記に一致",
+          "impact": "未完成のまま利用・配布される恐れがある。",
+          "suggestion": "該当箇所を完成させるか、未確定事項として明示的に管理する。",
+          "severity": "major",
+          "priority": "P2",
+          "defect_type": "要求の読み落とし",
+          "status": "candidate",
+          "fixed_in_version_id": null,
+          "resolution_note": "",
+          "created_at": "2026-12-17T21:27:36+00:00",
+          "updated_at": "2026-12-17T21:27:36+00:00",
+          "criterion": "requirement_fit",
+          "verifications": []
+        }
+      ],
+      "decisions": [],
+      "events": [
+        {
+          "entity_type": "artifact",
+          "action": "create",
+          "summary": "成果物「【サンプル】社内勉強会の案内メール」を登録",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "version",
+          "action": "create",
+          "summary": "バージョン v1 を登録(AI: claude-haiku-5-5)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "requirement",
+          "action": "create",
+          "summary": "要求を登録: 日時・場所・申込方法を明記する",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "create",
+          "summary": "自動ルールチェック(参考) 第1回を開始(v1, 自動ルールチェック)",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-001[重大/P2] を登録(自動ルールチェック(参考)): 実在の可能性があるメールアドレスが含まれている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-002[重大/P2] を登録(自動ルールチェック(参考)): 電話番号と思われる文字列が含まれている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "finding",
+          "action": "create",
+          "summary": "指摘 F-003[重大/P2] を登録(自動ルールチェック(参考)): 未完成を示すプレースホルダ(TODO・〇〇・要確認など)が残っている",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "update",
+          "summary": "レビュー(第1回)の評価を更新",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        },
+        {
+          "entity_type": "review",
+          "action": "complete",
+          "summary": "自動ルールチェック(参考) 第1回を完了",
+          "actor": "",
+          "created_at": "2026-12-17T21:27:36+00:00"
+        }
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "id": 1,
+      "title": "数値・事実には出典と基準時点を必須にする",
+      "target": "prompt",
+      "description": "事実・数値・仕様には出典と基準時点を付記し、確認できない事項は「推測」と明記すること。",
+      "criterion_key": "factual_accuracy",
+      "defect_type": "根拠・出典不足",
+      "status": "adopted",
+      "effect_note": "",
+      "is_sample": 1,
+      "created_at": "2026-12-17T21:27:36+00:00",
+      "updated_at": "2026-12-17T21:27:36+00:00"
+    },
+    {
+      "id": 2,
+      "title": "コード生成後に自動ルールチェックを必須化",
+      "target": "process",
+      "description": "コード成果物は独立レビューの前に自動ルールチェックを実行し、候補を採否する。",
+      "criterion_key": "security",
+      "defect_type": "",
+      "status": "done",
+      "effect_note": "認証情報の直書きを独立レビュー前に検出できるようになった。",
+      "is_sample": 1,
+      "created_at": "2026-12-17T21:27:36+00:00",
+      "updated_at": "2026-12-17T21:27:36+00:00"
+    }
+  ],
+  "note": "AI Output Review Center のサンプルデータ。人名・組織・連絡先・APIキーはすべて架空のダミーです。"
+}

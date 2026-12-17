@@ -66,12 +66,14 @@ def run_rules(content, content_format="text", criteria_keys=None):
             "defect_type": defect_type,
         })
 
-    # 1. 認証情報
+    # 1. 認証情報(同じ行を複数の規則で重複検出しないよう、先に一致した規則を優先する)
+    secret_lines = set()
     for name, pat in SECRET_PATTERNS:
         hits, samples = [], []
         for i, line in enumerate(lines, 1):
             m = pat.search(line)
-            if m:
+            if m and i not in secret_lines:
+                secret_lines.add(i)
                 hits.append(i)
                 samples.append(_mask(m.group(0)))
         add(f"secret:{name}", "security", hits, f"{name}と思われる文字列が含まれている",
