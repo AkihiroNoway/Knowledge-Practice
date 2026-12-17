@@ -1,0 +1,296 @@
+# Document Quality Inspector 検査ルール(NoWay 教材制作標準 v1)
+#
+# ■ 書き方
+#   rules:      検査ルールの一覧。1ルール = 1つの check(検査処理)+ パラメータ。
+#     id        一意な ID(レポート・例外指定で使用)
+#     target    pptx / docx / xlsx(省略時は check から自動判定)
+#     check     検査処理名(`dqi rules checks` で一覧表示)
+#     category  required(必須)/ prohibited(禁止)/ recommended(推奨)
+#     severity  error / warning / info(省略時: 必須・禁止=error、推奨=warning)
+#               ※ 検査処理が個別に重大度を指定する項目(推定・参考値など)はそちらが優先されます
+#     enabled   true / false
+#     params    検査処理ごとのパラメータ(省略時は既定値)
+#   exceptions: 例外。該当する検出は削除せず「例外適用」として理由付きで記録します。
+#     rules     対象ルール ID(ワイルドカード * 可)
+#     files     対象ファイル名(ワイルドカード可、省略時は全ファイル)
+#     where     slide / paragraph / sheet / scope / shape_regex / cell_regex / part_regex / text_regex
+#     reason    例外とする理由(必須)
+#
+# 変更後は「ルール検証」(画面の[検証]ボタン、または `dqi rules validate <file>`)で確認してください。
+
+meta:
+  name: NoWay教材制作標準
+  version: "1.0"
+  description: 研修・講義スライド、Word 教材、Excel 教材の品質基準(硬派・端正・機能的)
+
+rules:
+  # ================= PowerPoint =================
+  - id: PPT-SIZE-001
+    check: pptx.slide_size
+    category: required
+    title: スライドサイズ 16:9
+    params: {ratio: "16:9"}
+
+  - id: PPT-BG-001
+    check: pptx.background
+    category: required
+    title: 白背景(#FFFFFF)・単色
+    params: {allowed: ["FFFFFF"]}
+
+  - id: PPT-FONT-001
+    check: pptx.font_family
+    category: required
+    title: 書体 Meiryo UI(コードは Cascadia Code 等)
+    params:
+      allowed: ["Meiryo UI"]
+      code_fonts: ["Cascadia Code", "Consolas"]
+
+  - id: PPT-FONT-002
+    check: pptx.theme_fonts
+    category: required
+    title: テーマフォント Meiryo UI(継承元)
+    params: {allowed: ["Meiryo UI"]}
+
+  - id: PPT-FSIZE-001
+    check: pptx.font_size
+    category: required
+    title: 文字サイズ(下限10pt・題26～40pt・本文14pt以上・表12pt以上)
+    params: {min_pt: 10, title_range: [26, 40], body_min_pt: 14, table_min_pt: 12}
+
+  - id: PPT-FSIZE-002
+    check: pptx.title_consistency
+    category: recommended
+    title: 同役割(タイトル)の書式統一
+
+  - id: PPT-COLOR-001
+    check: pptx.color_palette
+    category: recommended
+    title: 規定配色(白黒灰・濃紺主体、アクセント1色)
+    params:
+      allowed: ["FFFFFF", "000000", "17365D", "404040", "0070C0", "F2F2F2", "D9D9D9"]
+      max_accent_colors: 1
+
+  - id: PPT-SHAPE-001
+    check: pptx.prohibited_shapes
+    category: prohibited
+    title: 禁止図形(角丸・吹き出し・リボン・波形等)
+    params:
+      replace_with: rect
+      include_templates: true
+      flag_custom_geometry: true
+
+  - id: PPT-SHAPE-002
+    check: pptx.conditional_shapes
+    category: recommended
+    severity: info
+    title: 条件付き図形(円・三角・ひし形等は意味がある場合のみ)
+
+  - id: PPT-EFFECT-001
+    check: pptx.prohibited_effects
+    category: prohibited
+    title: 禁止効果(影・光彩・反射・ぼかし・グラデーション・3D・模様)
+    params: {include_templates: true, theme_references: true}
+
+  - id: PPT-EFFECT-002
+    check: pptx.transparency
+    category: recommended
+    severity: info
+    title: 不要な透明度
+
+  - id: PPT-INH-001
+    check: pptx.inheritance
+    category: recommended
+    title: マスター・レイアウト・テーマの継承
+    params: {max_masters: 1, report_unused_layouts: true}
+
+  - id: PPT-LAYOUT-001
+    check: pptx.off_slide
+    category: prohibited
+    title: スライド外へのはみ出し
+
+  - id: PPT-LAYOUT-002
+    check: pptx.margin
+    category: recommended
+    title: 余白(左右上下 4%)
+    params: {min_ratio: 0.04}
+
+  - id: PPT-LAYOUT-003
+    check: pptx.overlap
+    category: prohibited
+    severity: warning
+    title: 図形・文字の重なり
+    params: {min_overlap_ratio: 0.05}
+
+  - id: PPT-TEXT-001
+    check: pptx.text_overflow
+    category: prohibited
+    severity: warning
+    title: 文字切れ・自動縮小(推定)
+
+  - id: PPT-TABLE-001
+    check: pptx.table_readability
+    category: recommended
+    title: 表の可読性(行数・列数・セル文字量・見出し行)
+    params: {max_rows: 12, max_cols: 7, max_cell_chars: 60}
+
+  - id: PPT-ANIM-001
+    check: pptx.animation
+    category: prohibited
+    severity: warning
+    title: アニメーション・画面切替なし
+
+  - id: PPT-NUM-001
+    check: pptx.slide_number
+    category: recommended
+    title: スライド番号(右下)
+
+  - id: PPT-IMG-001
+    check: pptx.images
+    category: recommended
+    severity: info
+    title: 画像の用途・代替テキスト
+
+  - id: PPT-VIS-001
+    check: visual.pptx_overflow
+    category: prohibited
+    severity: warning
+    title: 【視覚】描画上のはみ出し・文字切れ
+
+  - id: PPT-VIS-002
+    check: visual.pptx_page_count
+    category: required
+    title: 【視覚】描画ページ数の整合
+
+  - id: PPT-VIS-003
+    check: visual.font_substitution
+    category: recommended
+    severity: info
+    title: 【視覚】描画時の代替書体
+
+  # ================= Word =================
+  - id: DOC-FONT-001
+    check: docx.font_family
+    category: required
+    title: 本文書体 Meiryo UI
+    params: {allowed: ["Meiryo UI"], code_fonts: ["Cascadia Code"]}
+
+  - id: DOC-FONT-002
+    check: docx.style_fonts
+    category: required
+    title: 既定・スタイルの書体(継承元)
+    params: {allowed: ["Meiryo UI"], code_fonts: ["Cascadia Code"]}
+
+  - id: DOC-CODE-001
+    check: docx.code_font
+    category: required
+    title: コード部分の書体 Cascadia Code
+    params: {code_fonts: ["Cascadia Code"], detect_by_text: true}
+
+  - id: DOC-STYLE-001
+    check: docx.paragraph_styles
+    category: recommended
+    title: 段落スタイルの使用(直接書式・疑似見出し)
+    params: {max_direct_ratio: 0.3}
+
+  - id: DOC-HEAD-001
+    check: docx.heading_hierarchy
+    category: required
+    title: 見出し階層(飛び・開始レベル・空見出し)
+    params: {first_level: 1, max_level: 4}
+
+  - id: DOC-BREAK-001
+    check: docx.chapter_page_break
+    category: required
+    title: 章開始時の改ページ(段落前で改ページ)
+    params: {chapter_level: 1, prefer_style_setting: true}
+
+  - id: DOC-BREAK-002
+    check: docx.empty_paragraphs
+    category: prohibited
+    severity: warning
+    title: 空行による位置調整
+    params: {max_consecutive: 2}
+
+  - id: DOC-CAP-001
+    check: docx.captions
+    category: required
+    title: 図表番号・参照関係
+
+  - id: DOC-EX-001
+    check: docx.exercise_spacing
+    category: recommended
+    title: 練習問題・解説の間隔(1行相当以上)
+
+  - id: DOC-VIS-001
+    check: visual.blank_page
+    category: prohibited
+    severity: warning
+    title: 【視覚】白紙ページ
+
+  - id: DOC-VIS-002
+    check: visual.docx_margin_overflow
+    category: prohibited
+    severity: warning
+    title: 【視覚】本文領域外へのはみ出し
+
+  - id: DOC-VIS-003
+    check: visual.text_error_marks
+    category: prohibited
+    title: 【視覚】エラー表示の残存
+
+  - id: DOC-VIS-004
+    check: visual.docx_font_substitution
+    category: recommended
+    severity: info
+    title: 【視覚】描画時の代替書体
+
+  # ================= Excel =================
+  - id: XLS-ERR-001
+    check: xlsx.formula_errors
+    category: prohibited
+    title: "数式エラー(#REF! #DIV/0! 等)"
+
+  - id: XLS-REF-001
+    check: xlsx.broken_references
+    category: prohibited
+    title: 参照切れ(シート・名前定義・外部リンク)
+
+  - id: XLS-DUP-001
+    check: xlsx.duplicates
+    category: prohibited
+    title: 重複データ(重複行・キー重複)
+
+  - id: XLS-DV-001
+    check: xlsx.data_validation
+    category: required
+    title: 入力規則への適合
+
+  - id: XLS-NOTE-001
+    check: xlsx.notation_variance
+    category: recommended
+    title: 表記揺れ(全角半角・空白・ハイフン・(株)等)
+
+  - id: XLS-INT-001
+    check: xlsx.data_integrity
+    category: required
+    title: データ整合性(型・空行・欠損・結合セル・合計)
+
+  - id: XLS-VIS-001
+    check: visual.xlsx_hash_display
+    category: prohibited
+    severity: warning
+    title: 【視覚】列幅不足(####)表示
+
+exceptions:
+  # 例:コード例スライドの書体を許可する(必要に応じて有効化)
+  # - id: EX-001
+  #   rules: ["PPT-FONT-001"]
+  #   files: ["*.pptx"]
+  #   where: {shape_regex: "コード|Code"}
+  #   reason: コード例は Cascadia Code を使用するため
+
+  - id: EX-SAMPLE-001
+    rules: ["PPT-COLOR-001"]
+    files: ["*"]
+    where: {text_regex: "#(C00000|FF0000)"}
+    reason: 警告・エラー表示の赤は意味のある色として許可(規約「必要な警告色は可」)

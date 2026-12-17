@@ -1,0 +1,5 @@
+# 実行に必要なライブラリ(外部サービス・AI API は使用しません)
+lxml>=4.9
+PyYAML>=6.0
+openpyxl>=3.1
+Pillow>=9.0

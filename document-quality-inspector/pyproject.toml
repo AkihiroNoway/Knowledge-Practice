@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-quality-inspector"
+version = "1.0.0"
+description = "PowerPoint / Word / Excel 教材の品質検査ツール(OOXML 構造検査 + 描画検査)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["lxml>=4.9", "PyYAML>=6.0", "openpyxl>=3.1", "Pillow>=9.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "python-pptx>=0.6.21", "python-docx>=1.0"]
+
+[project.scripts]
+dqi = "dqi.cli:main"
+
+[tool.setuptools]
+packages = ["dqi", "dqi.checks"]
+
+[tool.setuptools.package-data]
+dqi = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
