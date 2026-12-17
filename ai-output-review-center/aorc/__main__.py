@@ -61,7 +61,12 @@ def main(argv=None):
         if host not in ("127.0.0.1", "localhost", "::1"):
             print("警告: ローカル以外のアドレスで待ち受けます。認証機能はないため、信頼できるネットワークでのみ使用してください。",
                   file=sys.stderr)
-        server, _ = make_server(data_dir, host, port, SAMPLE_PATH, quiet=getattr(args, "quiet", False))
+        try:
+            server, _ = make_server(data_dir, host, port, SAMPLE_PATH, quiet=getattr(args, "quiet", False))
+        except OSError as e:
+            print(f"エラー: {host}:{port} で待ち受けできません({e.strerror or e})。"
+                  "既に起動しているか、別のアプリが使用中です。--port で別のポートを指定してください。", file=sys.stderr)
+            return 1
         url = f"http://{'127.0.0.1' if host in ('0.0.0.0', '::') else host}:{server.server_address[1]}/"
         print(f"{C.APP_NAME} {C.APP_VERSION}")
         print(f"データ保存先: {data_dir}")

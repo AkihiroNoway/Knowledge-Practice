@@ -511,14 +511,17 @@ async function viewReview(params) {
     try { await api("DELETE", `/api/reviews/${rid}`); go(`#/artifacts/${a.id}?tab=reviews`); } catch (e) { showError(e); }
   };
 
+  // 指摘の追加・検証後は画面を再描画する。入力途中の評点・総評を失わないよう、先に保存する。
+  const refresh = async () => { if (!done) await save(true); await render(); };
+
   // 本文(行番号クリックで指摘の該当箇所に設定)
-  const viewer = codeView(v.content, (n) => openFindingForm(r, d, { location: `行${n}` }));
+  const viewer = codeView(v.content, (n) => openFindingForm(r, d, { location: `行${n}` }, refresh));
 
   // 前回指摘の検証(再レビュー)
   const carry = isInd && r.carry_over.length ? h("section", { class: "panel" },
     h("h2", null, `前回までの指摘の検証(${r.carry_over.length}件)`),
     h("p", { class: "small sub" }, "修正版で問題が解消したかを確認し、「検証済」または「再指摘」を記録します。"),
-    r.carry_over.map((f) => findingCard(f, () => rerender(), { review: r, verify: !done }))) : null;
+    r.carry_over.map((f) => findingCard(f, refresh, { review: r, verify: !done }))) : null;
 
   const verified = r.verifications.length ? h("section", { class: "panel" },
     h("h2", null, `このレビューでの検証記録(${r.verifications.length}件)`),
@@ -531,7 +534,7 @@ async function viewReview(params) {
   const candidates = r.findings.filter((f) => f.status === "candidate");
   const bulkAdopt = async (adopt) => {
     if (!(await confirmDialog({ title: adopt ? "候補の一括採用" : "候補の一括不採用", confirmLabel: adopt ? "すべて採用" : "すべて不採用", message: `未採否の候補 ${candidates.length}件を${adopt ? "採用" : "不採用に"}します。` }))) return;
-    try { for (const f of candidates) await api("POST", `/api/findings/${f.id}/adopt`, { adopt }); toast("更新しました"); rerender(); } catch (e) { showError(e); }
+    try { for (const f of candidates) await api("POST", `/api/findings/${f.id}/adopt`, { adopt }); toast("更新しました"); await refresh(); } catch (e) { showError(e); }
   };
 
   return h("div", null,
@@ -560,8 +563,8 @@ async function viewReview(params) {
             h("div", { class: "toolbar" },
               candidates.length ? h("button", { class: "btn btn-sm", onclick: () => bulkAdopt(true) }, `候補を一括採用(${candidates.length})`) : null,
               candidates.length ? h("button", { class: "btn btn-sm", onclick: () => bulkAdopt(false) }, "一括不採用") : null,
-              !done || !isInd ? h("button", { class: "btn btn-primary btn-sm", onclick: () => openFindingForm(r, d, {}) }, "指摘を追加") : null)),
-          r.findings.length ? r.findings.map((f) => findingCard(f, () => rerender(), { review: r })) : h("p", { class: "muted" }, "指摘はまだありません")),
+              !done ? h("button", { class: "btn btn-primary btn-sm", onclick: () => openFindingForm(r, d, {}, refresh) }, "指摘を追加") : null)),
+          r.findings.length ? r.findings.map((f) => findingCard(f, refresh, { review: r })) : h("p", { class: "muted" }, "指摘はまだありません")),
         h("section", { class: "panel" }, h("h2", null, "評価"), evalForm))));
 }
 
@@ -580,7 +583,7 @@ function findingFields(criteria) {
     { name: "defect_type", label: "不備分類", type: "datalist", options: App.meta.defect_types, hint: "繰り返し不備の分析に使います。候補から選ぶか自由入力" },
   ];
 }
-function openFindingForm(review, detail, preset) {
+function openFindingForm(review, detail, preset, onDone) {
   const criteria = detail.criteria.length ? detail.criteria : App.meta.criteria.filter((c) => c.active);
   formModal({
     title: `指摘の追加(${lbl("review_types", review.review_type)})`, wide: true, submitLabel: "登録",
@@ -588,7 +591,7 @@ function openFindingForm(review, detail, preset) {
     onSubmit: async (v) => {
       await api("POST", `/api/reviews/${review.id}/findings`, { ...v, criterion_id: v.criterion_id ? Number(v.criterion_id) : null, priority: v.priority || null });
       toast("指摘を登録しました");
-      rerender();
+      await (onDone ? onDone() : render());
     },
   });
 }
@@ -596,12 +599,12 @@ function openFindingForm(review, detail, preset) {
 /* ---------------------------------------------------------------- 指摘カード */
 function findingCard(f, onChange, opts) {
   opts = opts || {};
-  const act = async (fn) => { try { await fn(); onChange(); } catch (e) { showError(e); } };
+  const act = async (fn) => { try { await fn(); await onChange(); } catch (e) { showError(e); } };
   const verify = (result) => {
     formModal({
       title: `${fno(f.finding_no)} の検証: ${result === "verified" ? "検証済" : "再指摘"}`, submitLabel: "記録",
       fields: [{ name: "note", label: result === "verified" ? "検証メモ(任意)" : "未解決の内容(必須)", type: "textarea", rows: 3, required: result === "reopened" }],
-      onSubmit: async (v) => { await api("POST", `/api/findings/${f.id}/verify`, { result, note: v.note, review_id: opts.review ? opts.review.id : null }); toast("検証結果を記録しました"); onChange(); },
+      onSubmit: async (v) => { await api("POST", `/api/findings/${f.id}/verify`, { result, note: v.note, review_id: opts.review ? opts.review.id : null }); toast("検証結果を記録しました"); await onChange(); },
     });
   };
   const missing = ["evidence", "impact", "suggestion"].filter((k) => !f[k]);

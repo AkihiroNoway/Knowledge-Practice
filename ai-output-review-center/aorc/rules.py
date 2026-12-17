@@ -131,7 +131,7 @@ def run_rules(content, content_format="text", criteria_keys=None):
         long_hits = []
         for i, line in enumerate(lines, 1):
             for sent in re.split(r"(?<=[。．！？!?])", line):
-                if len(sent.strip()) > 120:
+                if len(sent.strip().rstrip("。．！？!?")) > 120:  # 文末記号を除いた文字数
                     long_hits.append(i)
                     break
         add("long_sentence", "notation", long_hits, "120文字を超える長い文がある",
