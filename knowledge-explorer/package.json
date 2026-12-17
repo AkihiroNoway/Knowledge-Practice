@@ -1,0 +1,16 @@
+{
+  "name": "knowledge-explorer",
+  "version": "1.0.0",
+  "description": "知識をグラフ構造で管理・探索するローカル Web アプリケーション",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "test:all": "node --test tests/unit/*.test.mjs tests/e2e/*.test.mjs",
+    "build:sample": "node tools/build-sample-data.mjs"
+  }
+}
