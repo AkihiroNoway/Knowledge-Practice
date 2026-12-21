@@ -1,0 +1,7 @@
+# 実データ・出力は公開リポジトリに含めない
+career_data/
+output/
+*.private.json
+.backup/
+__pycache__/
+*.pyc
