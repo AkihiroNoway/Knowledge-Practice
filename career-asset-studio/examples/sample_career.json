@@ -1,0 +1,187 @@
+{
+  "format": "career-asset-studio/1",
+  "_note": "架空のサンプルデータです。人物・企業・数値はすべて架空であり、実在のものとは関係ありません。",
+  "profile": {
+    "name": "見本 太郎",
+    "name_public": "見本 太郎(サンプル)",
+    "headline": "IT講師・教材制作者(研修設計、Python教育、生成AI活用)",
+    "summary": "",
+    "self_pr": "",
+    "education": [
+      "2004年3月 架空大学 工学部 機械工学科 卒業",
+      "2006年3月 架空大学大学院 工学研究科 修士課程 修了"
+    ],
+    "contact": "sample@example.com",
+    "redact_terms": ["ミライ自動車", "Project-ORION", "東西重工"]
+  },
+  "positions": [
+    {
+      "id": "pos-auto",
+      "organization": "ミライ自動車株式会社",
+      "organization_public": "大手自動車メーカー",
+      "disclose_org": false,
+      "department": "パワートレイン開発部",
+      "title": "研究開発エンジニア",
+      "employment_type": "fulltime",
+      "start": "2006-04",
+      "end": "2013-03",
+      "summary": "エンジン制御系の実験計画と計測データ解析を担当。",
+      "responsibilities": ["実験計画の立案と実施", "計測データの解析と報告書作成", "解析手順の標準化"],
+      "visibility": "application",
+      "confidential": false,
+      "tags": ["自動車", "研究開発", "データ解析"]
+    },
+    {
+      "id": "pos-plm",
+      "organization": "架空コンサルティング株式会社",
+      "organization_public": "ITコンサルティング会社",
+      "disclose_org": true,
+      "title": "PLMコンサルタント",
+      "employment_type": "fulltime",
+      "start": "2013-04",
+      "end": "2018-09",
+      "summary": "製造業向けPLMシステムの導入支援と業務プロセス設計を担当。",
+      "responsibilities": ["現行業務の調査と課題整理", "To-Be業務プロセスの設計", "ユーザー教育の企画と実施"],
+      "visibility": "application",
+      "confidential": false,
+      "tags": ["PLM", "業務設計", "コンサルティング"]
+    },
+    {
+      "id": "pos-edu",
+      "organization": "見本 太郎(個人事業)",
+      "disclose_org": true,
+      "title": "IT講師・教材制作者",
+      "employment_type": "freelance",
+      "start": "2018-10",
+      "end": "",
+      "summary": "企業研修・職業訓練でのIT講師と、研修企画・教材制作を担当。",
+      "responsibilities": ["Java・Python・Web・Git研修の講義", "研修カリキュラムと教材の設計・制作", "生成AIの業務活用研修"],
+      "visibility": "public",
+      "confidential": false,
+      "tags": ["IT教育", "研修設計", "教材制作"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj-orion",
+      "name": "Project-ORION 次期エンジン制御適合",
+      "client_public": "社内",
+      "start": "2010-04",
+      "end": "2012-12",
+      "role": "解析担当",
+      "team_size": 12,
+      "contribution": "shared",
+      "overview": "次期エンジンの制御パラメータ適合。",
+      "actions": ["計測データの自動集計スクリプトを作成"],
+      "results": ["適合作業の解析工程を短縮"],
+      "technologies": ["Python", "MATLAB"],
+      "visibility": "private",
+      "confidential": true,
+      "tags": []
+    },
+    {
+      "id": "prj-plm",
+      "name": "部品メーカーのPLM導入と設計変更プロセス再設計",
+      "client_public": "製造業A社",
+      "start": "2015-04",
+      "end": "2016-09",
+      "role": "業務設計リーダー",
+      "team_size": 6,
+      "contribution": "lead",
+      "overview": "設計変更の承認フローをPLM上に再構築する導入プロジェクト。",
+      "actions": ["現行の設計変更フローを関係部署へのヒアリングで可視化", "承認経路を整理したTo-Beフローを設計", "利用者向け操作研修を企画・実施"],
+      "results": ["新フローで本番稼働"],
+      "technologies": ["PLM", "BPMN", "業務フロー設計"],
+      "visibility": "application",
+      "confidential": false,
+      "tags": ["業務設計", "PLM"]
+    },
+    {
+      "id": "prj-python",
+      "name": "社会人向けPython基礎研修の設計と実施",
+      "client_public": "職業訓練校B",
+      "start": "2021-04",
+      "end": "2023-03",
+      "role": "研修設計・講師",
+      "team_size": 1,
+      "contribution": "sole",
+      "overview": "未経験者向け60時間のPython基礎研修を設計し、講師として実施。",
+      "actions": ["到達目標と評価方法から逆算したカリキュラム設計", "テキスト・演習・解答解説の制作", "受講者のつまずきを記録し次期教材に反映"],
+      "results": ["3期にわたり実施"],
+      "technologies": ["Python", "インストラクショナルデザイン"],
+      "visibility": "public",
+      "confidential": false,
+      "tags": ["研修設計", "Python"]
+    }
+  ],
+  "knowledge": [
+    {"id": "kno-id", "name": "インストラクショナルデザイン", "domain": "教育・研修設計", "level": "4", "target_level": "5", "target_date": "2027-12", "last_used": 2026, "aliases": ["ID", "研修設計"], "description": "目標・評価・教材・演習の整合を取った研修設計", "visibility": "public", "confidential": false, "tags": ["研修設計", "教材設計"]},
+    {"id": "kno-plm", "name": "PLM(製品ライフサイクル管理)", "domain": "PLM・業務設計", "level": "3", "last_used": 2018, "aliases": ["PLM"], "description": "設計変更・部品表管理の業務プロセス", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "kno-auto", "name": "エンジン制御の実験計画", "domain": "自動車R&D", "level": "3", "last_used": 2013, "aliases": ["実験計画", "DOE"], "description": "", "visibility": "application", "confidential": false, "tags": []}
+  ],
+  "skills": [
+    {"id": "skl-python", "name": "Python", "domain": "IT・開発", "level": "3", "target_level": "4", "last_used": 2026, "aliases": ["Python3"], "description": "データ処理・業務自動化スクリプトの作成、初学者への指導", "plan": "公開リポジトリで教材用ツールを1件公開する", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "skl-java", "name": "Java", "domain": "IT・開発", "level": "3", "last_used": 2025, "aliases": [], "description": "新人研修レベルのオブジェクト指向プログラミング指導", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "skl-git", "name": "Git/GitHub", "domain": "IT・開発", "level": "3", "last_used": 2026, "aliases": ["Git", "GitHub"], "description": "", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "skl-genai", "name": "生成AIの業務活用", "domain": "生成AI", "level": "3", "target_level": "4", "target_date": "2027-06", "last_used": 2026, "aliases": ["生成AI", "プロンプト設計", "LLM"], "description": "業務手順への生成AIの組み込みと研修", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "skl-process", "name": "業務プロセス設計", "domain": "PLM・業務設計", "level": "4", "last_used": 2024, "aliases": ["業務設計", "業務改善"], "description": "現状調査からTo-Be設計、定着支援まで", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "skl-aws", "name": "AWS", "domain": "IT・開発", "level": "1", "target_level": "3", "aliases": ["クラウド"], "description": "", "visibility": "private", "confidential": false, "tags": []}
+  ],
+  "certifications": [
+    {"id": "crt-fe", "name": "基本情報技術者", "issuer": "IPA", "status": "acquired", "acquired": "2019-11", "credential_id": "FE-0000-SAMPLE", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "crt-ap", "name": "応用情報技術者", "issuer": "IPA", "status": "scheduled", "visibility": "public", "confidential": false, "tags": []}
+  ],
+  "deliverables": [
+    {"id": "dlv-pytext", "name": "Python基礎 受講者テキスト・演習集", "category": "textbook", "audience": "プログラミング未経験の社会人", "created": "2021-03", "scale": "全180頁、演習40問(解答解説つき)", "description": "変数から関数・ファイル処理までを、処理トレースと演習で積み上げる構成。", "my_role": "企画・執筆・演習作成のすべて", "rights": "self", "public_url": "", "sample_available": true, "visibility": "public", "confidential": false, "tags": ["教材", "Python"]},
+    {"id": "dlv-plmguide", "name": "設計変更業務 操作研修テキスト", "category": "textbook", "audience": "製造業A社の設計者", "created": "2016-06", "scale": "全60頁", "description": "PLM上の設計変更手順を業務の流れに沿って解説。", "my_role": "構成と執筆", "rights": "client", "sample_available": false, "visibility": "application", "confidential": true, "tags": []},
+    {"id": "dlv-ai", "name": "生成AI業務活用研修 プログラム一式", "category": "curriculum", "audience": "企業の一般社員", "created": "2025-05", "scale": "1日研修(講義・演習・振り返り)", "description": "業務手順の分解、プロンプト設計、出力の検証方法を演習で扱う。", "my_role": "企画・教材制作・講師", "rights": "self", "public_url": "https://example.com/sample-ai-training", "sample_available": true, "visibility": "public", "confidential": false, "tags": ["生成AI", "研修設計"]}
+  ],
+  "achievements": [
+    {"id": "ach-survey", "statement": "Python基礎研修の受講者アンケートで、理解度の平均を前期より向上させた", "start": "2022-04", "end": "2023-03", "contribution": "sole", "metric_value": "4.5", "metric_unit": "点(5点満点)", "baseline": "前期 3.9点", "measurement": "研修最終日の受講者アンケート(回答者n=52、委託元集計)", "provability": "B", "evidence": ["委託元の実施報告書(提出可)"], "reproducibility": "medium", "reproducibility_conditions": "未経験者主体の長期研修で、演習時間を全体の4割以上確保できること", "visibility": "public", "confidential": false, "tags": []},
+    {"id": "ach-orion", "statement": "計測データの集計を自動化し、解析工程の作業時間を短縮した", "start": "2011-04", "end": "2012-03", "contribution": "shared", "metric_value": "30", "metric_unit": "%", "baseline": "自動化前の手作業", "measurement": "", "provability": "C", "evidence": ["社内報告書(社外秘)"], "reproducibility": "low", "visibility": "private", "confidential": true, "tags": []},
+    {"id": "ach-mentor", "statement": "後輩講師2名の教材レビューを担当した", "start": "2024-04", "contribution": "support", "provability": "D", "evidence": [], "reproducibility": "unknown", "visibility": "application", "confidential": false, "tags": []}
+  ],
+  "evaluations": [
+    {"id": "evl-client", "summary": "演習と解説の設計が受講者の自走につながったとの評価", "source_type": "client", "evaluator": "職業訓練校B 研修担当 架空花子", "evaluator_public": "委託元の研修担当者", "date": "2023-03", "quote": "受講後に自分で調べて解決できる受講者が増えました。", "consent_to_publish": true, "visibility": "public", "confidential": false, "tags": []},
+    {"id": "evl-boss", "summary": "業務フローの可視化が関係部署の合意形成を早めたとの評価", "source_type": "supervisor", "evaluator": "架空コンサルティング 上司 架空次郎", "evaluator_public": "当時の上司", "date": "2016-10", "quote": "ヒアリング結果の整理が的確で、会議の回数が減った。", "consent_to_publish": false, "visibility": "application", "confidential": false, "tags": []}
+  ],
+  "learning": [
+    {"id": "lrn-aws", "name": "AWS 基礎講座", "provider": "オンライン講座(架空)", "status": "planned", "visibility": "private", "confidential": false, "tags": []},
+    {"id": "lrn-id", "name": "インストラクショナルデザイン講座", "provider": "架空大学 公開講座", "status": "completed", "start": "2020-04", "end": "2020-09", "hours": 30, "outcome": "目標・評価・教材の整合を取る設計手順を習得", "visibility": "public", "confidential": false, "tags": []}
+  ],
+  "improvements": [
+    {"id": "imp-review", "name": "教材レビュー手順のチェックリスト化", "start": "2024-01", "end": "2024-06", "problem": "教材の誤字・コードの動作不備が納品後に見つかり、修正対応が発生していた。", "cause": "レビュー観点が担当者の経験に依存し、確認漏れの傾向が記録されていなかった。", "action": "過去の指摘を分類してチェックリストを作成し、コードは実行確認を必須化した。", "before": "納品後の修正依頼 月平均3件", "after": "月平均1件", "measurement": "修正依頼の記録(本人管理の台帳、6か月比較)", "contribution": "sole", "provability": "B", "evidence": ["修正依頼台帳", "チェックリスト(公開可能版あり)"], "reproducibility": "high", "reproducibility_conditions": "指摘の記録が残っていること", "lesson": "暗黙のレビュー観点を、過去の不備の分類から明文化する", "visibility": "public", "confidential": false, "tags": ["業務改善", "品質管理"]}
+  ],
+  "jobs": [
+    {"id": "job-sample", "title": "研修企画・教材開発(IT分野)", "company": "架空ラーニング株式会社", "source_url": "https://example.com/jobs/sample", "requirements": ["必須: IT分野の研修講師経験 [研修設計, Python, Java]", "必須: 研修カリキュラム・教材の設計経験", "必須: Python または Java の実務・指導経験", "歓迎: 生成AIを業務に活用した経験", "歓迎: AWS などクラウドの知識", "歓迎: 応用情報技術者"]}
+  ],
+  "links": [
+    {"id": "lnk-01", "a": "prj-orion", "b": "pos-auto", "note": ""},
+    {"id": "lnk-02", "a": "prj-plm", "b": "pos-plm", "note": ""},
+    {"id": "lnk-03", "a": "prj-python", "b": "pos-edu", "note": ""},
+    {"id": "lnk-04", "a": "ach-survey", "b": "prj-python", "note": ""},
+    {"id": "lnk-05", "a": "ach-survey", "b": "kno-id", "note": ""},
+    {"id": "lnk-06", "a": "ach-survey", "b": "skl-python", "note": ""},
+    {"id": "lnk-07", "a": "ach-orion", "b": "prj-orion", "note": ""},
+    {"id": "lnk-08", "a": "ach-orion", "b": "skl-python", "note": ""},
+    {"id": "lnk-09", "a": "dlv-pytext", "b": "skl-python", "note": ""},
+    {"id": "lnk-10", "a": "dlv-pytext", "b": "kno-id", "note": ""},
+    {"id": "lnk-11", "a": "dlv-pytext", "b": "prj-python", "note": ""},
+    {"id": "lnk-12", "a": "dlv-plmguide", "b": "prj-plm", "note": ""},
+    {"id": "lnk-13", "a": "dlv-ai", "b": "skl-genai", "note": ""},
+    {"id": "lnk-14", "a": "dlv-ai", "b": "pos-edu", "note": ""},
+    {"id": "lnk-15", "a": "evl-client", "b": "dlv-pytext", "note": ""},
+    {"id": "lnk-16", "a": "evl-boss", "b": "prj-plm", "note": ""},
+    {"id": "lnk-17", "a": "evl-boss", "b": "skl-process", "note": ""},
+    {"id": "lnk-18", "a": "prj-plm", "b": "kno-plm", "note": ""},
+    {"id": "lnk-19", "a": "prj-plm", "b": "skl-process", "note": ""},
+    {"id": "lnk-20", "a": "imp-review", "b": "pos-edu", "note": ""},
+    {"id": "lnk-21", "a": "imp-review", "b": "skl-process", "note": ""},
+    {"id": "lnk-22", "a": "crt-fe", "b": "skl-java", "note": ""},
+    {"id": "lnk-23", "a": "lrn-aws", "b": "skl-aws", "note": ""},
+    {"id": "lnk-24", "a": "lrn-id", "b": "kno-id", "note": ""},
+    {"id": "lnk-25", "a": "prj-orion", "b": "kno-auto", "note": ""},
+    {"id": "lnk-26", "a": "ach-mentor", "b": "kno-id", "note": ""},
+    {"id": "lnk-27", "a": "prj-python", "b": "skl-git", "note": ""}
+  ]
+}
