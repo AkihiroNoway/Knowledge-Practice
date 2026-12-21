@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-scan-quality-inspector"
+version = "1.0.0"
+description = "書籍スキャン PDF の品質検査(欠落・順序・サイズ・白紙・重複・OCR・解像度・傾き)と非破壊修正"
+requires-python = ">=3.10"
+dependencies = [
+  "pymupdf>=1.24",
+  "numpy>=1.24",
+  "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+bsqi = "bsqi.cli:main"
+
+[tool.setuptools]
+packages = ["bsqi"]
+
+[tool.setuptools.package-data]
+bsqi = ["templates/*.html"]

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>書籍スキャン品質検査報告</title>
+<style>
+  :root {
+    --navy: #17365D; --text: #404040; --accent: #0070C0; --sub: #F2F2F2; --line: #D9D9D9;
+    --confirmed: #C00000; --review: #B45F06; --info: #7F7F7F;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  body { margin: 0; font-family: "Meiryo UI", Meiryo, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+         color: var(--text); background: #FFFFFF; font-size: 14px; }
+  header { padding: 14px 24px 0; border-bottom: 1px solid var(--line); }
+  h1 { color: var(--navy); font-size: 22px; margin: 0 0 4px; }
+  .file { font-size: 13px; margin-bottom: 10px; word-break: break-all; }
+  .summary { display: flex; gap: 0; margin-bottom: 12px; border: 1px solid var(--line); width: fit-content; }
+  .summary div { padding: 6px 16px; border-right: 1px solid var(--line); }
+  .summary div:last-child { border-right: 0; }
+  .summary b { font-size: 18px; margin-left: 6px; }
+  .sev-confirmed { color: var(--confirmed); } .sev-review { color: var(--review); } .sev-info { color: var(--info); }
+  nav { display: flex; gap: 0; }
+  nav button { background: #FFFFFF; border: 1px solid var(--line); border-bottom: 0; padding: 8px 18px; margin-right: -1px;
+               font: inherit; color: var(--text); cursor: pointer; }
+  nav button.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  main { padding: 16px 24px 40px; }
+  section { display: none; } section.active { display: block; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 10px; background: var(--sub);
+             border: 1px solid var(--line); margin-bottom: 12px; }
+  .toolbar label { white-space: nowrap; }
+  select, input, button.btn { font: inherit; color: var(--text); border: 1px solid #A6A6A6; background: #FFFFFF; padding: 3px 8px; }
+  button.btn { cursor: pointer; } button.btn:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  button.primary:hover { background: var(--accent); color: #FFFFFF; }
+  .legend span { margin-right: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .tile { border: 1px solid var(--line); padding: 4px; cursor: pointer; background: #FFFFFF; position: relative; }
+  .tile:hover { border-color: var(--accent); }
+  .tile.confirmed { border: 3px solid var(--confirmed); padding: 2px; }
+  .tile.review { border: 3px dashed var(--review); padding: 2px; }
+  .tile .imgbox { height: 190px; display: flex; align-items: center; justify-content: center; background: var(--sub); overflow: hidden; }
+  .tile img { max-width: 100%; max-height: 190px; display: block; }
+  .cap { font-size: 12px; margin-top: 3px; display: flex; justify-content: space-between; }
+  .cap .pn { color: var(--navy); }
+  .tags { font-size: 11px; line-height: 1.5; min-height: 16px; }
+  .tag { display: inline-block; border: 1px solid; padding: 0 3px; margin: 1px 2px 0 0; }
+  .tag.confirmed { color: var(--confirmed); border-color: var(--confirmed); }
+  .tag.review { color: var(--review); border-color: var(--review); }
+  .tag.info { color: var(--info); border-color: var(--line); }
+  .flagbar { position: absolute; left: 0; top: 0; font-size: 11px; color: #FFFFFF; padding: 0 4px; }
+  .flagbar.confirmed { background: var(--confirmed); } .flagbar.review { background: var(--review); }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 18px; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; font-size: 13px; }
+  th { background: var(--navy); color: #FFFFFF; font-weight: normal; }
+  td.num { text-align: right; }
+  h2 { color: var(--navy); font-size: 18px; border-left: 4px solid var(--navy); padding-left: 8px; margin: 18px 0 8px; }
+  a.pg { color: var(--accent); cursor: pointer; text-decoration: underline; margin-right: 4px; }
+  /* 詳細パネル */
+  #detail { position: fixed; top: 0; right: 0; width: min(980px, 96vw); height: 100vh; background: #FFFFFF;
+            border-left: 2px solid var(--navy); display: none; z-index: 10; }
+  #detail.open { display: flex; }
+  #detail .left { flex: 1.2; background: var(--sub); overflow: auto; position: relative; padding: 10px; }
+  #detail .right { flex: 1; overflow: auto; padding: 12px 16px; }
+  #detail .imgwrap { position: relative; display: inline-block; }
+  #detail .imgwrap img { max-width: 100%; display: block; }
+  #detail svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  #detail h3 { color: var(--navy); margin: 0 0 8px; font-size: 18px; }
+  .issue { border-left: 4px solid var(--line); padding: 4px 8px; margin-bottom: 8px; }
+  .issue.confirmed { border-left-color: var(--confirmed); } .issue.review { border-left-color: var(--review); }
+  .issue .t { font-weight: bold; }
+  .kv td:first-child { width: 38%; background: var(--sub); }
+  .textex { font-size: 12px; white-space: pre-wrap; background: var(--sub); border: 1px solid var(--line); padding: 6px; max-height: 160px; overflow: auto; }
+  /* 編集 */
+  .egrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+  .etile { border: 1px solid var(--line); padding: 4px; background: #FFFFFF; font-size: 12px; }
+  .etile.dragover { border: 2px solid var(--accent); padding: 3px; }
+  .etile.changed { border-color: var(--accent); }
+  .etile .imgbox { height: 150px; display: flex; align-items: center; justify-content: center; background: var(--sub); overflow: hidden; }
+  .etile img { max-width: 100%; max-height: 145px; }
+  .etile .ph { padding: 8px; text-align: center; color: var(--navy); border: 1px dashed var(--navy); }
+  .etile .ops { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 3px; }
+  .etile .ops button { font-size: 11px; padding: 1px 4px; border: 1px solid #A6A6A6; background: #FFFFFF; cursor: pointer; }
+  .etile .ops button:hover { border-color: var(--accent); color: var(--accent); }
+  .note { font-size: 12px; color: #595959; }
+  code, .mono { font-family: "Cascadia Code", Consolas, monospace; }
+  pre.cmd { background: var(--sub); border: 1px solid var(--line); padding: 8px; font-family: "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }
+  @media print { nav, .toolbar, #detail { display: none !important; } section { display: block !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>書籍スキャン品質検査報告</h1>
+  <div class="file" id="fileinfo"></div>
+  <div class="summary" id="summary"></div>
+  <nav id="tabs">
+    <button data-tab="grid" class="active">ページ一覧</button>
+    <button data-tab="issues">指摘事項</button>
+    <button data-tab="pagenum">ノンブル解析</button>
+    <button data-tab="edit">修正(編集プラン)</button>
+    <button data-tab="about">検査条件</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-grid" class="active">
+    <div class="toolbar">
+      <label>表示: <select id="f-sev">
+        <option value="all">全ページ</option>
+        <option value="confirmed">確定した不備のあるページ</option>
+        <option value="review">確定+要確認のあるページ</option>
+        <option value="any">何らかの指摘があるページ</option>
+      </select></label>
+      <label>種別: <select id="f-cat"><option value="">すべて</option></select></label>
+      <label>PDFページへ: <input id="f-jump" type="number" min="1" style="width:80px"></label>
+      <span class="legend"><span class="sev-confirmed">■ 実線枠=確定した不備</span><span class="sev-review">■ 破線枠=要目視確認</span><span class="sev-info">参考は枠なし</span></span>
+      <span id="f-count" class="note"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="tab-issues"><div id="issues"></div></section>
+  <section id="tab-pagenum"><div id="pagenum"></div></section>
+
+  <section id="tab-edit">
+    <div class="toolbar">
+      <button class="btn" id="e-sugg-c">確定した提案を適用</button>
+      <button class="btn" id="e-sugg-r">要確認の提案も適用</button>
+      <button class="btn" id="e-undo">元に戻す</button>
+      <button class="btn" id="e-reset">原本の並びに戻す</button>
+      <label>サイズ統一: <select id="e-size">
+        <option value="">しない</option><option value="majority">多数派サイズ</option>
+        <option value="A4">A4</option><option value="A5">A5</option><option value="B5">B5</option><option value="B6">B6</option>
+        <option value="四六判">四六判</option><option value="菊判">菊判</option><option value="新書">新書</option><option value="文庫">文庫</option>
+      </select></label>
+      <button class="btn primary" id="e-save">編集プランを保存(JSON)</button>
+    </div>
+    <div class="toolbar">
+      <b>差し替え・挿入</b>
+      <label>位置 <input id="r-pos" type="number" min="0" style="width:70px"></label>
+      <label>差し替え元PDFのパス <input id="r-path" type="text" style="width:320px" placeholder="例: C:\scan\rescan_p12.pdf"></label>
+      <label>そのページ <input id="r-page" type="number" min="1" value="1" style="width:60px"></label>
+      <button class="btn" id="r-replace">位置のページを差し替え</button>
+      <button class="btn" id="r-insert">位置の後ろに挿入</button>
+      <span class="note">位置 0 で先頭に挿入</span>
+    </div>
+    <p class="note">ページをドラッグして並べ替えできます。編集は原本に影響しません。保存した編集プランを次のコマンドで適用すると、新しい PDF と修正履歴が作られます。</p>
+    <pre class="cmd" id="e-cmd"></pre>
+    <div id="e-msg" class="note" style="color:#0070C0"></div>
+    <div id="e-stat" class="note"></div>
+    <div class="egrid" id="egrid"></div>
+  </section>
+
+  <section id="tab-about"><div id="about"></div></section>
+</main>
+
+<div id="detail">
+  <div class="left"><div class="imgwrap"><img id="d-img" alt=""><svg id="d-svg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg></div></div>
+  <div class="right">
+    <div style="display:flex; gap:6px; margin-bottom:8px">
+      <button class="btn" id="d-prev">← 前</button><button class="btn" id="d-next">次 →</button>
+      <button class="btn" id="d-close" style="margin-left:auto">閉じる(Esc)</button>
+    </div>
+    <h3 id="d-title"></h3>
+    <div id="d-issues"></div>
+    <table class="kv" id="d-kv"></table>
+    <div class="note">テキスト層(先頭部分)</div>
+    <div class="textex" id="d-text"></div>
+    <p class="note">赤枠: 大きな黒い領域 / 青破線: 内容の範囲(余白の計測結果)</p>
+  </div>
+</div>
+
+<script id="bsqi-data" type="application/json">/*__BSQI_DATA__*/null</script>
+<script>
+"use strict";
+const R = JSON.parse(document.getElementById("bsqi-data").textContent);
+const N = R.pages.length;
+const SEV_ORDER = { confirmed: 0, review: 1, info: 2 };
+const SEV_LABEL = { confirmed: "確定", review: "要確認", info: "参考" };
+const pad = n => String(n).padStart(4, "0");
+const thumb = i => "pages/t" + pad(i) + ".jpg";
+const preview = i => "pages/p" + pad(i) + ".jpg";
+const el = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+};
+
+// ---- 集計 ----
+const byPage = Array.from({ length: N + 1 }, () => []);
+for (const it of R.issues) for (const p of it.pages) if (p >= 1 && p <= N) byPage[p].push(it);
+const worst = i => byPage[i].reduce((w, it) => Math.min(w, SEV_ORDER[it.severity]), 9);
+const sevName = w => w === 0 ? "confirmed" : w === 1 ? "review" : w === 2 ? "info" : "";
+const pnLabel = p => {
+  if (p.pagenum != null) return "p." + p.pagenum;
+  if (p.pagenum_roman != null) return "p." + toRoman(p.pagenum_roman);
+  if (p.pagenum_inferred != null) return "(推定 p." + p.pagenum_inferred + ")";
+  return "";
+};
+function toRoman(v) {
+  const t = [[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]]; let s = "";
+  for (const [n, r] of t) while (v >= n) { s += r; v -= n; } return s;
+}
+
+// ---- ヘッダ ----
+const D = R.document;
+document.getElementById("fileinfo").textContent =
+  D.file_name + " / " + D.page_count + " ページ / SHA-256 " + D.sha256.slice(0, 16) + "… / 検査 " + R.inspected_at;
+const cnt = { confirmed: 0, review: 0, info: 0 };
+R.issues.forEach(i => cnt[i.severity]++);
+const sum = document.getElementById("summary");
+sum.append(el("div", null, "総ページ", el("b", { text: String(N) })),
+  el("div", { class: "sev-confirmed" }, "確定した不備", el("b", { text: String(cnt.confirmed) })),
+  el("div", { class: "sev-review" }, "要目視確認", el("b", { text: String(cnt.review) })),
+  el("div", { class: "sev-info" }, "参考", el("b", { text: String(cnt.info) })));
+
+// ---- タブ ----
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("active", s.id === "tab-" + b.dataset.tab));
+  if (b.dataset.tab === "edit") renderEdit();
+}));
+
+// ---- ページ一覧 ----
+const catSel = document.getElementById("f-cat");
+[...new Map(R.issues.map(i => [i.category, i.category_label])).entries()].forEach(([k, v]) =>
+  catSel.append(el("option", { value: k, text: v })));
+function renderGrid() {
+  const sev = document.getElementById("f-sev").value, cat = catSel.value;
+  const g = document.getElementById("grid"); g.replaceChildren();
+  let shown = 0;
+  for (let i = 1; i <= N; i++) {
+    const p = R.pages[i - 1];
+    const its = byPage[i].filter(it => !cat || it.category === cat);
+    const w = its.reduce((w, it) => Math.min(w, SEV_ORDER[it.severity]), 9);
+    if (sev === "confirmed" && w > 0) continue;
+    if (sev === "review" && w > 1) continue;
+    if (sev === "any" && w > 2) continue;
+    if (cat && !its.length) continue;
+    shown++;
+    const cls = sevName(w);
+    const tags = el("div", { class: "tags" });
+    const seen = new Set();
+    its.sort((a, b) => SEV_ORDER[a.severity] - SEV_ORDER[b.severity]).forEach(it => {
+      const key = it.severity + it.category_label; if (seen.has(key)) return; seen.add(key);
+      tags.append(el("span", { class: "tag " + it.severity, text: SEV_LABEL[it.severity] + " " + it.category_label }));
+    });
+    const t = el("div", { class: "tile " + (cls === "info" ? "" : cls), id: "tile-" + i, onclick: () => openDetail(i) },
+      el("div", { class: "imgbox" }, el("img", { src: thumb(i), loading: "lazy", alt: "PDF " + i + " ページ" })),
+      el("div", { class: "cap" }, el("span", { text: "PDF " + i }), el("span", { class: "pn", text: pnLabel(p) })),
+      tags);
+    if (cls === "confirmed" || cls === "review") t.append(el("div", { class: "flagbar " + cls, text: SEV_LABEL[cls] }));
+    g.append(t);
+  }
+  document.getElementById("f-count").textContent = shown + " / " + N + " ページを表示";
+}
+document.getElementById("f-sev").addEventListener("change", renderGrid);
+catSel.addEventListener("change", renderGrid);
+document.getElementById("f-jump").addEventListener("change", e => {
+  const v = parseInt(e.target.value, 10); if (v >= 1 && v <= N) openDetail(v);
+});
+renderGrid();
+
+// ---- 詳細パネル ----
+let cur = 0;
+function openDetail(i) {
+  cur = i; const p = R.pages[i - 1];
+  document.getElementById("detail").classList.add("open");
+  document.getElementById("d-img").src = preview(i);
+  document.getElementById("d-title").textContent = "PDF " + i + " ページ " + pnLabel(p);
+  const di = document.getElementById("d-issues"); di.replaceChildren();
+  if (!byPage[i].length) di.append(el("p", { class: "note", text: "指摘事項はありません。" }));
+  byPage[i].forEach(it => di.append(el("div", { class: "issue " + it.severity },
+    el("div", { class: "t sev-" + it.severity, text: "[" + it.severity_label + "] " + it.category_label + ": " + it.title + "(" + it.id + ")" }),
+    el("div", { text: it.detail }))));
+  const kv = document.getElementById("d-kv"); kv.replaceChildren();
+  const row = (k, v) => kv.append(el("tr", null, el("td", { text: k }), el("td", { text: v == null ? "-" : String(v) })));
+  row("サイズ", p.width_mm + " × " + p.height_mm + " mm(" + (p.orientation === "portrait" ? "縦長" : p.orientation === "landscape" ? "横長" : "正方形") + "、回転属性 " + p.rotation_attr + "°)");
+  row("実効解像度", p.dpi ? Math.round(p.dpi) + " dpi" + (p.image_px ? "(" + p.image_px.join("×") + " px)" : "") : "画像なし");
+  row("OCR 文字数", p.text_chars);
+  row("印字率", (p.ink_ratio * 100).toFixed(2) + " %" + (p.is_blank ? "(白紙)" : ""));
+  row("検出ノンブル", p.pagenum != null ? p.pagenum + "(" + (p.pagenum_status === "consistent" ? "連続" : p.pagenum_status || "") + ")" : "なし");
+  row("推定ノンブル", p.pagenum_inferred);
+  row("傾き", p.skew_deg != null ? p.skew_deg + "°(信頼度 " + p.skew_conf + ")" : "-");
+  row("余白 左/右/上/下", p.margins ? ["left","right","top","bottom"].map(k => (p.margins[k] * 100).toFixed(1) + "%").join(" / ") : "-");
+  row("向き判定スコア 0/90/180/270°", p.orient_scores ? [0, 90, 180, 270].map(a => p.orient_scores[a]).join(" / ") : "-(対象外)");
+  document.getElementById("d-text").textContent = p.text_excerpt || "(テキスト層なし)";
+  const svg = document.getElementById("d-svg"); svg.replaceChildren();
+  const NS = "http://www.w3.org/2000/svg";
+  const rect = (x0, y0, x1, y1, color, dash) => {
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", x0); r.setAttribute("y", y0); r.setAttribute("width", x1 - x0); r.setAttribute("height", y1 - y0);
+    r.setAttribute("fill", "none"); r.setAttribute("stroke", color); r.setAttribute("stroke-width", "0.004");
+    if (dash) r.setAttribute("stroke-dasharray", "0.01 0.006");
+    svg.append(r);
+  };
+  if (p.margins) rect(p.margins.left, p.margins.top, 1 - p.margins.right, 1 - p.margins.bottom, "#0070C0", true);
+  (p.black_regions || []).forEach(b => rect(b.bbox[0], b.bbox[1], b.bbox[2], b.bbox[3], "#C00000", false));
+}
+const closeDetail = () => document.getElementById("detail").classList.remove("open");
+document.getElementById("d-close").addEventListener("click", closeDetail);
+document.getElementById("d-prev").addEventListener("click", () => cur > 1 && openDetail(cur - 1));
+document.getElementById("d-next").addEventListener("click", () => cur < N && openDetail(cur + 1));
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("detail").classList.contains("open")) return;
+  if (e.key === "Escape") closeDetail();
+  if (e.key === "ArrowLeft" && cur > 1) openDetail(cur - 1);
+  if (e.key === "ArrowRight" && cur < N) openDetail(cur + 1);
+});
+
+// ---- 指摘事項 ----
+(function renderIssues() {
+  const root = document.getElementById("issues");
+  [["confirmed", "確定した不備", "計測値または複数の根拠から不備と判断したもの。修正または再スキャンが必要です。"],
+   ["review", "要目視確認", "扉・白紙・図版・折込など意図的な構成と区別できないもの。該当ページを目視で確認してください。"],
+   ["info", "参考情報", "書籍の構成として想定される事象。通常は対応不要です。"]].forEach(([sev, title, desc]) => {
+    const items = R.issues.filter(i => i.severity === sev);
+    root.append(el("h2", { text: title + "(" + items.length + " 件)" }), el("p", { class: "note", text: desc }));
+    if (!items.length) { root.append(el("p", { text: "該当なし" })); return; }
+    const tb = el("tbody");
+    items.forEach(it => {
+      const pc = el("td");
+      if (!it.pages.length) pc.textContent = "文書全体";
+      it.pages.slice(0, 8).forEach(p => pc.append(el("a", { class: "pg", text: String(p), onclick: () => openDetail(p) })));
+      if (it.pages.length > 8) pc.append("…");
+      tb.append(el("tr", null, el("td", { text: it.id }), el("td", { text: it.category_label }), pc,
+        el("td", { text: it.title }), el("td", { text: it.detail })));
+    });
+    root.append(el("table", null, el("thead", null, el("tr", null, ...["ID", "種別", "PDFページ", "内容", "詳細"].map(h => el("th", { text: h })))), tb));
+  });
+})();
+
+// ---- ノンブル ----
+(function renderPagenum() {
+  const root = document.getElementById("pagenum");
+  root.append(el("p", { class: "note", text: "同じオフセット(印刷頁 − PDFページ)が続く区間です。○は根拠とした区間。区間の切れ目が欠落・過剰・順序不整合の候補です。" }));
+  for (const [kind, s] of Object.entries(R.pagenum)) {
+    root.append(el("h2", { text: (kind === "arabic" ? "アラビア数字" : "ローマ数字(前付)") + "(検出 " + s.detected + " ページ)" }));
+    const tb = el("tbody");
+    s.runs.forEach(r => {
+      const a = el("td"); a.append(el("a", { class: "pg", text: String(r.start_index), onclick: () => openDetail(r.start_index) }), "〜",
+        el("a", { class: "pg", text: String(r.end_index), onclick: () => openDetail(r.end_index) }));
+      tb.append(el("tr", null, a, el("td", { text: r.start_value + "〜" + r.end_value }),
+        el("td", { class: "num", text: String(r.offset - 1) }), el("td", { class: "num", text: String(r.end_index - r.start_index + 1) }),
+        el("td", { text: r.stable ? "○" : "-" })));
+    });
+    root.append(el("table", null, el("thead", null, el("tr", null, ...["PDFページ", "印刷頁", "オフセット", "ページ数", "根拠"].map(h => el("th", { text: h })))), tb));
+  }
+})();
+
+// ---- 検査条件 ----
+(function renderAbout() {
+  const root = document.getElementById("about");
+  root.append(el("h2", { text: "文書情報" }));
+  const t1 = el("tbody");
+  [["ファイル", D.path], ["SHA-256", D.sha256], ["ページ数", D.page_count], ["ファイルサイズ", (D.file_size / 1048576).toFixed(1) + " MB"],
+   ["しおり(目次)項目", D.toc_entries], ["Tesseract", R.tesseract ? "使用" : "未使用(ノンブルOCR・向き推定は無効)"],
+   ["所要時間", R.elapsed_sec + " 秒"], ["ツール", "Book Scan Quality Inspector " + R.tool_version]]
+    .forEach(([k, v]) => t1.append(el("tr", null, el("td", { text: k }), el("td", { text: String(v) }))));
+  root.append(el("table", { class: "kv" }, t1), el("h2", { text: "しきい値" }));
+  const t2 = el("tbody");
+  Object.entries(R.config).forEach(([k, v]) => t2.append(el("tr", null, el("td", { class: "mono", text: k }), el("td", { text: String(v) }))));
+  root.append(el("table", { class: "kv" }, t2));
+})();
+
+// ---- 編集プラン ----
+const identity = () => R.pages.map(p => ({ src: "orig", page: p.index, rotate: 0 }));
+const plan = {
+  schema: "bsqi-plan/1", created: null, tool_version: R.tool_version,
+  sources: { orig: { path: D.path, sha256: D.sha256, pages: N } },
+  pages: identity(), unify_size: null, log: []
+};
+const undo = [];
+const snapshot = () => { undo.push(JSON.stringify({ pages: plan.pages, unify_size: plan.unify_size, log: plan.log, sources: plan.sources })); if (undo.length > 100) undo.shift(); };
+const now = () => new Date().toISOString();
+const logOp = (op, body) => plan.log.push(Object.assign({ time: now(), op: op, reason: "報告書HTMLで編集" }, body));
+const isIdentity = () => plan.pages.length === N && plan.pages.every((e, k) => e.src === "orig" && e.page === k + 1);
+
+function applySuggestions(levels) {
+  if (!isIdentity()) { alertNote("提案の一括適用は、原本の並びのときだけ行えます。「原本の並びに戻す」を押してから実行してください。"); return; }
+  snapshot();
+  const keys = {}; R.pages.forEach(p => keys[p.index] = p.index);
+  const del = new Set(), rot = {}, applied = [];
+  R.issues.forEach(it => {
+    const s = it.suggestion; if (!s || !levels.includes(it.severity)) return;
+    if (s.action === "move") { keys[s.page] = s.key; applied.push(it.id); }
+    else if (s.action === "delete" && it.category === "duplicate") { del.add(s.page); applied.push(it.id); }
+    else if (s.action === "rotate" && it.category === "orientation" && s.angle != null) { rot[s.page] = s.angle; applied.push(it.id); }
+  });
+  const order = Object.keys(keys).map(Number).sort((a, b) => keys[a] - keys[b] || a - b);
+  plan.pages = order.filter(p => !del.has(p)).map(p => ({ src: "orig", page: p, rotate: (rot[p] || 0) % 360 }));
+  logOp("apply_suggestions", { levels: levels, items: applied });
+  alertNote(applied.length + " 件の提案を適用しました(" + applied.join(", ") + ")。");
+  renderEdit();
+}
+function alertNote(msg) { document.getElementById("e-msg").textContent = msg; }
+document.getElementById("e-sugg-c").addEventListener("click", () => applySuggestions(["confirmed"]));
+document.getElementById("e-sugg-r").addEventListener("click", () => applySuggestions(["confirmed", "review"]));
+document.getElementById("e-undo").addEventListener("click", () => {
+  if (!undo.length) return; Object.assign(plan, JSON.parse(undo.pop()));
+  document.getElementById("e-size").value = plan.unify_size ? plan.unify_size.mode : ""; renderEdit();
+});
+document.getElementById("e-reset").addEventListener("click", () => { snapshot(); plan.pages = identity(); logOp("reset", {}); renderEdit(); });
+const PRESET = { A4: [210, 297], A5: [148, 210], B5: [182, 257], B6: [128, 182], "四六判": [127, 188], "菊判": [150, 220], "新書": [103, 182], "文庫": [105, 148] };
+document.getElementById("e-size").addEventListener("change", e => {
+  snapshot(); const v = e.target.value;
+  plan.unify_size = !v ? null : v === "majority" ? { mode: "majority" } : { mode: v, width_mm: PRESET[v][0], height_mm: PRESET[v][1] };
+  logOp("unify_size", { spec: plan.unify_size }); renderEdit();
+});
+function sourceAlias(path) {
+  for (const [a, s] of Object.entries(plan.sources)) if (s.path === path) return a;
+  const a = "s" + Object.keys(plan.sources).length; plan.sources[a] = { path: path, sha256: null, pages: null }; return a;
+}
+function replaceOrInsert(insert) {
+  const pos = parseInt(document.getElementById("r-pos").value, 10);
+  const path = document.getElementById("r-path").value.trim();
+  const pg = parseInt(document.getElementById("r-page").value, 10);
+  if (!path || !(pg >= 1)) { alertNote("差し替え元PDFのパスとページを入力してください。"); return; }
+  if (insert ? !(pos >= 0 && pos <= plan.pages.length) : !(pos >= 1 && pos <= plan.pages.length)) { alertNote("位置が範囲外です。"); return; }
+  snapshot(); const a = sourceAlias(path);
+  if (insert) { const item = { src: a, page: pg, rotate: 0 }; plan.pages.splice(pos, 0, item); logOp("insert", { after: pos, page: item }); }
+  else { const old = plan.pages[pos - 1]; plan.pages[pos - 1] = { src: a, page: pg, rotate: 0, replaces: { src: old.src, page: old.page } };
+         logOp("replace", { pos: pos, old: old, new: plan.pages[pos - 1] }); }
+  renderEdit();
+}
+document.getElementById("r-replace").addEventListener("click", () => replaceOrInsert(false));
+document.getElementById("r-insert").addEventListener("click", () => replaceOrInsert(true));
+document.getElementById("e-save").addEventListener("click", () => {
+  plan.created = now();
+  const blob = new Blob([JSON.stringify(plan, null, 2)], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: D.file_name.replace(/\.pdf$/i, "") + "_plan.json" });
+  document.body.append(a); a.click(); a.remove();
+});
+
+let dragFrom = null;
+function renderEdit() {
+  const stem = D.file_name.replace(/\.pdf$/i, "");
+  document.getElementById("e-cmd").textContent = "bsqi apply " + stem + "_plan.json -o " + stem + "_fixed.pdf --reinspect";
+  const g = document.getElementById("egrid"); g.replaceChildren();
+  const used = new Set(plan.pages.filter(e => e.src === "orig").map(e => e.page));
+  const removed = R.pages.map(p => p.index).filter(i => !used.has(i));
+  const st = [plan.pages.length + " ページ(原本 " + N + ")"];
+  if (removed.length) st.push("除外: " + removed.join(", "));
+  if (plan.unify_size) st.push("サイズ統一: " + (plan.unify_size.mode === "majority" ? "多数派" : plan.unify_size.mode));
+  document.getElementById("e-stat").textContent = st.join(" / ");
+  const inOrder = lisSet(plan.pages.map(e => e.src === "orig" ? e.page : -1));
+  plan.pages.forEach((e, k) => {
+    const pos = k + 1;
+    const changed = e.src !== "orig" || e.rotate || !inOrder.has(k);
+    let img;
+    if (e.src === "orig") {
+      img = el("img", { src: thumb(e.page), loading: "lazy", alt: "" });
+      if (e.rotate) img.style.transform = "rotate(" + e.rotate + "deg)";
+    } else img = el("div", { class: "ph", text: (e.replaces ? "差し替え" : "挿入") + "\n" + plan.sources[e.src].path.split(/[\\/]/).pop() + " p." + e.page });
+    const mv = el("input", { type: "number", min: "1", max: String(plan.pages.length), style: "width:48px", title: "移動先の位置" });
+    const t = el("div", { class: "etile" + (changed ? " changed" : ""), draggable: "true" },
+      el("div", { class: "imgbox" }, img),
+      el("div", { class: "cap" }, el("b", { text: "位置 " + pos }),
+        el("span", { text: e.src === "orig" ? "原本 " + e.page + (e.rotate ? " ↻" + e.rotate + "°" : "") : e.src + " " + e.page })),
+      el("div", { class: "ops" },
+        el("button", { text: "左90°", onclick: () => rot(k, 270) }),
+        el("button", { text: "右90°", onclick: () => rot(k, 90) }),
+        el("button", { text: "180°", onclick: () => rot(k, 180) }),
+        el("button", { text: "削除", onclick: () => { snapshot(); const it = plan.pages.splice(k, 1)[0]; logOp("delete", { pos: pos, page: it }); renderEdit(); } }),
+        mv, el("button", { text: "移動", onclick: () => moveTo(k, parseInt(mv.value, 10)) })));
+    t.addEventListener("dragstart", () => { dragFrom = k; });
+    t.addEventListener("dragover", ev => { ev.preventDefault(); t.classList.add("dragover"); });
+    t.addEventListener("dragleave", () => t.classList.remove("dragover"));
+    t.addEventListener("drop", ev => { ev.preventDefault(); t.classList.remove("dragover"); if (dragFrom !== null && dragFrom !== k) moveTo(dragFrom, k + 1); dragFrom = null; });
+    g.append(t);
+  });
+}
+// 相対順序が保たれているページ(最長増加部分列)の位置集合。それ以外を「移動した」と表示する
+function lisSet(seq) {
+  const tails = [], tailIdx = [], prev = new Array(seq.length).fill(-1);
+  seq.forEach((v, i) => {
+    if (v < 0) return;
+    let lo = 0, hi = tails.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (tails[m] < v) lo = m + 1; else hi = m; }
+    tails[lo] = v; tailIdx[lo] = i; prev[i] = lo > 0 ? tailIdx[lo - 1] : -1;
+  });
+  const keep = new Set(); let k = tailIdx.length ? tailIdx[tailIdx.length - 1] : -1;
+  while (k >= 0) { keep.add(k); k = prev[k]; }
+  return keep;
+}
+function rot(k, a) { snapshot(); plan.pages[k].rotate = ((plan.pages[k].rotate || 0) + a) % 360; logOp("rotate", { pos: k + 1, angle: a, page: plan.pages[k] }); renderEdit(); }
+function moveTo(k, to) {
+  if (!(to >= 1 && to <= plan.pages.length)) { alertNote("移動先が範囲外です。"); return; }
+  snapshot(); const it = plan.pages.splice(k, 1)[0]; plan.pages.splice(to - 1, 0, it);
+  logOp("move", { from: k + 1, to: to, page: it }); renderEdit();
+}
+</script>
+</body>
+</html>
