@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=7
+# サンプルPDF生成用 (samples/generate_samples.py)
+reportlab>=4
+pillow>=9
