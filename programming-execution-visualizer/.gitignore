@@ -1,0 +1,5 @@
+data/
+__pycache__/
+*.pyc
+tests/e2e/screenshots/
+node_modules/
