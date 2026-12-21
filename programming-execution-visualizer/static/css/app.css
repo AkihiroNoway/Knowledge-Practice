@@ -138,7 +138,7 @@ select, input[type="search"], input[type="text"] {
 .list-tools input[type="search"] { width: 100%; }
 .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .filter-row select { width: 100%; min-width: 0; }
-.item-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.item-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; }
 .item-list li {
   padding: 7px 10px; border-bottom: 1px solid var(--border); cursor: pointer; display: grid;
   grid-template-columns: 1fr auto; gap: 2px 6px;
@@ -341,7 +341,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .35); }
 }
 @media (max-width: 1100px) {
   .layout, .layout.no-sidebar { grid-template-columns: 1fr; }
-  .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 46vh; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); height: min(46vh, 520px); }
   .layout.no-sidebar .sidebar { display: none; }
   .state-column { border-left: none; border-top: 1px solid var(--border); }
   .btn { min-height: 40px; }

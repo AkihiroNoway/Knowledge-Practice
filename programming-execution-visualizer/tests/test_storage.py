@@ -118,6 +118,15 @@ class TestStorage(unittest.TestCase):
                          "snippets": [{"id": "x1", "title": "t", "code": "c", "origin": "sample"}]})
         self.assertEqual(data["snippets"][0]["origin"], "user")
 
+    def test_bundled_sample_userdata_is_importable(self):
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sample-data",
+                            "sample-userdata.json")
+        with open(path, encoding="utf-8") as fp:
+            res = self.store.import_data(json.load(fp), "merge")
+        self.assertEqual(res["snippets"], 2)
+        titles = [s["title"] for s in self.store.snapshot()["snippets"]]
+        self.assertTrue(all(t.startswith("【サンプル】") for t in titles))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,7 +50,11 @@ async function init() {
   selectTab(state.tab, false);
   const item = saved ? findItem(saved.kind, saved.id) : null;
   if (item) openItem(saved.kind, item, { restore: true });
-  else if (state.content.samples.length) openItem("samples", state.content.samples[0]);
+  else if (state.content.samples.length) {
+    // 前回の項目が見つからない(削除済みなど)場合はサンプルの先頭を開く
+    selectTab("samples", false);
+    openItem("samples", state.content.samples[0]);
+  }
 }
 
 function buildRegistered() {
@@ -251,7 +255,13 @@ function openItem(kind, item, { restore = false } = {}) {
   setView(kind === "exercises" || kind === "snippets" ? "edit" : "view");
   updateCodeState(draft && restore ? "前回の編集内容を復元しました" : draft ? "編集中の下書きを復元しました" : "");
   renderList();
-  if (kind !== "snippets") api.progress(item.id, "viewed").then((p) => { state.user.progress[item.id] = p; }).catch(() => {});
+  if (kind !== "snippets") {
+    api.progress(item.id, "viewed").then((p) => {
+      // 回答の結果が先に届いている場合は上書きしない(通信の到着順は保証されないため)
+      const cur = state.user.progress[item.id];
+      if (!cur || !cur.status || cur.status === "viewed") state.user.progress[item.id] = p;
+    }).catch(() => {});
+  }
 }
 
 function updateCodeState(message) {
@@ -367,14 +377,8 @@ async function runCode() {
     const trace = await api.run($("#language-select").value, code, $("#stdin").value);
     state.trace = trace;
     state.step = 0;
-    if (trace.steps.length) {
-      setView("view");
-      renderStep();
-    } else {
-      setView("view");
-      renderStep();
-    }
-    renderError();
+    setView("view");
+    renderStep();
   } catch (e) {
     showToast(e.message, true);
   } finally {
@@ -407,6 +411,8 @@ function renderStep() {
     state.trace = trace;
     renderCodeView();
     renderError();
+    updateStepButtons();
+    clear($("#output")).append(h("span", { class: "muted", text: "(実行されませんでした)" }));
     return;
   }
   const step = steps[state.step];
@@ -749,6 +755,7 @@ async function deleteSnippet() {
   if (!item) return;
   if (!item.id) {
     state.current = null;
+    selectTab("samples", false);
     return state.content.samples.length && openItem("samples", state.content.samples[0]);
   }
   if (!(await confirmDialog(`マイコード「${item.title}」を削除しますか?削除前に自動でバックアップを作成します(データ管理から復元できます)。`))) return;
@@ -760,7 +767,10 @@ async function deleteSnippet() {
     renderList();
     showToast("削除しました。");
     if (state.user.snippets.length) openItem("snippets", state.user.snippets[0]);
-    else if (state.content.samples.length) openItem("samples", state.content.samples[0]);
+    else if (state.content.samples.length) {
+      selectTab("samples", false);
+      openItem("samples", state.content.samples[0]);
+    }
   } catch (e) {
     showToast(e.message, true);
   }

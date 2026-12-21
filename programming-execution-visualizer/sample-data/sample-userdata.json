@@ -1,0 +1,41 @@
+{
+  "schema": "pev-userdata",
+  "version": 1,
+  "_note": "サンプルデータ: インポート機能の確認用です。実際の学習記録ではありません。",
+  "snippets": [
+    {
+      "id": "u-sample000001",
+      "origin": "user",
+      "title": "【サンプル】税込価格の計算",
+      "language": "python",
+      "code": "price = 1200\nrate = 0.1\ntotal = int(price * (1 + rate))\nprint(total)\n",
+      "stdin": "",
+      "tags": [
+        "サンプル"
+      ],
+      "created": "2026-12-01T09:00:00+09:00",
+      "updated": "2026-12-01T09:00:00+09:00"
+    },
+    {
+      "id": "u-sample000002",
+      "origin": "user",
+      "title": "【サンプル】リストの平均",
+      "language": "python",
+      "code": "scores = [70, 85, 90]\navg = sum(scores) / len(scores)\nprint(round(avg, 1))\n",
+      "stdin": "",
+      "tags": [
+        "サンプル"
+      ],
+      "created": "2026-12-01T09:05:00+09:00",
+      "updated": "2026-12-01T09:05:00+09:00"
+    }
+  ],
+  "progress": {
+    "q-range-sum": {
+      "status": "correct",
+      "attempts": 1,
+      "updated": "2026-12-01T09:10:00+09:00"
+    }
+  },
+  "settings": {}
+}
