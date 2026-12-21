@@ -349,6 +349,8 @@ def _lookup(a, conn):
     else:
         try:
             recs, url = ndl.search(isbn=a.isbn, title=a.title, creator=a.creator, publisher=a.publisher, cnt=a.cnt)
+        except ndl.NDLError as e:
+            raise ValueError(f"{e} 時間をおいて再実行してください。")
         except OSError as e:
             raise ValueError(f"国立国会図書館サーチに接続できませんでした({e})。書誌情報は手入力してください。")
     print(f"検索: {url}")

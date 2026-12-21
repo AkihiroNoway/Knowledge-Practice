@@ -13,6 +13,7 @@
 import datetime as dt
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -26,6 +27,15 @@ ATTRIBUTION = (
 )
 
 _last_call = 0.0
+
+
+class NDLError(Exception):
+    """APIがエラー応答(<error><code/><message/></error>)を返した場合。
+    例: code=429 は同時アクセス数の上限による制限。時間をおいて再実行する。"""
+
+    def __init__(self, code, message):
+        super().__init__(f"NDLサーチがエラーを返しました(code {code}): {message}")
+        self.code = code
 
 
 def build_url(isbn=None, title=None, creator=None, publisher=None, cnt=10):
@@ -44,7 +54,7 @@ def build_url(isbn=None, title=None, creator=None, publisher=None, cnt=10):
     return ENDPOINT + "?" + urllib.parse.urlencode(params)
 
 
-def fetch(url, timeout=20):
+def fetch(url, timeout=40):
     global _last_call
     wait = MIN_INTERVAL_SEC - (time.monotonic() - _last_call)
     if wait > 0:
@@ -53,6 +63,11 @@ def fetch(url, timeout=20):
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
             return res.read()
+    except urllib.error.HTTPError as e:
+        body = e.read()
+        if body.lstrip().startswith(b"<"):
+            return body  # <error> 応答は parse_opensearch で NDLError に変換する
+        raise
     finally:
         _last_call = time.monotonic()
 
@@ -73,6 +88,10 @@ def parse_opensearch(xml_bytes, retrieved_at=None):
     要素は名前空間に依存せずローカル名で判定する(DC-NDL の dc:/dcterms:/dcndl: 要素)。"""
     retrieved_at = retrieved_at or dt.datetime.now().isoformat(timespec="seconds")
     root = ET.fromstring(xml_bytes)
+    if _local(root.tag) == "error":
+        code = (root.findtext("code") or "").strip()
+        msg = (root.findtext("message") or "").strip()
+        raise NDLError(code, msg)
     records = []
     for item in root.iter():
         if _local(item.tag) != "item":

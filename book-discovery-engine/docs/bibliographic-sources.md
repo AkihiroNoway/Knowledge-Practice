@@ -31,12 +31,13 @@
 | 第三者が作成したデータは提供元ごとの利用条件に従う | 取得元を記録し、利用者が提供元を確認できるようにする |
 | OpenSearch: エンドポイント `https://ndlsearch.ndl.go.jp/api/opensearch`、パラメータ isbn / title / creator / publisher / cnt(既定200、上限500)ほか | `ndl.build_url` で実装。cnt は上限500に丸める |
 
-## 未検証事項
+## 実APIでの動作確認(2026-12-21)
 
-- 開発環境から NDLサーチへの接続がネットワーク設定で許可されていなかったため、実際のAPIレスポンスでの動作は未確認です。
-- 仕様書PDFにはレスポンス(RSS)の item 内の要素一覧が載っていませんでした。そこでパーサーは DC-NDL の要素(dc:title、dc:creator、dc:publisher、dcterms:issued、dc:identifier[xsi:type=dcndl:ISBN]、dc:subject[xsi:type=dcndl:NDC*]、dc:extent)を名前空間に依存せずローカル名で読むようにし、存在しない要素は空欄のままにしています。
-- テスト用の `tests/fixtures/ndl_opensearch_sample.xml` は、この想定に基づいて手作業で作った架空のレスポンスです。実データではありません。
-- 実環境で `python3 -m bde lookup --isbn <ISBN>` を実行し、項目が正しく取れるかを確認してください。取れない項目があれば、レスポンスの XML を保存して `--from-file` で再現できます。
+- `lookup --isbn 978-4-7687-0543-8 --add 1` で、書名・著者・出版社・出版年・ISBN・頁数・NDC・資料URLを取得し、登録できることを確認しました。
+- レスポンスは RSS 2.0 で、item 内に dc:title、dc:creator、dc:publisher、dcterms:issued、dc:identifier[xsi:type=dcndl:ISBN]、dc:subject[xsi:type=dcndl:NDC10 など]、dc:extent が含まれていました。パーサーはこれらを名前空間に依存せず、ローカル名で読みます。
+- 著者は NDL の典拠形(例「中嶋, 慧, 1989-」)のまま保存します。表記を整えたい場合は `update ID -a 著者名` で直してください。
+- 混雑時は `<error><code>429</code>`(同時アクセス数の上限)が返ることがありました。この場合は自動で再試行せず、時間をおいて再実行するよう表示します。応答が遅い場合に備えて、タイムアウトは40秒にしています。
+- `tests/fixtures/ndl_opensearch_sample.xml` は、テスト用に手作業で作った架空のレスポンスです(実データではありません)。
 
 ## openBD
 

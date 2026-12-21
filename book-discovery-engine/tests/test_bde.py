@@ -276,6 +276,13 @@ class TestNDL(unittest.TestCase):
         self.assertIsNone(b.isbn)
         self.assertEqual(b.bib_source, "ndlsearch")
 
+    def test_error_response(self):
+        xml = (b'<?xml version="1.0" encoding="UTF-8"?><error><code>429</code>'
+               b'<message>Too Many Requests</message></error>')
+        with self.assertRaises(ndl.NDLError) as cm:
+            ndl.parse_opensearch(xml)
+        self.assertEqual(cm.exception.code, "429")
+
     def test_build_url(self):
         u = ndl.build_url(isbn="9784000000000", cnt=999)
         self.assertTrue(u.startswith("https://ndlsearch.ndl.go.jp/api/opensearch?"))
