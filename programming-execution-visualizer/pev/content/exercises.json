@@ -1,0 +1,106 @@
+{
+  "schema": "pev-exercises",
+  "version": 1,
+  "language": "python",
+  "items": [
+    {
+      "id": "e-max",
+      "title": "最大値を自分で求める",
+      "category": "繰り返し",
+      "level": 1,
+      "description": "リスト numbers の最大値を、max() を使わずに for 文で求めて出力してください。",
+      "starter": "numbers = [12, 45, 7, 30]\nbiggest = numbers[0]\n# ここに for 文を書く\n\nprint(biggest)\n",
+      "tests": [{"stdin": "", "expected_stdout": "45\n"}],
+      "hints": ["暫定の最大値 biggest と各要素を比べます", "要素の方が大きければ biggest を更新します"],
+      "solution": "numbers = [12, 45, 7, 30]\nbiggest = numbers[0]\nfor n in numbers:\n    if n > biggest:\n        biggest = n\nprint(biggest)\n",
+      "explanation": "最初の要素を暫定の最大値とし、それより大きい要素が見つかるたびに更新します。実行可視化で biggest がいつ更新されるかを確認しましょう。"
+    },
+    {
+      "id": "e-fizzbuzz",
+      "title": "FizzBuzz(1〜15)",
+      "category": "条件分岐",
+      "level": 2,
+      "description": "1 から 15 までの数について、3 の倍数なら Fizz、5 の倍数なら Buzz、両方の倍数なら FizzBuzz、それ以外は数をそのまま1行ずつ出力してください。",
+      "starter": "for i in range(1, 16):\n    # ここに条件分岐を書く\n    print(i)\n",
+      "tests": [{"stdin": "", "expected_stdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"}],
+      "hints": ["15 の倍数の判定を最初に書くのがポイントです", "% は割り算の余りを求めます"],
+      "solution": "for i in range(1, 16):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+      "explanation": "条件は上から順に判定されるため、最も厳しい条件(15 の倍数)を先に書きます。3 の倍数を先に書くと 15 が Fizz になってしまいます。"
+    },
+    {
+      "id": "e-even-filter",
+      "title": "偶数だけの新しいリスト",
+      "category": "リスト",
+      "level": 1,
+      "description": "リスト data から偶数だけを取り出した新しいリスト evens を作り、出力してください。data 自体は変更しないこと。",
+      "starter": "data = [3, 8, 5, 6, 10, 1]\nevens = []\n# ここに処理を書く\n\nprint(evens)\nprint(data)\n",
+      "tests": [{"stdin": "", "expected_stdout": "[8, 6, 10]\n[3, 8, 5, 6, 10, 1]\n"}],
+      "hints": ["n % 2 == 0 なら偶数です", "evens.append(n) で末尾に追加できます"],
+      "solution": "data = [3, 8, 5, 6, 10, 1]\nevens = []\nfor n in data:\n    if n % 2 == 0:\n        evens.append(n)\nprint(evens)\nprint(data)\n",
+      "explanation": "evens と data は別のリスト(別のオブジェクト)です。可視化で、append によって evens だけが変化する様子を確認しましょう。"
+    },
+    {
+      "id": "e-word-count",
+      "title": "単語の出現回数",
+      "category": "辞書",
+      "level": 2,
+      "description": "1行の英文を入力として受け取り、単語ごとの出現回数を辞書で数えて出力してください。",
+      "starter": "line = input()\nwords = line.split()\ncounts = {}\n# ここに処理を書く\n\nprint(counts)\n",
+      "tests": [
+        {"stdin": "red blue red green red\n", "expected_stdout": "{'red': 3, 'blue': 1, 'green': 1}\n"},
+        {"stdin": "a b a\n", "expected_stdout": "{'a': 2, 'b': 1}\n"}
+      ],
+      "hints": ["キーがなければ 1 を登録、あれば 1 を足します", "counts.get(w, 0) + 1 と書く方法もあります"],
+      "solution": "line = input()\nwords = line.split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nprint(counts)\n",
+      "explanation": "get(キー, 既定値) を使うと、キーがない場合も同じ式で処理できます。辞書の要素が追加・更新される順番を可視化で確認しましょう。"
+    },
+    {
+      "id": "e-sum-func",
+      "title": "合計を返す関数",
+      "category": "関数",
+      "level": 1,
+      "description": "リストを受け取り、要素の合計を返す関数 my_sum を完成させてください(sum() は使わない)。",
+      "starter": "def my_sum(values):\n    total = 0\n    # ここに処理を書く\n    return total\n\nprint(my_sum([1, 2, 3]))\nprint(my_sum([]))\n",
+      "tests": [{"stdin": "", "expected_stdout": "6\n0\n"}],
+      "hints": ["for 文で total に足していきます", "空のリストのときは 0 が返ります"],
+      "solution": "def my_sum(values):\n    total = 0\n    for v in values:\n        total += v\n    return total\n\nprint(my_sum([1, 2, 3]))\nprint(my_sum([]))\n",
+      "explanation": "関数を呼ぶたびに新しいフレームが作られ、total はそのフレームの中だけの変数です。2回目の呼び出しでは total が 0 から始まることを確認しましょう。"
+    },
+    {
+      "id": "e-fix-index",
+      "title": "IndexError を修正する",
+      "category": "例外",
+      "level": 2,
+      "description": "次のコードは IndexError で停止します。原因を可視化で確認し、リストの全要素を順に出力するよう修正してください。",
+      "starter": "colors = [\"red\", \"green\", \"blue\"]\ni = 0\nwhile i <= len(colors):\n    print(colors[i])\n    i += 1\n",
+      "tests": [{"stdin": "", "expected_stdout": "red\ngreen\nblue\n"}],
+      "hints": ["最後の要素のインデックスは len(colors) - 1 です", "条件の <= を見直しましょう"],
+      "solution": "colors = [\"red\", \"green\", \"blue\"]\ni = 0\nwhile i < len(colors):\n    print(colors[i])\n    i += 1\n",
+      "explanation": "インデックスは 0 から len - 1 までです。i が 3 になったときに colors[3] を参照して IndexError になっていました。条件を i < len(colors) にします。"
+    },
+    {
+      "id": "e-reverse-copy",
+      "title": "元のリストを壊さずに逆順",
+      "category": "オブジェクトと参照",
+      "level": 2,
+      "description": "original を変更せずに、逆順にしたリスト rev を作って出力してください。",
+      "starter": "original = [1, 2, 3, 4]\nrev = original\nrev.reverse()\nprint(rev)\nprint(original)\n",
+      "tests": [{"stdin": "", "expected_stdout": "[4, 3, 2, 1]\n[1, 2, 3, 4]\n"}],
+      "hints": ["rev = original ではコピーになりません", "original.copy() や original[::-1] を使います"],
+      "solution": "original = [1, 2, 3, 4]\nrev = original.copy()\nrev.reverse()\nprint(rev)\nprint(original)\n",
+      "explanation": "rev = original だと2つの変数が同じリストを指すため、reverse() で original も逆順になります。copy() で別のリストを作ると独立して変更できます。"
+    },
+    {
+      "id": "e-class-counter",
+      "title": "カウンタークラス",
+      "category": "クラス",
+      "level": 3,
+      "description": "count 属性を持つ Counter クラスに、count を1増やす up メソッドを追加し、2つのオブジェクトが独立して数えられることを確認してください。",
+      "starter": "class Counter:\n    def __init__(self):\n        self.count = 0\n    # ここに up メソッドを書く\n\na = Counter()\nb = Counter()\na.up()\na.up()\nb.up()\nprint(a.count, b.count)\n",
+      "tests": [{"stdin": "", "expected_stdout": "2 1\n"}],
+      "hints": ["def up(self): と書きます", "self.count += 1 で自分自身の属性を増やします"],
+      "solution": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def up(self):\n        self.count += 1\n\na = Counter()\nb = Counter()\na.up()\na.up()\nb.up()\nprint(a.count, b.count)\n",
+      "explanation": "a.up() を呼ぶと self は a を、b.up() では self は b を指します。可視化で self がどのオブジェクトを指しているかを確認しましょう。"
+    }
+  ]
+}

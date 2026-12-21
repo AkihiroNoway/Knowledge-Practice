@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pev-token" content="__PEV_TOKEN__">
+<title>Programming Execution Visualizer</title>
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#code-area">コード表示へ移動</a>
+<header class="app-header">
+  <button type="button" class="btn icon-only sidebar-toggle" id="btn-sidebar" aria-controls="sidebar" aria-expanded="true" title="教材一覧の表示/非表示">一覧</button>
+  <h1 class="app-title">Programming Execution Visualizer<span class="app-subtitle">プログラムの実行過程を1ステップずつ確認する</span></h1>
+  <div class="header-tools">
+    <label class="inline-field">言語
+      <select id="language-select" aria-label="プログラミング言語"></select>
+    </label>
+    <span class="mode-label" id="mode-label" title=""></span>
+    <button type="button" class="btn" id="btn-data">データ管理</button>
+    <button type="button" class="btn" id="btn-help" title="使い方とショートカット (?)">ヘルプ</button>
+    <button type="button" class="btn" id="btn-theme" title="ライト/ダーク切替">表示: ライト</button>
+  </div>
+</header>
+
+<div class="layout" id="layout">
+  <!-- 教材一覧 -->
+  <aside class="sidebar" id="sidebar" aria-label="教材一覧">
+    <div class="tabs" role="tablist" aria-label="教材の種類">
+      <button type="button" role="tab" class="tab" data-tab="samples" aria-selected="true">サンプル</button>
+      <button type="button" role="tab" class="tab" data-tab="quizzes" aria-selected="false">予測問題</button>
+      <button type="button" role="tab" class="tab" data-tab="exercises" aria-selected="false">演習</button>
+      <button type="button" role="tab" class="tab" data-tab="snippets" aria-selected="false">マイコード</button>
+    </div>
+    <div class="list-tools">
+      <input type="search" id="search" placeholder="検索 (/ キー)" aria-label="教材を検索">
+      <div class="filter-row">
+        <select id="filter-category" aria-label="カテゴリで絞り込み"><option value="">全カテゴリ</option></select>
+        <select id="filter-level" aria-label="レベルで絞り込み">
+          <option value="">全レベル</option><option value="1">初級</option><option value="2">中級</option><option value="3">上級</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <select id="filter-status" aria-label="学習状況で絞り込み">
+          <option value="">全状況</option><option value="todo">未着手</option><option value="done">正解・合格</option><option value="retry">要復習</option>
+        </select>
+        <select id="sort" aria-label="並べ替え">
+          <option value="default">標準順</option><option value="title">タイトル順</option><option value="level">レベル順</option><option value="updated">更新日順</option>
+        </select>
+      </div>
+      <button type="button" class="btn full" id="btn-new-snippet" hidden>新しいマイコードを作成</button>
+    </div>
+    <ul class="item-list" id="item-list" role="listbox" aria-label="教材"></ul>
+    <p class="list-count" id="list-count" aria-live="polite"></p>
+  </aside>
+
+  <!-- コードと操作 -->
+  <main class="code-column" id="code-area" tabindex="-1">
+    <section class="panel item-header">
+      <div class="item-title-row">
+        <span class="badge" id="item-badge">サンプル</span>
+        <input type="text" id="item-title-input" class="title-input" aria-label="マイコードのタイトル" maxlength="100" hidden>
+        <h2 id="item-title">教材を選択してください</h2>
+      </div>
+      <p class="item-desc" id="item-desc"></p>
+      <ul class="item-points" id="item-points"></ul>
+    </section>
+
+    <section class="panel code-panel">
+      <div class="panel-head">
+        <h3>コード</h3>
+        <span class="code-state" id="code-state"></span>
+        <div class="panel-actions">
+          <button type="button" class="btn primary" id="btn-run" title="実行して可視化 (Ctrl+Enter)">実行して可視化</button>
+          <button type="button" class="btn" id="btn-edit" title="編集に戻る (E)">編集</button>
+          <button type="button" class="btn" id="btn-save" title="マイコードに保存 (Ctrl+S)">保存</button>
+          <button type="button" class="btn" id="btn-duplicate" title="マイコードとして複製">複製</button>
+          <button type="button" class="btn danger" id="btn-delete" hidden>削除</button>
+        </div>
+      </div>
+      <div class="editor-wrap" id="editor-wrap">
+        <pre class="gutter" id="editor-gutter" aria-hidden="true"></pre>
+        <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="コード入力欄" wrap="off"></textarea>
+      </div>
+      <ol class="code-view" id="code-view" hidden aria-label="実行中のコード(行番号をクリックでブレークポイント)"></ol>
+      <div class="legend" id="code-legend">
+        <span><span class="mk mk-cur">→</span> 次に実行する行</span>
+        <span><span class="mk mk-prev">▸</span> 直前に実行した行</span>
+        <span><span class="mk mk-exc">×</span> 例外が発生した行</span>
+        <span><span class="mk mk-bp">●</span> ブレークポイント</span>
+      </div>
+      <details class="stdin-box" id="stdin-box">
+        <summary>標準入力(input() に渡す値。1行に1つ)</summary>
+        <textarea id="stdin" rows="3" spellcheck="false" aria-label="標準入力"></textarea>
+      </details>
+    </section>
+
+    <section class="panel controls-panel" aria-label="ステップ操作">
+      <div class="step-buttons">
+        <button type="button" class="btn" id="btn-first" title="最初へ (Home)" disabled>最初</button>
+        <button type="button" class="btn" id="btn-prev" title="1つ戻る (←)" disabled>◀ 戻る</button>
+        <button type="button" class="btn primary" id="btn-next" title="1つ進む (→)" disabled>進む ▶</button>
+        <button type="button" class="btn" id="btn-last" title="最後へ (End)" disabled>最後</button>
+        <button type="button" class="btn" id="btn-play" title="自動再生/停止 (Space)" disabled>自動再生</button>
+        <button type="button" class="btn" id="btn-bp" title="次のブレークポイントまで進む (B)" disabled>次のBPへ</button>
+        <label class="inline-field">速度
+          <select id="speed" aria-label="自動再生の速度">
+            <option value="1500">遅い</option><option value="800" selected>標準</option><option value="300">速い</option>
+          </select>
+        </label>
+      </div>
+      <div class="step-slider">
+        <input type="range" id="step-range" min="0" max="0" value="0" disabled aria-label="ステップ位置">
+        <span class="step-count" id="step-count" aria-live="polite">未実行</span>
+      </div>
+    </section>
+
+    <section class="panel task-panel" id="task-panel" hidden aria-live="polite"></section>
+  </main>
+
+  <!-- 実行状態 -->
+  <section class="state-column" aria-label="実行状態">
+    <section class="panel explain-panel" id="explain-panel">
+      <div class="panel-head"><h3>解説</h3><span class="event-tag" id="event-tag"></span></div>
+      <div class="explain-body" id="explain-body">
+        <p class="placeholder">「実行して可視化」を押すと、各ステップの解説がここに表示されます。</p>
+      </div>
+    </section>
+
+    <section class="panel error-panel" id="error-panel" hidden role="alert"></section>
+
+    <section class="panel memory-panel">
+      <div class="panel-head">
+        <h3>変数とオブジェクト</h3>
+        <div class="panel-actions">
+          <label class="check"><input type="checkbox" id="opt-arrows" checked> 参照の矢印</label>
+          <label class="check"><input type="checkbox" id="opt-functions" checked> 関数・クラス</label>
+        </div>
+      </div>
+      <div class="stack-line" id="stack-line" aria-label="コールスタック"></div>
+      <div class="memory" id="memory">
+        <div class="memory-col">
+          <h4>フレーム(スコープ)<span class="sub">上: グローバル / 下: 現在</span></h4>
+          <div id="frames"></div>
+        </div>
+        <div class="memory-col">
+          <h4>オブジェクト(ヒープ)<span class="sub">#番号 = オブジェクトの識別番号</span></h4>
+          <div id="heap"></div>
+        </div>
+        <svg class="arrows" id="arrows" aria-hidden="true"></svg>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head"><h3>標準出力</h3><span class="sub" id="output-note"></span></div>
+      <pre class="output" id="output" aria-live="polite"></pre>
+    </section>
+  </section>
+</div>
+
+<!-- データ管理 -->
+<dialog id="dlg-data" aria-labelledby="dlg-data-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="dlg-data-title">データ管理</h2>
+    <p class="note">マイコードと学習記録は、この PC の <code>data/userdata.json</code> に保存されます。同梱のサンプル・問題(サンプルデータ)は別管理で、エクスポートには含まれません。</p>
+    <h3>エクスポート</h3>
+    <p><button type="button" class="btn" id="btn-export">JSON ファイルとして保存</button></p>
+    <h3>インポート</h3>
+    <p><input type="file" id="import-file" accept="application/json,.json" aria-label="インポートするファイル"></p>
+    <p class="radio-row">
+      <label><input type="radio" name="import-mode" value="merge" checked> 統合(既存データを残す)</label>
+      <label><input type="radio" name="import-mode" value="replace"> 置き換え(既存データを入れ替える)</label>
+    </p>
+    <p><button type="button" class="btn" id="btn-import">インポート実行</button> <span class="note">実行前に自動でバックアップを作成します。</span></p>
+    <h3>バックアップと復元</h3>
+    <p><button type="button" class="btn" id="btn-backup">今すぐバックアップ</button> <button type="button" class="btn danger" id="btn-reset-progress">学習記録をリセット</button></p>
+    <table class="backup-table"><thead><tr><th>バックアップ</th><th class="num">サイズ</th><th>操作</th></tr></thead><tbody id="backup-list"></tbody></table>
+    <p class="status-line" id="data-status" aria-live="polite"></p>
+    <div class="dialog-actions"><button class="btn" value="close">閉じる</button></div>
+  </form>
+</dialog>
+
+<!-- ヘルプ -->
+<dialog id="dlg-help" aria-labelledby="dlg-help-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="dlg-help-title">使い方</h2>
+    <ol class="help-steps">
+      <li>左の一覧からサンプル・予測問題・演習を選びます。</li>
+      <li>「実行して可視化」を押すと、プログラムを最後まで実行し、各時点の状態を記録します。</li>
+      <li>「進む」「戻る」で1ステップずつ状態を確認します。右側に解説、変数、オブジェクト、出力が表示されます。</li>
+      <li>行番号をクリックするとブレークポイント(●)を設定でき、「次のBPへ」でその行まで進めます。</li>
+    </ol>
+    <h3>キーボード操作</h3>
+    <table class="key-table">
+      <tbody>
+        <tr><th>→ / ←</th><td>1ステップ進む / 戻る</td></tr>
+        <tr><th>Home / End</th><td>最初 / 最後のステップ</td></tr>
+        <tr><th>Space</th><td>自動再生 / 停止</td></tr>
+        <tr><th>B</th><td>次のブレークポイントまで進む</td></tr>
+        <tr><th>E</th><td>編集に戻る</td></tr>
+        <tr><th>Ctrl + Enter</th><td>実行して可視化</td></tr>
+        <tr><th>Ctrl + S</th><td>マイコードに保存</td></tr>
+        <tr><th>/</th><td>教材の検索欄へ移動</td></tr>
+        <tr><th>↑ / ↓(一覧上)</th><td>教材を選ぶ</td></tr>
+        <tr><th>?</th><td>このヘルプを開く</td></tr>
+        <tr><th>Esc</th><td>ダイアログを閉じる / 再生を止める</td></tr>
+      </tbody>
+    </table>
+    <h3>画面の見方</h3>
+    <ul>
+      <li>フレーム: 関数を呼ぶたびに作られる変数の置き場所(スコープ)です。下にあるほど新しい呼び出しです。</li>
+      <li>オブジェクト: リスト・辞書・クラスのインスタンスなど。変数は「#番号」でオブジェクトを指します(参照)。</li>
+      <li>黄色の強調: 直前のステップで変化した変数や要素です。</li>
+    </ul>
+    <h3>安全のための制限</h3>
+    <p id="help-mode"></p>
+    <p class="note">実行時間・ステップ数・出力量・メモリに上限があり、ファイル・ネットワーク・外部プロセスへのアクセスは拒否されます。完全な隔離を保証するものではないため、既定ではサンプル限定モードで動作します。</p>
+    <div class="dialog-actions"><button class="btn" value="close">閉じる</button></div>
+  </form>
+</dialog>
+
+<!-- 確認 -->
+<dialog id="dlg-confirm" aria-labelledby="dlg-confirm-title">
+  <form method="dialog" class="dialog-body narrow">
+    <h2 id="dlg-confirm-title">確認</h2>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel">キャンセル</button>
+      <button class="btn primary" value="ok" id="confirm-ok">実行する</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

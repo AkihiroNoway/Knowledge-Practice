@@ -1,0 +1,207 @@
+{
+  "schema": "pev-samples",
+  "version": 1,
+  "language": "python",
+  "items": [
+    {
+      "id": "s-variables",
+      "title": "変数と代入の基本",
+      "category": "変数と代入",
+      "level": 1,
+      "description": "変数に値を入れ、計算結果で上書きする流れを確認します。",
+      "points": ["代入は右辺を先に計算してから左辺に入れる", "同じ変数への代入は値の上書き"],
+      "code": "price = 120\ncount = 3\ntotal = price * count\nprint(total)\ntotal = total + 50\nprint(total)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-swap",
+      "title": "2つの変数の値を入れ替える",
+      "category": "変数と代入",
+      "level": 1,
+      "description": "一時変数を使う方法と、Python らしいアンパック代入の2通りを比べます。",
+      "points": ["一時変数 tmp を使うと値を失わずに入れ替えられる", "a, b = b, a は右辺を先にまとめて計算する"],
+      "code": "a = 10\nb = 20\ntmp = a\na = b\nb = tmp\nprint(a, b)\na, b = b, a\nprint(a, b)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-if-grade",
+      "title": "if / elif / else で成績判定",
+      "category": "条件分岐",
+      "level": 1,
+      "description": "上から順に条件を判定し、最初に True になったブロックだけが実行される様子を確認します。",
+      "points": ["条件は上から順に判定される", "一度 True になると残りの elif / else は判定されない"],
+      "code": "scores = [85, 62, 40]\nfor score in scores:\n    if score >= 80:\n        grade = \"A\"\n    elif score >= 60:\n        grade = \"B\"\n    else:\n        grade = \"C\"\n    print(score, grade)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-for-sum",
+      "title": "for 文で合計を求める",
+      "category": "繰り返し",
+      "level": 1,
+      "description": "リストから要素を1つずつ取り出して合計に足していく、最も基本的な繰り返しです。",
+      "points": ["for はリストの要素を先頭から1つずつ変数に入れる", "合計用の変数は繰り返しの前に 0 で用意する"],
+      "code": "numbers = [4, 7, 1, 8]\ntotal = 0\nfor n in numbers:\n    total += n\nprint(\"合計:\", total)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-while-countdown",
+      "title": "while 文とカウントダウン",
+      "category": "繰り返し",
+      "level": 1,
+      "description": "条件が True の間だけ繰り返し、条件が False になった時点で終了する様子を確認します。",
+      "points": ["while は毎回、本体の前に条件を判定する", "条件に使う変数を本体で変化させないと無限ループになる"],
+      "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"発射!\")\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-nested-loop",
+      "title": "二重ループと break",
+      "category": "繰り返し",
+      "level": 2,
+      "description": "外側と内側の繰り返しの回数、break で抜けるのが内側だけであることを確認します。",
+      "points": ["内側のループは外側の1回ごとに最初から実行される", "break は最も内側のループだけを抜ける"],
+      "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        if j > i:\n            break\n        print(i, j)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-function-basic",
+      "title": "関数の呼び出しと戻り値",
+      "category": "関数",
+      "level": 1,
+      "description": "関数を定義した時点では本体は実行されず、呼び出したときに引数を受け取って実行されることを確認します。",
+      "points": ["def は関数の登録で、本体はまだ実行されない", "return の値が呼び出した場所に戻る"],
+      "code": "def area(width, height):\n    result = width * height\n    return result\n\nsmall = area(2, 3)\nlarge = area(5, 4)\nprint(small, large)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-call-stack",
+      "title": "関数から関数を呼ぶ(コールスタック)",
+      "category": "関数",
+      "level": 2,
+      "description": "関数の中から別の関数を呼ぶと、フレームが積み重なり、終わった順に取り除かれる様子を確認します。",
+      "points": ["呼び出すたびにフレームがスタックに積まれる", "最後に呼ばれた関数から先に終わる(後入れ先出し)"],
+      "code": "def tax(price):\n    return price * 10 // 100\n\ndef total_price(price, qty):\n    subtotal = price * qty\n    return subtotal + tax(subtotal)\n\nprint(total_price(300, 2))\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-scope",
+      "title": "ローカル変数とグローバル変数",
+      "category": "スコープ",
+      "level": 2,
+      "description": "関数の中で代入した変数はその関数のローカル変数になり、同じ名前のグローバル変数とは別物であることを確認します。",
+      "points": ["関数内で代入した変数はローカル変数", "global 宣言をするとグローバル変数を書き換えられる"],
+      "code": "count = 0\n\ndef local_only():\n    count = 100\n    print(\"関数内:\", count)\n\ndef increment():\n    global count\n    count += 1\n\nlocal_only()\nprint(\"関数外:\", count)\nincrement()\nincrement()\nprint(\"関数外:\", count)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-closure",
+      "title": "関数の中の関数(クロージャ)",
+      "category": "スコープ",
+      "level": 3,
+      "description": "内側の関数が外側の関数の変数を覚えている様子を確認します。",
+      "points": ["内側の関数は外側の変数を参照できる", "nonlocal で外側の変数を書き換えられる"],
+      "code": "def make_counter():\n    n = 0\n    def counter():\n        nonlocal n\n        n += 1\n        return n\n    return counter\n\nc = make_counter()\nprint(c())\nprint(c())\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-list-ops",
+      "title": "リストの追加・変更・削除",
+      "category": "リスト",
+      "level": 1,
+      "description": "append・インデックス代入・pop でリストがどう変わるかを確認します。",
+      "points": ["インデックスは 0 から始まる", "append や pop はリストそのものを変更する"],
+      "code": "fruits = [\"apple\", \"banana\"]\nfruits.append(\"cherry\")\nfruits[0] = \"apricot\"\nlast = fruits.pop()\nfruits.insert(1, \"blueberry\")\nprint(fruits, last)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-dict-count",
+      "title": "辞書で文字の出現回数を数える",
+      "category": "辞書",
+      "level": 2,
+      "description": "キーがなければ追加し、あれば値を増やす、という辞書の典型的な使い方です。",
+      "points": ["in でキーの存在を確認できる", "d[key] = 値 で追加と更新の両方ができる"],
+      "code": "text = \"banana\"\ncounts = {}\nfor ch in text:\n    if ch in counts:\n        counts[ch] += 1\n    else:\n        counts[ch] = 1\nprint(counts)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-alias",
+      "title": "同じリストを2つの変数で参照する",
+      "category": "オブジェクトと参照",
+      "level": 2,
+      "description": "b = a はリストのコピーではなく、同じリストを指す変数が増えるだけであることを確認します。",
+      "points": ["変数はオブジェクトを指す名札", "コピーが必要なら a.copy() や list(a) を使う"],
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)\nc = a.copy()\nc.append(5)\nprint(a, c)\nprint(a is b, a is c)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-mutable-arg",
+      "title": "関数にリストを渡すと何が起きるか",
+      "category": "オブジェクトと参照",
+      "level": 2,
+      "description": "引数として渡したリストを関数内で変更すると、呼び出し元のリストも変わる様子を確認します。",
+      "points": ["引数にはオブジェクトへの参照が渡される", "数値の再代入は呼び出し元に影響しない"],
+      "code": "def add_item(items, x):\n    items.append(x)\n    x = 0\n\ndata = [10]\nvalue = 20\nadd_item(data, value)\nprint(data, value)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-class",
+      "title": "クラスとオブジェクト",
+      "category": "クラス",
+      "level": 2,
+      "description": "クラスからオブジェクトを作り、メソッドで属性を変更する様子を確認します。",
+      "points": ["__init__ はオブジェクトを作るときに自動で呼ばれる", "self は操作対象のオブジェクト自身"],
+      "code": "class Account:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n\nacc = Account(\"Sato\", 1000)\nacc.deposit(500)\nprint(acc.owner, acc.balance)\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-recursion",
+      "title": "再帰で階乗を求める",
+      "category": "再帰",
+      "level": 3,
+      "description": "関数が自分自身を呼び出し、フレームが積み重なってから順に戻り値が返る様子を確認します。",
+      "points": ["再帰には必ず終了条件(ベースケース)が必要", "戻り値は深いフレームから順に返る"],
+      "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-exception",
+      "title": "例外の発生と try / except",
+      "category": "例外",
+      "level": 2,
+      "description": "0 で割ったときの例外を except で捕まえ、プログラムを止めずに続ける様子を確認します。",
+      "points": ["例外が起きると、その行の残りと後続の処理は飛ばされる", "except で捕まえると処理を続けられる"],
+      "code": "def safe_divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"0 では割れません\")\n        result = None\n    return result\n\nprint(safe_divide(10, 4))\nprint(safe_divide(1, 0))\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-uncaught",
+      "title": "捕まえられなかった例外",
+      "category": "例外",
+      "level": 2,
+      "description": "存在しないインデックスを指定したときに例外が発生し、プログラムが停止する場所を確認します。",
+      "points": ["IndexError は範囲外のインデックスで発生する", "捕まえない例外は呼び出し元へ伝わり、最後はプログラムが止まる"],
+      "code": "def get_third(items):\n    return items[2]\n\nprint(get_third([1, 2, 3]))\nprint(get_third([1, 2]))\nprint(\"ここは実行されない\")\n",
+      "stdin": ""
+    },
+    {
+      "id": "s-input",
+      "title": "input で値を受け取る",
+      "category": "入出力",
+      "level": 1,
+      "description": "標準入力から受け取った文字列を数値に変換して計算します。「標準入力」欄の値を変えて試せます。",
+      "points": ["input の戻り値は常に文字列", "計算に使うには int() などで変換する"],
+      "code": "name = input(\"名前: \")\nage = int(input(\"年齢: \"))\nprint(name + \"さんは来年\", age + 1, \"歳です\")\n",
+      "stdin": "Taro\n20\n"
+    },
+    {
+      "id": "s-2d-list",
+      "title": "二次元リスト(表)の参照",
+      "category": "リスト",
+      "level": 3,
+      "description": "リストの中にリストが入った構造を、参照の矢印で確認します。",
+      "points": ["外側のリストの要素は内側のリストへの参照", "grid[1][2] は「1行目のリストの2番目」"],
+      "code": "grid = [[1, 2, 3], [4, 5, 6]]\nrow = grid[1]\nrow[2] = 60\nprint(grid[1][2])\nprint(grid)\n",
+      "stdin": ""
+    }
+  ]
+}
