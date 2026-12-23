@@ -1,8 +1,0 @@
-# 利用者データ (書誌・本文索引・メモ・バックアップ) はリポジトリに含めない
-data/
-demo-data/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-tests/e2e/shots/
