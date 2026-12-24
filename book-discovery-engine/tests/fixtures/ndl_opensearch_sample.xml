@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- テスト用に手作業で作成した疑似レスポンス(実在書籍のデータではない)。
+     NDLサーチ OpenSearch(RSS 2.0 + DC-NDL 要素)の構造を想定している。 -->
+<rss version="2.0"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:dcterms="http://purl.org/dc/terms/"
+     xmlns:dcndl="http://ndl.go.jp/dcndl/terms/"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <channel>
+    <title>テスト</title>
+    <item>
+      <title>架空の書名 RSSタイトル</title>
+      <link>https://ndlsearch.ndl.go.jp/books/TEST-0001</link>
+      <dc:title>架空の書名</dc:title>
+      <dc:creator>架空 太郎</dc:creator>
+      <dc:creator>架空 花子</dc:creator>
+      <dc:publisher>架空出版</dc:publisher>
+      <dcterms:issued xsi:type="dcterms:W3CDTF">2020</dcterms:issued>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-00-000000-0</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDC10">410</dc:subject>
+      <dc:extent>xii, 245p ; 21cm</dc:extent>
+    </item>
+    <item>
+      <title>項目が欠けた架空の書名</title>
+      <link>https://ndlsearch.ndl.go.jp/books/TEST-0002</link>
+    </item>
+  </channel>
+</rss>
